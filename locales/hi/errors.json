@@ -1,0 +1,18 @@
+{
+  "loading": "लोड हो रहा है",
+  "processing": "प्रोसेस हो रहा है",
+  "completed": "पूर्ण",
+  "downloadReady": "डाउनलोड तैयार",
+  "invalidFile": "अमान्य फ़ाइल",
+  "unsupportedFormat": "असमर्थित फ़ॉर्मेट",
+  "fileTooLarge": "फ़ाइल बहुत बड़ी है",
+  "permissionDenied": "अनुमति अस्वीकृत",
+  "genericError": "कुछ गलत हो गया",
+  "notFoundTitle": "यह पेज मौजूद नहीं है",
+  "notFoundDesc": "548 लोकल टूल्स खोजें या डैशबोर्ड पर लौटें।",
+  "goToDashboard": "डैशबोर्ड पर जाएँ",
+  "noMatches": "कोई टूल या श्रेणी मेल नहीं खाती।",
+  "nothingYet": "अभी कुछ नहीं",
+  "noFavoritesYet": "अभी कोई पसंदीदा नहीं",
+  "dropSomethingDashboard": "डैशबोर्ड पर कोई फ़ाइल छोड़ें"
+}

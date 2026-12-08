@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -8,7 +8,6 @@ import {
   ChevronRight,
   Clock,
   Coffee,
-  Globe,
   Home,
   LayoutGrid,
   Mail,
@@ -26,11 +25,12 @@ import {
   getToolBySlug,
   type CategoryId,
 } from "@/lib/catalog";
-import { LOCALES } from "@/lib/i18n";
+import { extractLocaleFromPath, formatTemplate, localizePath } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { useApp } from "./AppContext";
 import { CategoryIcon, DropLogo } from "./CategoryIcon";
 import { CommandPalette } from "./CommandPalette";
+import { LanguageSelector } from "./LanguageSelector";
 
 export const SOCIAL_LINKS = {
   coffee: "https://buymeacoffee.com/ikyk",
@@ -51,33 +51,19 @@ export function AppShell({
   headerActions?: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const { settings, updateSettings, strings, setSearchOpen } = useApp();
+  const { settings, updateSettings, locale, t, setSearchOpen } = useApp();
   const [expandedCat, setExpandedCat] = useState<CategoryId | null>(null);
-  const [langOpen, setLangOpen] = useState(false);
   const [browseSheetOpen, setBrowseSheetOpen] = useState(false);
-  const langRef = useRef<HTMLDivElement>(null);
 
   const sidebarExpanded = settings.sidebarExpanded;
+  const { basePath } = extractLocaleFromPath(pathname);
 
   useEffect(() => {
-    const seg = pathname.split("/").filter(Boolean)[0];
+    const seg = basePath.split("/").filter(Boolean)[0];
     if (seg && CATEGORIES.some((c) => c.id === seg)) {
       setExpandedCat(seg as CategoryId);
     }
-  }, [pathname]);
-
-  useEffect(() => {
-    const onDocClick = (e: MouseEvent) => {
-      if (langRef.current && !langRef.current.contains(e.target as Node)) {
-        setLangOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", onDocClick);
-    return () => document.removeEventListener("mousedown", onDocClick);
-  }, []);
-
-  const currentLocale =
-    LOCALES.find((l) => l.code === settings.locale) ?? LOCALES[0];
+  }, [basePath]);
 
   const isDark =
     settings.theme === "dark" ||
@@ -89,36 +75,37 @@ export function AppShell({
     updateSettings({ theme: isDark ? "light" : "dark" });
   };
 
+  const lp = (path: string) => localizePath(path, locale);
+
   return (
     <div className="min-h-screen flex bg-[var(--paper)] text-[var(--ink)]">
       {/* Desktop Sidebar */}
       <aside
         className={cn(
-          "hidden lg:flex flex-col shrink-0 sticky top-0 h-screen border-r-2 border-[var(--edge)] bg-[var(--paper-2)] transition-[width] duration-200 ease-[var(--ease)] z-30",
+          "hidden lg:flex flex-col shrink-0 sticky top-0 h-screen border-e-2 border-[var(--edge)] bg-[var(--paper-2)] transition-[width] duration-200 ease-[var(--ease)] z-30",
           sidebarExpanded ? "w-[248px]" : "w-[70px]"
         )}
       >
-        {/* Top brand row */}
         <div className="h-[60px] px-3.5 flex items-center justify-between border-b-2 border-[var(--edge)]">
           <Link
-            href="/"
+            href={lp("/")}
             className="flex items-center gap-2.5 min-w-0 font-black tracking-[-0.03em] text-[18px]"
           >
-            <DropLogo size={26} />
-            {sidebarExpanded && <span className="truncate">DROP</span>}
+            <DropLogo size={28} />
+            {sidebarExpanded && <span className="truncate">{t.common.brand}</span>}
           </Link>
           <button
             type="button"
             onClick={() =>
               updateSettings({ sidebarExpanded: !sidebarExpanded })
             }
-            aria-label={sidebarExpanded ? "Collapse sidebar" : "Expand sidebar"}
+            aria-label={sidebarExpanded ? t.settings.collapsed : t.settings.expanded}
             className="p-1.5 rounded-[var(--r-sm)] text-[var(--ink-2)] hover:text-[var(--ink)] hover:bg-[var(--hover)] cursor-pointer"
           >
             {sidebarExpanded ? (
-              <PanelLeftClose className="w-4 h-4" />
+              <PanelLeftClose className="w-4 h-4 rtl-flip" />
             ) : (
-              <PanelLeftOpen className="w-4 h-4" />
+              <PanelLeftOpen className="w-4 h-4 rtl-flip" />
             )}
           </button>
         </div>
@@ -136,13 +123,13 @@ export function AppShell({
             <span className="flex items-center gap-2 min-w-0">
               <Search className="w-3.5 h-3.5 text-[var(--ink)] shrink-0" />
               {sidebarExpanded && (
-                <span className="truncate text-left leading-tight">
-                  {strings.searchEverything}
+                <span className="truncate text-start leading-tight">
+                  {t.navigation.searchEverything}
                 </span>
               )}
             </span>
             {sidebarExpanded && (
-              <span className="flex items-center gap-1 shrink-0">
+              <span className="flex items-center gap-1 shrink-0" dir="ltr">
                 <span className="kbd">Ctrl</span>
                 <span className="kbd">K</span>
               </span>
@@ -153,39 +140,42 @@ export function AppShell({
         {/* Primary nav */}
         <nav className="px-2.5 space-y-1">
           <SidebarNavLink
-            href="/"
-            active={pathname === "/"}
+            href={lp("/")}
+            active={basePath === "/"}
             expanded={sidebarExpanded}
             icon={<Home className="w-4 h-4" />}
-            label={strings.home}
+            label={t.navigation.home}
           />
           <SidebarNavLink
-            href="/recent/"
-            active={pathname.startsWith("/recent")}
+            href={lp("/recent/")}
+            active={basePath.startsWith("/recent")}
             expanded={sidebarExpanded}
             icon={<Clock className="w-4 h-4" />}
-            label={strings.recent}
+            label={t.navigation.recent}
           />
           <SidebarNavLink
-            href="/favorites/"
-            active={pathname.startsWith("/favorites")}
+            href={lp("/favorites/")}
+            active={basePath.startsWith("/favorites")}
             expanded={sidebarExpanded}
             icon={<Star className="w-4 h-4" />}
-            label={strings.favorites}
+            label={t.navigation.favorites}
           />
         </nav>
 
         {/* Scrollable Tools Categories */}
         <div className="mt-4 px-2.5 flex-1 overflow-y-auto pb-3">
           {sidebarExpanded && (
-            <div className="px-2.5 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-[var(--ink-3)]">
-              {strings.tools}
+            <div className="px-2.5 pb-1.5 text-[11px] font-bold text-[var(--ink-3)]">
+              {t.navigation.tools}
             </div>
           )}
           <div className="space-y-0.5">
             {CATEGORIES.map((cat) => {
+              const catShort =
+                (t.categories as Record<string, string>)[`${cat.id}_short`] ??
+                cat.shortName;
               const isCurrent =
-                pathname === `/${cat.id}` || pathname === `/${cat.id}/`;
+                basePath === `/${cat.id}` || basePath === `/${cat.id}/`;
               const isOpen = expandedCat === cat.id;
               return (
                 <div key={cat.id} data-cat={cat.id}>
@@ -198,16 +188,16 @@ export function AppShell({
                     )}
                   >
                     <Link
-                      href={`/${cat.id}/`}
+                      href={lp(`/${cat.id}/`)}
                       className={cn(
                         "flex-1 flex items-center gap-2.5 px-2 py-1.5 min-w-0 text-[13px] font-bold",
                         !sidebarExpanded && "justify-center px-0"
                       )}
-                      title={cat.shortName}
+                      title={catShort}
                     >
                       <CategoryIcon category={cat.id} size="xs" />
                       {sidebarExpanded && (
-                        <span className="truncate">{cat.shortName}</span>
+                        <span className="truncate">{catShort}</span>
                       )}
                     </Link>
                     {sidebarExpanded && (
@@ -216,31 +206,31 @@ export function AppShell({
                         onClick={() =>
                           setExpandedCat(isOpen ? null : cat.id)
                         }
-                        aria-label={`Toggle ${cat.shortName}`}
-                        className="flex items-center gap-1 pr-2 py-1.5 text-[11.5px] font-mono font-bold text-[var(--ink-3)] hover:text-[var(--ink)] cursor-pointer"
+                        aria-label={catShort}
+                        className="flex items-center gap-1 pe-2 py-1.5 text-[11.5px] font-mono font-bold text-[var(--ink-3)] hover:text-[var(--ink)] cursor-pointer"
                       >
                         <span className="tabular-nums">{cat.count}</span>
                         {isOpen ? (
                           <ChevronDown className="w-3.5 h-3.5" />
                         ) : (
-                          <ChevronRight className="w-3.5 h-3.5" />
+                          <ChevronRight className="w-3.5 h-3.5 rtl-flip" />
                         )}
                       </button>
                     )}
                   </div>
 
                   {sidebarExpanded && isOpen && (
-                    <div className="ml-4 pl-3 mt-1 mb-1.5 border-l-2 border-[var(--edge)] space-y-0.5">
+                    <div className="ms-4 ps-3 mt-1 mb-1.5 border-s-2 border-[var(--edge)] space-y-0.5">
                       {cat.featured.map((slug) => {
                         const tool = getToolBySlug(slug);
                         if (!tool) return null;
                         const activeTool =
-                          pathname === `/tools/${slug}` ||
-                          pathname === `/tools/${slug}/`;
+                          basePath === `/tools/${slug}` ||
+                          basePath === `/tools/${slug}/`;
                         return (
                           <Link
                             key={slug}
-                            href={`/tools/${slug}/`}
+                            href={lp(`/tools/${slug}/`)}
                             className={cn(
                               "block px-2.5 py-1.5 rounded-[var(--r-sm)] text-[12.5px] truncate transition-colors",
                               activeTool
@@ -253,10 +243,10 @@ export function AppShell({
                         );
                       })}
                       <Link
-                        href={`/${cat.id}/`}
+                        href={lp(`/${cat.id}/`)}
                         className="block px-2.5 py-1 text-[12px] font-bold text-[var(--ink-2)] hover:text-[var(--ink)]"
                       >
-                        All {cat.count} →
+                        {formatTemplate(t.common.toolsCount, { count: cat.count })} →
                       </Link>
                     </div>
                   )}
@@ -276,21 +266,21 @@ export function AppShell({
               "w-full flex items-center justify-center gap-2 py-2 px-3 rounded-[var(--r)] bg-[var(--yellow)] text-[#141414] font-bold text-[13px] tactile cursor-pointer",
               !sidebarExpanded && "px-0"
             )}
-            title={strings.buyMeCoffee}
+            title={t.navigation.buyMeCoffee}
           >
             <Coffee className="w-4 h-4 shrink-0" />
-            {sidebarExpanded && <span>{strings.buyMeCoffee}</span>}
+            {sidebarExpanded && <span>{t.navigation.buyMeCoffee}</span>}
           </a>
           {sidebarExpanded && (
             <div className="flex items-center justify-between px-1 text-[11.5px] font-semibold text-[var(--ink-3)]">
-              <Link href="/contact/" className="hover:text-[var(--ink)]">
-                {strings.contact}
+              <Link href={lp("/contact/")} className="hover:text-[var(--ink)]">
+                {t.navigation.contact}
               </Link>
-              <Link href="/privacy/" className="hover:text-[var(--ink)]">
-                {strings.privacy}
+              <Link href={lp("/privacy/")} className="hover:text-[var(--ink)]">
+                {t.navigation.privacy}
               </Link>
-              <Link href="/settings/" className="hover:text-[var(--ink)]">
-                {strings.settings}
+              <Link href={lp("/settings/")} className="hover:text-[var(--ink)]">
+                {t.navigation.settings}
               </Link>
             </div>
           )}
@@ -305,7 +295,7 @@ export function AppShell({
             {breadcrumb ?? (
               <div className="flex items-center gap-3 text-[13px]">
                 <span className="font-bold text-[var(--ink)]">
-                  {strings.dashboard}
+                  {t.navigation.dashboard}
                 </span>
                 <span className="text-[var(--ink-4)]">|</span>
                 <button
@@ -313,9 +303,11 @@ export function AppShell({
                   onClick={() => setSearchOpen(true)}
                   className="inline-flex items-center gap-1.5 text-[var(--ink-2)] hover:text-[var(--ink)] font-medium cursor-pointer"
                 >
-                  <span className="kbd">Ctrl</span>
-                  <span className="kbd">K</span>
-                  <span>search</span>
+                  <span className="flex items-center gap-1" dir="ltr">
+                    <span className="kbd">Ctrl</span>
+                    <span className="kbd">K</span>
+                  </span>
+                  <span>{t.navigation.search}</span>
                 </button>
               </div>
             )}
@@ -324,60 +316,23 @@ export function AppShell({
           <div className="flex items-center gap-2 shrink-0">
             {headerActions}
 
-            {/* Language Selector */}
-            <div className="relative" ref={langRef}>
-              <button
-                type="button"
-                onClick={() => setLangOpen((o) => !o)}
-                className="h-8 px-2.5 rounded-[var(--r-sm)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] hover:bg-[var(--paper-2)] flex items-center gap-1.5 text-[12px] font-bold cursor-pointer"
-              >
-                <Globe className="w-3.5 h-3.5" />
-                <span>{currentLocale.label}</span>
-                <ChevronDown className="w-3 h-3" />
-              </button>
-
-              {langOpen && (
-                <div className="absolute right-0 mt-1.5 w-[220px] max-h-[340px] overflow-y-auto rounded-[var(--r)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] shadow-[var(--sh-lg)] p-1.5 z-50 animate-pop-in">
-                  {LOCALES.map((loc) => (
-                    <button
-                      key={loc.code}
-                      type="button"
-                      onClick={() => {
-                        updateSettings({ locale: loc.code });
-                        setLangOpen(false);
-                      }}
-                      className={cn(
-                        "w-full flex items-center justify-between px-2.5 py-1.5 rounded-[var(--r-sm)] text-[12.5px] cursor-pointer",
-                        loc.code === settings.locale
-                          ? "bg-[var(--yellow)] font-bold text-[#141414]"
-                          : "text-[var(--ink-2)] hover:bg-[var(--hover)]"
-                      )}
-                    >
-                      <span>{loc.nativeName}</span>
-                      <span className="text-[11px] font-mono text-[var(--ink-3)]">
-                        {loc.label}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
+            <LanguageSelector />
 
             {/* Local Pill */}
             <Link
-              href="/privacy/"
+              href={lp("/privacy/")}
               className="h-8 px-3 rounded-[var(--r-sm)] border-2 border-[var(--edge-strong)] bg-[var(--mint)] text-[#141414] flex items-center gap-1.5 text-[12px] font-bold"
-              title="All processing happens locally in this browser"
+              title={t.common.tagline}
             >
               <span className="w-2 h-2 rounded-full bg-[#137a4b] border border-[#141414]" />
-              <span>{strings.localBadge}</span>
+              <span>{t.common.localBadge}</span>
             </Link>
 
             {/* Theme Toggle */}
             <button
               type="button"
               onClick={toggleTheme}
-              aria-label="Toggle theme"
+              aria-label={t.settings.theme}
               className="w-8 h-8 rounded-[var(--r-sm)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] hover:bg-[var(--paper-2)] flex items-center justify-center text-[var(--ink)] cursor-pointer"
             >
               {isDark ? (
@@ -389,8 +344,8 @@ export function AppShell({
 
             {/* Settings */}
             <Link
-              href="/settings/"
-              aria-label="Settings"
+              href={lp("/settings/")}
+              aria-label={t.navigation.settings}
               className="w-8 h-8 rounded-[var(--r-sm)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] hover:bg-[var(--paper-2)] flex items-center justify-center text-[var(--ink)]"
             >
               <Settings className="w-4 h-4" />
@@ -399,39 +354,34 @@ export function AppShell({
         </header>
 
         {/* Mobile Sticky Header */}
-        <header className="flex lg:hidden h-[56px] sticky top-0 z-20 items-center justify-between px-4 border-b-2 border-[var(--edge)] bg-[var(--paper)]/95 backdrop-blur-md">
-          <Link href="/" className="flex items-center gap-2 font-black text-[16px] tracking-[-0.03em]">
-            <DropLogo size={22} />
-            <span>DROP</span>
+        <header className="flex lg:hidden h-[56px] sticky top-0 z-20 items-center justify-between px-3.5 border-b-2 border-[var(--edge)] bg-[var(--paper)]/95 backdrop-blur-md">
+          <Link
+            href={lp("/")}
+            className="flex items-center gap-2 font-black text-[16px] tracking-[-0.03em]"
+          >
+            <DropLogo size={24} />
+            <span>{t.common.brand}</span>
           </Link>
           <div className="flex items-center gap-1.5">
+            <LanguageSelector compact />
             <Link
-              href="/privacy/"
-              className="h-8 px-2.5 rounded-[var(--r-sm)] bg-[var(--mint)] border-2 border-[var(--edge-strong)] text-[#141414] flex items-center gap-1.5 text-[12px] font-bold"
+              href={lp("/privacy/")}
+              className="h-8 px-2 rounded-[var(--r-sm)] bg-[var(--mint)] border-2 border-[var(--edge-strong)] text-[#141414] flex items-center gap-1 text-[11.5px] font-bold"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-[#137a4b]" />
-              {strings.localBadge}
+              {t.common.localBadge}
             </Link>
             <button
               type="button"
               onClick={toggleTheme}
-              aria-label="Toggle theme"
+              aria-label={t.settings.theme}
               className="w-8 h-8 rounded-[var(--r-sm)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] flex items-center justify-center text-[var(--ink)]"
             >
               {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
-            <a
-              href={SOCIAL_LINKS.coffee}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={strings.buyMeCoffee}
-              className="w-8 h-8 rounded-[var(--r-sm)] bg-[var(--yellow)] text-[#141414] flex items-center justify-center border-2 border-[var(--edge-strong)]"
-            >
-              <Coffee className="w-4 h-4" />
-            </a>
             <Link
-              href="/contact/"
-              aria-label={strings.contact}
+              href={lp("/contact/")}
+              aria-label={t.navigation.contact}
               className="w-8 h-8 rounded-[var(--r-sm)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] flex items-center justify-center text-[var(--ink)]"
             >
               <Mail className="w-4 h-4" />
@@ -447,12 +397,12 @@ export function AppShell({
           <div className="max-w-[1200px] mx-auto flex flex-col gap-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex flex-wrap items-center gap-3">
-                <Link href="/" className="inline-flex items-center gap-2 font-black text-[16px]">
-                  <DropLogo size={22} />
-                  <span>DROP.</span>
+                <Link href={lp("/")} className="inline-flex items-center gap-2 font-black text-[16px]">
+                  <DropLogo size={24} />
+                  <span>{t.common.brand}</span>
                 </Link>
                 <span className="text-[13px] font-medium text-[var(--ink-2)]">
-                  Nothing leaves your device.
+                  {t.common.tagline}
                 </span>
                 <a
                   href={SOCIAL_LINKS.coffee}
@@ -461,25 +411,30 @@ export function AppShell({
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--r-sm)] bg-[var(--yellow)] text-[#141414] text-[12.5px] font-bold tactile"
                 >
                   <Coffee className="w-3.5 h-3.5" />
-                  {strings.buyMeCoffee}
+                  {t.navigation.buyMeCoffee}
                 </a>
               </div>
 
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12.5px] font-semibold text-[var(--ink-2)]">
-                {CATEGORIES.map((c) => (
-                  <Link
-                    key={c.id}
-                    href={`/${c.id}/`}
-                    className="hover:underline"
-                  >
-                    {c.shortName}
-                  </Link>
-                ))}
+                {CATEGORIES.map((c) => {
+                  const catShort =
+                    (t.categories as Record<string, string>)[`${c.id}_short`] ??
+                    c.shortName;
+                  return (
+                    <Link
+                      key={c.id}
+                      href={lp(`/${c.id}/`)}
+                      className="hover:underline"
+                    >
+                      {catShort}
+                    </Link>
+                  );
+                })}
               </div>
             </div>
 
             <div className="pt-4 border-t border-[var(--line-mid)] text-[12.5px] text-[var(--ink-2)] flex flex-wrap items-center gap-x-3 gap-y-1.5">
-              <span className="font-bold text-[var(--ink)]">DROP</span>
+              <span className="font-bold text-[var(--ink)]">{t.common.brand}</span>
               <span>·</span>
               <a
                 href={SOCIAL_LINKS.x}
@@ -487,7 +442,7 @@ export function AppShell({
                 rel="noopener noreferrer"
                 className="underline font-medium hover:text-[var(--ink)]"
               >
-                X @ikykAlok
+                <bdi dir="ltr">X @ikykAlok</bdi>
               </a>
               <span>·</span>
               <a
@@ -496,7 +451,7 @@ export function AppShell({
                 rel="noopener noreferrer"
                 className="underline font-medium hover:text-[var(--ink)]"
               >
-                GitHub @ikykalok
+                <bdi dir="ltr">GitHub @ikykalok</bdi>
               </a>
               <span>·</span>
               <a
@@ -505,22 +460,22 @@ export function AppShell({
                 rel="noopener noreferrer"
                 className="underline font-medium hover:text-[var(--ink)]"
               >
-                Instagram @ikyk.alok
+                <bdi dir="ltr">Instagram @ikyk.alok</bdi>
               </a>
               <span>·</span>
               <a
                 href={SOCIAL_LINKS.email}
                 className="underline font-medium hover:text-[var(--ink)]"
               >
-                {SOCIAL_LINKS.emailText}
+                <bdi dir="ltr">{SOCIAL_LINKS.emailText}</bdi>
               </a>
               <span>·</span>
-              <Link href="/contact/" className="underline font-medium hover:text-[var(--ink)]">
-                {strings.contact}
+              <Link href={lp("/contact/")} className="underline font-medium hover:text-[var(--ink)]">
+                {t.navigation.contact}
               </Link>
               <span>·</span>
-              <Link href="/privacy/" className="underline font-medium hover:text-[var(--ink)]">
-                {strings.privacy}
+              <Link href={lp("/privacy/")} className="underline font-medium hover:text-[var(--ink)]">
+                {t.navigation.privacy}
               </Link>
             </div>
           </div>
@@ -530,14 +485,14 @@ export function AppShell({
       {/* Mobile 5-slot Bottom Navigation */}
       <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 h-[64px] border-t-2 border-[var(--edge)] bg-[var(--paper-2)]/95 backdrop-blur-md grid grid-cols-5 items-center px-2">
         <Link
-          href="/"
+          href={lp("/")}
           className={cn(
             "flex flex-col items-center justify-center gap-0.5 text-[11px]",
-            pathname === "/" ? "text-[var(--ink)] font-bold" : "text-[var(--ink-3)] font-medium"
+            basePath === "/" ? "text-[var(--ink)] font-bold" : "text-[var(--ink-3)] font-medium"
           )}
         >
           <Home className="w-4 h-4" />
-          <span>{strings.home}</span>
+          <span>{t.navigation.home}</span>
         </Link>
         <button
           type="button"
@@ -545,41 +500,41 @@ export function AppShell({
           className="flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-[var(--ink-3)] cursor-pointer"
         >
           <LayoutGrid className="w-4 h-4" />
-          <span>{strings.browse}</span>
+          <span>{t.navigation.browse}</span>
         </button>
         <div className="flex justify-center">
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
-            aria-label={strings.search}
+            aria-label={t.navigation.search}
             className="w-11 h-11 -mt-3 rounded-[var(--r)] bg-[var(--yellow)] text-[#141414] flex items-center justify-center tactile cursor-pointer"
           >
             <Search className="w-5 h-5" />
           </button>
         </div>
         <Link
-          href="/recent/"
+          href={lp("/recent/")}
           className={cn(
             "flex flex-col items-center justify-center gap-0.5 text-[11px]",
-            pathname.startsWith("/recent")
+            basePath.startsWith("/recent")
               ? "text-[var(--ink)] font-bold"
               : "text-[var(--ink-3)] font-medium"
           )}
         >
           <Clock className="w-4 h-4" />
-          <span>{strings.recent}</span>
+          <span>{t.navigation.recent}</span>
         </Link>
         <Link
-          href="/settings/"
+          href={lp("/settings/")}
           className={cn(
             "flex flex-col items-center justify-center gap-0.5 text-[11px]",
-            pathname.startsWith("/settings")
+            basePath.startsWith("/settings")
               ? "text-[var(--ink)] font-bold"
               : "text-[var(--ink-3)] font-medium"
           )}
         >
           <Settings className="w-4 h-4" />
-          <span>{strings.settings}</span>
+          <span>{t.navigation.settings}</span>
         </Link>
       </nav>
 
@@ -594,34 +549,39 @@ export function AppShell({
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between mb-3">
-              <span className="font-black text-[15px]">Browse Categories</span>
+              <span className="font-black text-[15px]">{t.navigation.categories}</span>
               <button
                 type="button"
                 onClick={() => setBrowseSheetOpen(false)}
                 className="text-xs font-bold text-[var(--ink)] px-2.5 py-1 rounded-[var(--r-sm)] border-2 border-[var(--edge)] bg-[var(--paper-2)]"
               >
-                Close
+                {t.common.close}
               </button>
             </div>
             <div className="grid grid-cols-2 gap-2">
-              {CATEGORIES.map((cat) => (
-                <Link
-                  key={cat.id}
-                  href={`/${cat.id}/`}
-                  onClick={() => setBrowseSheetOpen(false)}
-                  className="flex items-center justify-between p-2.5 rounded-[var(--r)] border-2 border-[var(--edge)] bg-[var(--paper)]"
-                >
-                  <span className="flex items-center gap-2 min-w-0">
-                    <CategoryIcon category={cat.id} size="sm" />
-                    <span className="text-[13px] font-bold truncate">
-                      {cat.shortName}
+              {CATEGORIES.map((cat) => {
+                const catShort =
+                  (t.categories as Record<string, string>)[`${cat.id}_short`] ??
+                  cat.shortName;
+                return (
+                  <Link
+                    key={cat.id}
+                    href={lp(`/${cat.id}/`)}
+                    onClick={() => setBrowseSheetOpen(false)}
+                    className="flex items-center justify-between p-2.5 rounded-[var(--r)] border-2 border-[var(--edge)] bg-[var(--paper)]"
+                  >
+                    <span className="flex items-center gap-2 min-w-0">
+                      <CategoryIcon category={cat.id} size="sm" />
+                      <span className="text-[13px] font-bold truncate">
+                        {catShort}
+                      </span>
                     </span>
-                  </span>
-                  <span className="text-[11px] font-mono font-bold text-[var(--ink-3)] tabular-nums">
-                    {cat.count}
-                  </span>
-                </Link>
-              ))}
+                    <span className="text-[11px] font-mono font-bold text-[var(--ink-3)] tabular-nums">
+                      {cat.count}
+                    </span>
+                  </Link>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -664,16 +624,21 @@ function SidebarNavLink({
 }
 
 export function CategoryBreadCrumb({ categoryId }: { categoryId: CategoryId }) {
+  const { locale, t } = useApp();
   const cat = getCategoryById(categoryId);
   if (!cat) return null;
+  const catName =
+    (t.categories as Record<string, string>)[`${cat.id}_name`] ?? cat.name;
   return (
     <div className="flex items-center gap-2.5 text-[13px]">
       <CategoryIcon category={categoryId} size="sm" />
-      <Link href={`/${cat.id}/`} className="font-bold hover:underline">
-        {cat.name}
+      <Link href={localizePath(`/${cat.id}/`, locale)} className="font-bold hover:underline">
+        {catName}
       </Link>
       <span className="text-[var(--ink-4)]">·</span>
-      <span className="text-[var(--ink-3)] font-medium">{cat.count} tools</span>
+      <span className="text-[var(--ink-3)] font-medium">
+        {formatTemplate(t.common.toolsCount, { count: cat.count })}
+      </span>
     </div>
   );
 }

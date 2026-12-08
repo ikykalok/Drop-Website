@@ -7,7 +7,16 @@ import React, {
   useEffect,
   useState,
 } from "react";
-import { getLocaleOption, getStrings, type UIStrings } from "@/lib/i18n";
+import { usePathname, useRouter } from "next/navigation";
+import {
+  detectBrowserLocale,
+  EN_BUNDLE,
+  extractLocaleFromPath,
+  getLocaleOption,
+  loadLocaleBundle,
+  localizePath,
+  type TranslationBundle,
+} from "@/lib/i18n";
 import {
   applyTheme,
   clearRecentFiles as clearRecentFilesDB,
@@ -29,14 +38,19 @@ import {
 
 interface AppContextValue {
   settings: AppSettings;
-  strings: UIStrings;
+  locale: string;
+  isRtl: boolean;
+  t: TranslationBundle;
   favorites: string[];
   recentTools: RecentToolEntry[];
   recentFiles: RecentFileEntry[];
   searchOpen: boolean;
   pendingFile: File | null;
+  toastMessage: string | null;
   setSearchOpen: (open: boolean) => void;
   setPendingFile: (file: File | null) => void;
+  showToast: (msg: string) => void;
+  setLocaleAndNavigate: (code: string) => void;
   updateSettings: (patch: Partial<AppSettings>) => void;
   toggleFavoriteTool: (slug: string) => void;
   markToolVisited: (slug: string) => void;
@@ -49,33 +63,87 @@ interface AppContextValue {
 
 const AppContext = createContext<AppContextValue | null>(null);
 
+const MANUAL_LOCALE_KEY = "drop_locale_manual";
+const AUTO_DETECT_SESSION_KEY = "drop_locale_auto_checked";
+
 export function AppProvider({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const { locale: pathLocale } = extractLocaleFromPath(pathname);
+
   const [settings, setSettings] = useState<AppSettings>(DEFAULT_SETTINGS);
+  const [bundle, setBundle] = useState<TranslationBundle>(EN_BUNDLE);
   const [favorites, setFavorites] = useState<string[]>([]);
   const [recentTools, setRecentTools] = useState<RecentToolEntry[]>([]);
   const [recentFiles, setRecentFiles] = useState<RecentFileEntry[]>([]);
   const [searchOpen, setSearchOpen] = useState(false);
   const [pendingFile, setPendingFile] = useState<File | null>(null);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [hydrated, setHydrated] = useState(false);
+
+  const showToast = useCallback((msg: string) => {
+    setToastMessage(msg);
+    setTimeout(() => {
+      setToastMessage((prev) => (prev === msg ? null : prev));
+    }, 2400);
+  }, []);
 
   const refreshRecentFiles = useCallback(async () => {
     const files = await loadRecentFiles();
     setRecentFiles(files);
   }, []);
 
+  // Hydrate settings, theme, favorites, recent files, and run one-time auto-detection
   useEffect(() => {
     const loaded = loadSettings();
-    setSettings(loaded);
+    setSettings({ ...loaded, locale: pathLocale });
     applyTheme(loaded.theme);
-    const localeOpt = getLocaleOption(loaded.locale);
-    document.documentElement.lang = localeOpt.code;
-    document.documentElement.dir = localeOpt.rtl ? "rtl" : "ltr";
 
     setFavorites(loadFavorites());
     setRecentTools(loadRecentTools());
     loadRecentFiles().then(setRecentFiles);
     setHydrated(true);
+
+    // Automatic browser language detection on root "/" for first-time visitors
+    try {
+      const manual = localStorage.getItem(MANUAL_LOCALE_KEY);
+      const autoDone = sessionStorage.getItem(AUTO_DETECT_SESSION_KEY);
+      if (!manual && !autoDone && pathname === "/") {
+        sessionStorage.setItem(AUTO_DETECT_SESSION_KEY, "1");
+        const detected = detectBrowserLocale();
+        if (detected !== "en") {
+          const nextSettings = { ...loaded, locale: detected };
+          saveSettings(nextSettings);
+          router.replace(localizePath("/", detected));
+        }
+      }
+    } catch {
+      // ignore storage access issues
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Sync URL locale -> HTML lang/dir + lazy load translation catalog
+  useEffect(() => {
+    const localeOpt = getLocaleOption(pathLocale);
+    document.documentElement.lang = localeOpt.code;
+    document.documentElement.dir = localeOpt.rtl ? "rtl" : "ltr";
+
+    setSettings((prev) => {
+      if (prev.locale === pathLocale) return prev;
+      const next = { ...prev, locale: pathLocale };
+      saveSettings(next);
+      return next;
+    });
+
+    let cancelled = false;
+    loadLocaleBundle(pathLocale).then((loadedBundle) => {
+      if (!cancelled) setBundle(loadedBundle);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [pathLocale]);
 
   useEffect(() => {
     if (!hydrated) return;
@@ -89,23 +157,38 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [hydrated]);
 
+  const setLocaleAndNavigate = useCallback(
+    (code: string) => {
+      try {
+        localStorage.setItem(MANUAL_LOCALE_KEY, "1");
+      } catch {
+        // ignore
+      }
+      setSettings((prev) => {
+        const next = { ...prev, locale: code };
+        saveSettings(next);
+        return next;
+      });
+      router.push(localizePath(pathname, code));
+    },
+    [pathname, router]
+  );
+
   const updateSettings = useCallback((patch: Partial<AppSettings>) => {
     setSettings((prev) => {
       const next = { ...prev, ...patch };
       saveSettings(next);
       if (patch.theme) applyTheme(next.theme);
-      if (patch.locale) {
-        const localeOpt = getLocaleOption(next.locale);
-        document.documentElement.lang = localeOpt.code;
-        document.documentElement.dir = localeOpt.rtl ? "rtl" : "ltr";
-      }
       return next;
     });
   }, []);
 
-  const toggleFavoriteTool = useCallback((slug: string) => {
-    setFavorites(toggleFavorite(slug));
-  }, []);
+  const toggleFavoriteTool = useCallback(
+    (slug: string) => {
+      setFavorites(toggleFavorite(slug));
+    },
+    []
+  );
 
   const markToolVisited = useCallback((slug: string) => {
     setRecentTools(recordRecentTool(slug));
@@ -137,20 +220,25 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setRecentFiles([]);
   }, []);
 
-  const strings = getStrings(settings.locale);
+  const localeOpt = getLocaleOption(pathLocale);
 
   return (
     <AppContext.Provider
       value={{
         settings,
-        strings,
+        locale: pathLocale,
+        isRtl: Boolean(localeOpt.rtl),
+        t: bundle,
         favorites,
         recentTools,
         recentFiles,
         searchOpen,
         pendingFile,
+        toastMessage,
         setSearchOpen,
         setPendingFile,
+        showToast,
+        setLocaleAndNavigate,
         updateSettings,
         toggleFavoriteTool,
         markToolVisited,
@@ -162,6 +250,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       }}
     >
       {children}
+      {toastMessage && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-20 lg:bottom-6 end-6 z-50 px-4 py-2.5 rounded-[var(--r)] border-2 border-[var(--edge-strong)] bg-[var(--yellow)] text-[#141414] font-bold text-[13px] shadow-[var(--sh)] animate-pop-in"
+        >
+          {toastMessage}
+        </div>
+      )}
     </AppContext.Provider>
   );
 }

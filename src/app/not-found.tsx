@@ -3,11 +3,12 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowLeft, Search } from "lucide-react";
+import { localizePath } from "@/lib/i18n";
 import { useApp } from "@/components/jellykit/AppContext";
 import { AppShell } from "@/components/jellykit/AppShell";
 
 export default function NotFoundPage() {
-  const { setSearchOpen } = useApp();
+  const { locale, t, setSearchOpen } = useApp();
 
   return (
     <AppShell>
@@ -16,27 +17,26 @@ export default function NotFoundPage() {
           404
         </div>
         <h1 className="display text-[36px] sm:text-[42px]">
-          This page doesn&apos;t exist
+          {t.errors.notFoundTitle}
         </h1>
         <p className="text-[14px] text-[var(--ink-3)]">
-          Try searching across all 548 local tools with{" "}
-          <span className="kbd">⌘K</span> or return to the dashboard.
+          {t.errors.notFoundDesc}
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <Link
-            href="/"
-            className="h-10 px-4 rounded-[var(--r)] bg-[var(--ink)] text-[var(--paper)] font-semibold text-[13.5px] inline-flex items-center gap-2 tactile"
+            href={localizePath("/", locale)}
+            className="h-10 px-4 rounded-[var(--r)] bg-[var(--yellow)] text-[#141414] font-bold text-[13.5px] inline-flex items-center gap-2 tactile"
           >
-            <ArrowLeft className="w-4 h-4" />
-            Go to dashboard
+            <ArrowLeft className="w-4 h-4 rtl-flip" />
+            {t.errors.goToDashboard}
           </Link>
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
-            className="h-10 px-4 rounded-[var(--r)] border border-[var(--edge-strong)] bg-[var(--surface)] hover:bg-[var(--hover)] font-semibold text-[13.5px] inline-flex items-center gap-2 cursor-pointer"
+            className="h-10 px-4 rounded-[var(--r)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] hover:bg-[var(--paper-2)] font-bold text-[13.5px] inline-flex items-center gap-2 cursor-pointer"
           >
             <Search className="w-4 h-4" />
-            Search tools
+            {t.navigation.search}
           </button>
         </div>
       </div>

@@ -1,0 +1,20 @@
+{
+  "brand": "DROP",
+  "tagline": "لا شيء يغادر جهازك",
+  "localBadge": "محلي",
+  "toolsCount": "{count} tools",
+  "freeToolsBadge": "548 أداة مجانية",
+  "allToolsLink": "All {count} {category} tools",
+  "openAction": "فتح",
+  "copy": "نسخ",
+  "copied": "تم النسخ",
+  "export": "تصدير",
+  "download": "تنزيل",
+  "clear": "مسح",
+  "close": "إغلاق",
+  "start": "Start",
+  "pause": "Pause",
+  "reset": "Reset",
+  "on": "On",
+  "off": "Off"
+}

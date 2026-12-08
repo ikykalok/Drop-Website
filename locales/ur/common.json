@@ -1,0 +1,20 @@
+{
+  "brand": "DROP",
+  "tagline": "آپ کے آلے سے کوئی فائل باہر نہیں جاتی",
+  "localBadge": "مقامی",
+  "toolsCount": "{count} tools",
+  "freeToolsBadge": "548 Free Tools",
+  "allToolsLink": "All {count} {category} tools",
+  "openAction": "کھولیں",
+  "copy": "کاپی",
+  "copied": "Copied",
+  "export": "ایکسپورٹ",
+  "download": "ڈاؤن لوڈ",
+  "clear": "Clear",
+  "close": "Close",
+  "start": "Start",
+  "pause": "Pause",
+  "reset": "Reset",
+  "on": "On",
+  "off": "Off"
+}

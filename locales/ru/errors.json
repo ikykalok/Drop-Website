@@ -1,0 +1,18 @@
+{
+  "loading": "Загрузка",
+  "processing": "Обработка",
+  "completed": "Готово",
+  "downloadReady": "Download ready",
+  "invalidFile": "Invalid file",
+  "unsupportedFormat": "Unsupported format",
+  "fileTooLarge": "File is too large",
+  "permissionDenied": "Permission denied",
+  "genericError": "Something went wrong",
+  "notFoundTitle": "Страница не найдена",
+  "notFoundDesc": "Try searching across all 548 local tools or return to the dashboard.",
+  "goToDashboard": "Go to dashboard",
+  "noMatches": "No tools or categories match your query.",
+  "nothingYet": "Nothing yet",
+  "noFavoritesYet": "No favorites yet",
+  "dropSomethingDashboard": "Drop something on the dashboard"
+}

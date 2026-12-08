@@ -1,0 +1,20 @@
+{
+  "brand": "DROP",
+  "tagline": "Mikään ei poistu laitteeltasi",
+  "localBadge": "Paikallinen",
+  "toolsCount": "{count} tools",
+  "freeToolsBadge": "548 Free Tools",
+  "allToolsLink": "All {count} {category} tools",
+  "openAction": "Avaa",
+  "copy": "Copy",
+  "copied": "Copied",
+  "export": "Export",
+  "download": "Download",
+  "clear": "Clear",
+  "close": "Close",
+  "start": "Start",
+  "pause": "Pause",
+  "reset": "Reset",
+  "on": "On",
+  "off": "Off"
+}

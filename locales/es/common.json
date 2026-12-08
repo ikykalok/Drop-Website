@@ -1,0 +1,20 @@
+{
+  "brand": "DROP",
+  "tagline": "Nada sale de tu dispositivo",
+  "localBadge": "Local",
+  "toolsCount": "{count} tools",
+  "freeToolsBadge": "548 herramientas",
+  "allToolsLink": "All {count} {category} tools",
+  "openAction": "Abrir",
+  "copy": "Copiar",
+  "copied": "Copiado",
+  "export": "Exportar",
+  "download": "Descargar",
+  "clear": "Limpiar",
+  "close": "Cerrar",
+  "start": "Iniciar",
+  "pause": "Pausar",
+  "reset": "Restablecer",
+  "on": "Sí",
+  "off": "No"
+}

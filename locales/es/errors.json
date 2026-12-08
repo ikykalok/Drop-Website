@@ -1,0 +1,18 @@
+{
+  "loading": "Cargando",
+  "processing": "Procesando",
+  "completed": "Completado",
+  "downloadReady": "Descarga lista",
+  "invalidFile": "Archivo inválido",
+  "unsupportedFormat": "Formato no soportado",
+  "fileTooLarge": "File is too large",
+  "permissionDenied": "Permission denied",
+  "genericError": "Something went wrong",
+  "notFoundTitle": "Esta página no existe",
+  "notFoundDesc": "Try searching across all 548 local tools or return to the dashboard.",
+  "goToDashboard": "Ir al panel",
+  "noMatches": "No tools or categories match your query.",
+  "nothingYet": "Nada todavía",
+  "noFavoritesYet": "Sin favoritos aún",
+  "dropSomethingDashboard": "Drop something on the dashboard"
+}

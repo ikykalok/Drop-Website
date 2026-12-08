@@ -1,0 +1,20 @@
+{
+  "brand": "DROP",
+  "tagline": "שום דבר לא עוזב את המכשיר שלך",
+  "localBadge": "מקומי",
+  "toolsCount": "{count} tools",
+  "freeToolsBadge": "548 Free Tools",
+  "allToolsLink": "All {count} {category} tools",
+  "openAction": "פתח",
+  "copy": "העתק",
+  "copied": "Copied",
+  "export": "ייצא",
+  "download": "הורד",
+  "clear": "Clear",
+  "close": "Close",
+  "start": "Start",
+  "pause": "Pause",
+  "reset": "Reset",
+  "on": "On",
+  "off": "Off"
+}

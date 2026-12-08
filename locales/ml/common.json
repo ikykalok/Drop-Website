@@ -1,0 +1,20 @@
+{
+  "brand": "DROP",
+  "tagline": "നിങ്ങളുടെ ഉപകരണത്തിൽ നിന്ന് ഒന്നും പുറത്തുപോകുന്നില്ല",
+  "localBadge": "ലോക്കൽ",
+  "toolsCount": "{count} tools",
+  "freeToolsBadge": "548 Free Tools",
+  "allToolsLink": "All {count} {category} tools",
+  "openAction": "തുറക്കുക",
+  "copy": "പകർത്തുക",
+  "copied": "Copied",
+  "export": "Export",
+  "download": "ഡൗൺലോഡ്",
+  "clear": "Clear",
+  "close": "Close",
+  "start": "Start",
+  "pause": "Pause",
+  "reset": "Reset",
+  "on": "On",
+  "off": "Off"
+}

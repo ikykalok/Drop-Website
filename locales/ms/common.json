@@ -1,0 +1,20 @@
+{
+  "brand": "DROP",
+  "tagline": "Tiada apa yang meninggalkan peranti anda",
+  "localBadge": "Setempat",
+  "toolsCount": "{count} tools",
+  "freeToolsBadge": "548 Free Tools",
+  "allToolsLink": "All {count} {category} tools",
+  "openAction": "Buka",
+  "copy": "Salin",
+  "copied": "Copied",
+  "export": "Export",
+  "download": "Muat turun",
+  "clear": "Clear",
+  "close": "Close",
+  "start": "Start",
+  "pause": "Pause",
+  "reset": "Reset",
+  "on": "On",
+  "off": "Off"
+}

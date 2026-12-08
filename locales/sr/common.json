@@ -1,0 +1,20 @@
+{
+  "brand": "DROP",
+  "tagline": "Ништа не напушта ваш уређај",
+  "localBadge": "Локално",
+  "toolsCount": "{count} tools",
+  "freeToolsBadge": "548 Free Tools",
+  "allToolsLink": "All {count} {category} tools",
+  "openAction": "Отвори",
+  "copy": "Copy",
+  "copied": "Copied",
+  "export": "Export",
+  "download": "Download",
+  "clear": "Clear",
+  "close": "Close",
+  "start": "Start",
+  "pause": "Pause",
+  "reset": "Reset",
+  "on": "On",
+  "off": "Off"
+}

@@ -1,0 +1,20 @@
+{
+  "brand": "DROP",
+  "tagline": "कुछ भी आपके डिवाइस से बाहर नहीं जाता",
+  "localBadge": "लोकल",
+  "toolsCount": "{count} tools",
+  "freeToolsBadge": "548 मुफ़्त टूल्स",
+  "allToolsLink": "All {count} {category} tools",
+  "openAction": "खोलें",
+  "copy": "कॉपी",
+  "copied": "कॉपी हो गया",
+  "export": "एक्सपोर्ट",
+  "download": "डाउनलोड",
+  "clear": "साफ़ करें",
+  "close": "बंद करें",
+  "start": "शुरू",
+  "pause": "रोकें",
+  "reset": "रीसेट",
+  "on": "चालू",
+  "off": "बंद"
+}

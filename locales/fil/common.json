@@ -1,0 +1,20 @@
+{
+  "brand": "DROP",
+  "tagline": "Walang umaalis sa iyong device",
+  "localBadge": "Lokal",
+  "toolsCount": "{count} tools",
+  "freeToolsBadge": "548 Free Tools",
+  "allToolsLink": "All {count} {category} tools",
+  "openAction": "Buksan",
+  "copy": "Kopyahin",
+  "copied": "Copied",
+  "export": "Export",
+  "download": "I-download",
+  "clear": "Clear",
+  "close": "Close",
+  "start": "Start",
+  "pause": "Pause",
+  "reset": "Reset",
+  "on": "On",
+  "off": "Off"
+}

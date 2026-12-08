@@ -1,289 +1,209 @@
+import enCommon from "../../locales/en/common.json";
+import enNavigation from "../../locales/en/navigation.json";
+import enHomepage from "../../locales/en/homepage.json";
+import enCategories from "../../locales/en/categories.json";
+import enTools from "../../locales/en/tools.json";
+import enSettings from "../../locales/en/settings.json";
+import enErrors from "../../locales/en/errors.json";
+
 export interface LocaleOption {
   code: string;
   label: string;
   nativeName: string;
+  englishName: string;
   rtl?: boolean;
 }
 
 export const LOCALES: LocaleOption[] = [
-  { code: "en", label: "EN", nativeName: "English" },
-  { code: "zh", label: "ZH", nativeName: "简体中文" },
-  { code: "ja", label: "JA", nativeName: "日本語" },
-  { code: "es", label: "ES", nativeName: "Español" },
-  { code: "fr", label: "FR", nativeName: "Français" },
-  { code: "de", label: "DE", nativeName: "Deutsch" },
-  { code: "hi", label: "HI", nativeName: "हिन्दी" },
-  { code: "pt", label: "PT", nativeName: "Português" },
-  { code: "ru", label: "RU", nativeName: "Русский" },
-  { code: "te", label: "TE", nativeName: "తెలుగు" },
-  { code: "ta", label: "TA", nativeName: "தமிழ்" },
-  { code: "pl", label: "PL", nativeName: "Polski" },
-  { code: "nl", label: "NL", nativeName: "Nederlands" },
-  { code: "kn", label: "KN", nativeName: "ಕನ್ನಡ" },
-  { code: "vi", label: "VI", nativeName: "Tiếng Việt" },
-  { code: "id", label: "ID", nativeName: "Bahasa Indonesia" },
-  { code: "ur", label: "UR", nativeName: "اردو", rtl: true },
-  { code: "bho", label: "BHO", nativeName: "भोजपुरी" },
-  { code: "mai", label: "MAI", nativeName: "मैथिली" },
-  { code: "ko", label: "KO", nativeName: "한국어" },
-  { code: "bn", label: "BN", nativeName: "বাংলা" },
-  { code: "tr", label: "TR", nativeName: "Türkçe" },
-  { code: "el", label: "EL", nativeName: "Ελληνικά" },
-  { code: "ar", label: "AR", nativeName: "العربية", rtl: true },
+  { code: "en", label: "EN", nativeName: "English", englishName: "English" },
+  { code: "hi", label: "HI", nativeName: "हिन्दी", englishName: "Hindi" },
+  { code: "es", label: "ES", nativeName: "Español", englishName: "Spanish" },
+  { code: "fr", label: "FR", nativeName: "Français", englishName: "French" },
+  { code: "de", label: "DE", nativeName: "Deutsch", englishName: "German" },
+  { code: "pt", label: "PT", nativeName: "Português", englishName: "Portuguese" },
+  { code: "it", label: "IT", nativeName: "Italiano", englishName: "Italian" },
+  { code: "nl", label: "NL", nativeName: "Nederlands", englishName: "Dutch" },
+  { code: "ru", label: "RU", nativeName: "Русский", englishName: "Russian" },
+  { code: "uk", label: "UK", nativeName: "Українська", englishName: "Ukrainian" },
+  { code: "pl", label: "PL", nativeName: "Polski", englishName: "Polish" },
+  { code: "tr", label: "TR", nativeName: "Türkçe", englishName: "Turkish" },
+  { code: "ar", label: "AR", nativeName: "العربية", englishName: "Arabic", rtl: true },
+  { code: "he", label: "HE", nativeName: "עברית", englishName: "Hebrew", rtl: true },
+  { code: "fa", label: "FA", nativeName: "فارسی", englishName: "Persian", rtl: true },
+  { code: "bn", label: "BN", nativeName: "বাংলা", englishName: "Bengali" },
+  { code: "ur", label: "UR", nativeName: "اردو", englishName: "Urdu", rtl: true },
+  { code: "pa", label: "PA", nativeName: "ਪੰਜਾਬੀ", englishName: "Punjabi" },
+  { code: "gu", label: "GU", nativeName: "ગુજરાતી", englishName: "Gujarati" },
+  { code: "mr", label: "MR", nativeName: "मराठी", englishName: "Marathi" },
+  { code: "ta", label: "TA", nativeName: "தமிழ்", englishName: "Tamil" },
+  { code: "te", label: "TE", nativeName: "తెలుగు", englishName: "Telugu" },
+  { code: "kn", label: "KN", nativeName: "ಕನ್ನಡ", englishName: "Kannada" },
+  { code: "ml", label: "ML", nativeName: "മലയാളം", englishName: "Malayalam" },
+  { code: "ne", label: "NE", nativeName: "नेपाली", englishName: "Nepali" },
+  { code: "th", label: "TH", nativeName: "ไทย", englishName: "Thai" },
+  { code: "vi", label: "VI", nativeName: "Tiếng Việt", englishName: "Vietnamese" },
+  { code: "id", label: "ID", nativeName: "Bahasa Indonesia", englishName: "Indonesian" },
+  { code: "ms", label: "MS", nativeName: "Bahasa Melayu", englishName: "Malay" },
+  { code: "fil", label: "FIL", nativeName: "Filipino", englishName: "Filipino" },
+  { code: "zh-CN", label: "ZH-CN", nativeName: "简体中文", englishName: "Chinese Simplified" },
+  { code: "zh-TW", label: "ZH-TW", nativeName: "繁體中文", englishName: "Chinese Traditional" },
+  { code: "ja", label: "JA", nativeName: "日本語", englishName: "Japanese" },
+  { code: "ko", label: "KO", nativeName: "한국어", englishName: "Korean" },
+  { code: "sv", label: "SV", nativeName: "Svenska", englishName: "Swedish" },
+  { code: "no", label: "NO", nativeName: "Norsk", englishName: "Norwegian" },
+  { code: "da", label: "DA", nativeName: "Dansk", englishName: "Danish" },
+  { code: "fi", label: "FI", nativeName: "Suomi", englishName: "Finnish" },
+  { code: "el", label: "EL", nativeName: "Ελληνικά", englishName: "Greek" },
+  { code: "cs", label: "CS", nativeName: "Čeština", englishName: "Czech" },
+  { code: "sk", label: "SK", nativeName: "Slovenčina", englishName: "Slovak" },
+  { code: "hu", label: "HU", nativeName: "Magyar", englishName: "Hungarian" },
+  { code: "ro", label: "RO", nativeName: "Română", englishName: "Romanian" },
+  { code: "bg", label: "BG", nativeName: "Български", englishName: "Bulgarian" },
+  { code: "hr", label: "HR", nativeName: "Hrvatski", englishName: "Croatian" },
+  { code: "sr", label: "SR", nativeName: "Српски", englishName: "Serbian" },
+  { code: "sw", label: "SW", nativeName: "Kiswahili", englishName: "Swahili" },
+  { code: "am", label: "AM", nativeName: "አማርኛ", englishName: "Amharic" },
+  { code: "ha", label: "HA", nativeName: "Hausa", englishName: "Hausa" },
+  { code: "yo", label: "YO", nativeName: "Yorùbá", englishName: "Yoruba" },
 ];
 
-export interface UIStrings {
-  home: string;
-  recent: string;
-  favorites: string;
-  tools: string;
-  searchEverything: string;
-  searchPlaceholder: string;
-  dashboard: string;
-  localBadge: string;
-  heroEyebrow: string;
-  heroTitle1: string;
-  heroTitle2: string;
-  heroHighlight: string;
-  heroLead: string;
-  heroSub: string;
-  buyMeCoffee: string;
-  contact: string;
-  privacy: string;
-  settings: string;
-  dropAnything: string;
-  dropSubtitle: string;
-  chooseFile: string;
-  paste: string;
-  nothingLeaves: string;
-  quickActions: string;
-  recentFiles: string;
-  yourTools: string;
-  mostUsed: string;
-  browseTools: string;
-  privacyHeading1: string;
-  privacyHeading2: string;
-  privacyHighlight: string;
-  howItWorks: string;
-  runsInBrowser: string;
-  browse: string;
-  search: string;
+export const NON_EN_LOCALES = LOCALES.filter((l) => l.code !== "en").map(
+  (l) => l.code
+);
+
+export interface TranslationBundle {
+  common: typeof enCommon;
+  navigation: typeof enNavigation;
+  homepage: typeof enHomepage;
+  categories: typeof enCategories;
+  tools: typeof enTools;
+  settings: typeof enSettings;
+  errors: typeof enErrors;
 }
 
-const EN_STRINGS: UIStrings = {
-  home: "Home",
-  recent: "Recent",
-  favorites: "Favorites",
-  tools: "Tools",
-  searchEverything: "Search everything",
-  searchPlaceholder: "Search tools, categories, recent files…",
-  dashboard: "Dashboard",
-  localBadge: "Local",
-  heroEyebrow: "DROP · runs 100% locally in your browser",
-  heroTitle1: "Everything",
-  heroTitle2: "you need.",
-  heroHighlight: "Right in your",
-  heroLead:
-    "Images. PDFs. Data. Code. Files. All processed directly inside your browser, your files never leave this device.",
-  heroSub:
-    "548 free tools to edit photos, compress images, merge and sign PDFs, clean up data, format code and convert files. No sign-up, no install.",
-  buyMeCoffee: "Buy me a coffee",
-  contact: "Contact",
-  privacy: "Privacy",
-  settings: "Settings",
-  dropAnything: "Drop anything",
-  dropSubtitle: "We’ll figure out what it is.",
-  chooseFile: "Choose file",
-  paste: "Paste",
-  nothingLeaves: "Nothing leaves this device",
-  quickActions: "Quick actions",
-  recentFiles: "Recent files",
-  yourTools: "Your tools",
-  mostUsed: "Most used",
-  browseTools: "Browse 548 tools",
-  privacyHeading1: "Your files are",
-  privacyHeading2: "processed",
-  privacyHighlight: "locally.",
-  howItWorks: "How it works",
-  runsInBrowser: "Runs in this browser · nothing uploaded",
-  browse: "Browse",
-  search: "Search",
+export const EN_BUNDLE: TranslationBundle = {
+  common: enCommon,
+  navigation: enNavigation,
+  homepage: enHomepage,
+  categories: enCategories,
+  tools: enTools,
+  settings: enSettings,
+  errors: enErrors,
 };
 
-const PARTIAL_TRANSLATIONS: Record<string, Partial<UIStrings>> = {
-  zh: {
-    home: "首页",
-    recent: "最近",
-    favorites: "收藏",
-    tools: "工具",
-    searchEverything: "搜索全部",
-    searchPlaceholder: "搜索工具、分类、最近文件…",
-    dashboard: "控制台",
-    localBadge: "本地运行",
-    heroTitle1: "你需要的",
-    heroTitle2: "一切工具。",
-    heroHighlight: "就在你的",
-    dropAnything: "拖放任意文件",
-    dropSubtitle: "我们会自动识别文件类型。",
-    chooseFile: "选择文件",
-    paste: "粘贴",
-    nothingLeaves: "文件不会离开你的设备",
-    quickActions: "快捷操作",
-    recentFiles: "最近文件",
-    yourTools: "我的工具",
-    mostUsed: "最常使用",
-    browseTools: "浏览 548 个工具",
-    contact: "联系",
-    privacy: "隐私",
-    settings: "设置",
-    buyMeCoffee: "请我喝咖啡",
-  },
-  ja: {
-    home: "ホーム",
-    recent: "最近",
-    favorites: "お気に入り",
-    tools: "ツール",
-    searchEverything: "すべて検索",
-    searchPlaceholder: "ツール、カテゴリ、最近のファイルを検索…",
-    dashboard: "ダッシュボード",
-    localBadge: "ローカル",
-    dropAnything: "ファイルをドロップ",
-    dropSubtitle: "種類を自動で判別します。",
-    chooseFile: "ファイルを選択",
-    paste: "貼り付け",
-    nothingLeaves: "端末から外部へ送信されません",
-    quickActions: "クイックアクション",
-    recentFiles: "最近のファイル",
-    yourTools: "あなたのツール",
-    mostUsed: "よく使われるツール",
-    browseTools: "548個のツールを見る",
-    contact: "お問い合わせ",
-    privacy: "プライバシー",
-    settings: "設定",
-  },
-  es: {
-    home: "Inicio",
-    recent: "Recientes",
-    favorites: "Favoritos",
-    tools: "Herramientas",
-    searchEverything: "Buscar todo",
-    searchPlaceholder: "Buscar herramientas, categorías, archivos recientes…",
-    dashboard: "Panel",
-    localBadge: "Local",
-    dropAnything: "Suelta cualquier archivo",
-    dropSubtitle: "Detectaremos qué tipo es.",
-    chooseFile: "Elegir archivo",
-    paste: "Pegar",
-    nothingLeaves: "Nada sale de este dispositivo",
-    quickActions: "Acciones rápidas",
-    recentFiles: "Archivos recientes",
-    yourTools: "Tus herramientas",
-    mostUsed: "Más usadas",
-    browseTools: "Explorar 548 herramientas",
-    contact: "Contacto",
-    privacy: "Privacidad",
-    settings: "Ajustes",
-  },
-  fr: {
-    home: "Accueil",
-    recent: "Récents",
-    favorites: "Favoris",
-    tools: "Outils",
-    searchEverything: "Tout rechercher",
-    searchPlaceholder: "Rechercher outils, catégories, fichiers récents…",
-    dashboard: "Tableau de bord",
-    localBadge: "Local",
-    dropAnything: "Déposez n’importe quoi",
-    dropSubtitle: "Nous identifierons le format.",
-    chooseFile: "Choisir un fichier",
-    paste: "Coller",
-    nothingLeaves: "Rien ne quitte cet appareil",
-    quickActions: "Actions rapides",
-    recentFiles: "Fichiers récents",
-    yourTools: "Vos outils",
-    mostUsed: "Les plus utilisés",
-    browseTools: "Parcourir 548 outils",
-    contact: "Contact",
-    privacy: "Confidentialité",
-    settings: "Paramètres",
-  },
-  de: {
-    home: "Start",
-    recent: "Zuletzt",
-    favorites: "Favoriten",
-    tools: "Werkzeuge",
-    searchEverything: "Alles durchsuchen",
-    searchPlaceholder: "Tools, Kategorien, aktuelle Dateien suchen…",
-    dashboard: "Übersicht",
-    localBadge: "Lokal",
-    dropAnything: "Beliebige Datei ablegen",
-    dropSubtitle: "Wir erkennen das Format automatisch.",
-    chooseFile: "Datei wählen",
-    paste: "Einfügen",
-    nothingLeaves: "Nichts verlässt dieses Gerät",
-    quickActions: "Schnellaktionen",
-    recentFiles: "Letzte Dateien",
-    yourTools: "Deine Tools",
-    mostUsed: "Meistgenutzt",
-    browseTools: "548 Tools durchsuchen",
-    contact: "Kontakt",
-    privacy: "Datenschutz",
-    settings: "Einstellungen",
-  },
-  hi: {
-    home: "होम",
-    recent: "हालिया",
-    favorites: "पसंदीदा",
-    tools: "टूल्स",
-    searchEverything: "सब कुछ खोजें",
-    searchPlaceholder: "टूल्स, श्रेणियाँ, हालिया फ़ाइलें खोजें…",
-    dashboard: "डैशबोर्ड",
-    localBadge: "लोकल",
-    dropAnything: "कोई भी फ़ाइल छोड़ें",
-    dropSubtitle: "हम खुद पहचान लेंगे कि यह क्या है।",
-    chooseFile: "फ़ाइल चुनें",
-    paste: "पेस्ट करें",
-    nothingLeaves: "कुछ भी इस डिवाइस से बाहर नहीं जाता",
-    quickActions: "त्वरित क्रियाएँ",
-    recentFiles: "हाल की फ़ाइलें",
-    yourTools: "आपके टूल्स",
-    mostUsed: "सबसे ज़्यादा इस्तेमाल किए गए",
-    browseTools: "548 टूल्स ब्राउज़ करें",
-    contact: "संपर्क",
-    privacy: "गोपनीयता",
-    settings: "सेटिंग्स",
-  },
-  ar: {
-    home: "الرئيسية",
-    recent: "الأخيرة",
-    favorites: "المفضلة",
-    tools: "الأدوات",
-    searchEverything: "ابحث في كل شيء",
-    searchPlaceholder: "ابحث عن الأدوات والفئات والملفات الأخيرة…",
-    dashboard: "لوحة التحكم",
-    localBadge: "محلي",
-    dropAnything: "أفلت أي ملف",
-    dropSubtitle: "سنتعرف على نوعه تلقائياً.",
-    chooseFile: "اختر ملفاً",
-    paste: "لصق",
-    nothingLeaves: "لا شيء يغادر هذا الجهاز",
-    quickActions: "إجراءات سريعة",
-    recentFiles: "الملفات الأخيرة",
-    yourTools: "أدواتك",
-    mostUsed: "الأكثر استخداماً",
-    browseTools: "تصفح 548 أداة",
-    contact: "اتصل بنا",
-    privacy: "الخصوصية",
-    settings: "الإعدادات",
-  },
-};
+const BUNDLE_CACHE = new Map<string, TranslationBundle>([["en", EN_BUNDLE]]);
 
-export function getStrings(locale: string): UIStrings {
-  const overrides = PARTIAL_TRANSLATIONS[locale];
-  if (!overrides) return EN_STRINGS;
-  return { ...EN_STRINGS, ...overrides };
+export function isValidLocale(code: string): boolean {
+  return LOCALES.some((l) => l.code === code);
+}
+
+export function isNonEnLocale(code: string): boolean {
+  return NON_EN_LOCALES.includes(code);
 }
 
 export function getLocaleOption(code: string): LocaleOption {
   return LOCALES.find((l) => l.code === code) ?? LOCALES[0];
+}
+
+export async function loadLocaleBundle(code: string): Promise<TranslationBundle> {
+  if (!isValidLocale(code) || code === "en") return EN_BUNDLE;
+  const cached = BUNDLE_CACHE.get(code);
+  if (cached) return cached;
+
+  try {
+    const [common, navigation, homepage, categories, tools, settings, errors] =
+      await Promise.all([
+        import(`../../locales/${code}/common.json`).then((m) => m.default),
+        import(`../../locales/${code}/navigation.json`).then((m) => m.default),
+        import(`../../locales/${code}/homepage.json`).then((m) => m.default),
+        import(`../../locales/${code}/categories.json`).then((m) => m.default),
+        import(`../../locales/${code}/tools.json`).then((m) => m.default),
+        import(`../../locales/${code}/settings.json`).then((m) => m.default),
+        import(`../../locales/${code}/errors.json`).then((m) => m.default),
+      ]);
+
+    const bundle: TranslationBundle = {
+      common: { ...EN_BUNDLE.common, ...common },
+      navigation: { ...EN_BUNDLE.navigation, ...navigation },
+      homepage: { ...EN_BUNDLE.homepage, ...homepage },
+      categories: { ...EN_BUNDLE.categories, ...categories },
+      tools: { ...EN_BUNDLE.tools, ...tools },
+      settings: { ...EN_BUNDLE.settings, ...settings },
+      errors: { ...EN_BUNDLE.errors, ...errors },
+    };
+    BUNDLE_CACHE.set(code, bundle);
+    return bundle;
+  } catch {
+    return EN_BUNDLE;
+  }
+}
+
+export function extractLocaleFromPath(pathname: string): {
+  locale: string;
+  basePath: string;
+} {
+  const parts = pathname.split("/").filter(Boolean);
+  if (parts.length > 0 && isNonEnLocale(parts[0])) {
+    const rest = parts.slice(1).join("/");
+    return {
+      locale: parts[0],
+      basePath: rest ? `/${rest}/` : "/",
+    };
+  }
+  return {
+    locale: "en",
+    basePath: pathname === "/" ? "/" : pathname.endsWith("/") ? pathname : `${pathname}/`,
+  };
+}
+
+export function localizePath(pathname: string, targetLocale: string): string {
+  const { basePath } = extractLocaleFromPath(pathname);
+  if (targetLocale === "en" || !isValidLocale(targetLocale)) {
+    return basePath;
+  }
+  if (basePath === "/") return `/${targetLocale}/`;
+  return `/${targetLocale}${basePath}`;
+}
+
+export function detectBrowserLocale(): string {
+  if (typeof navigator === "undefined") return "en";
+  const langs = navigator.languages?.length
+    ? navigator.languages
+    : [navigator.language || "en"];
+
+  for (const raw of langs) {
+    const norm = raw.trim();
+    if (!norm) continue;
+    const lower = norm.toLowerCase();
+    if (lower === "zh-cn" || lower === "zh-hans" || lower === "zh-sg") return "zh-CN";
+    if (lower === "zh-tw" || lower === "zh-hant" || lower === "zh-hk" || lower === "zh-mo") return "zh-TW";
+    if (lower.startsWith("tl")) return "fil";
+    if (lower.startsWith("nb") || lower.startsWith("nn")) return "no";
+    if (lower.startsWith("iw")) return "he";
+
+    const exact = LOCALES.find((l) => l.code.toLowerCase() === lower);
+    if (exact) return exact.code;
+
+    const base = lower.split("-")[0];
+    const baseMatch = LOCALES.find((l) => l.code.toLowerCase() === base);
+    if (baseMatch) return baseMatch.code;
+  }
+  return "en";
+}
+
+export function formatNumberLocale(n: number, locale: string): string {
+  try {
+    return new Intl.NumberFormat(locale).format(n);
+  } catch {
+    return String(n);
+  }
+}
+
+export function formatTemplate(
+  tpl: string,
+  vars: Record<string, string | number>
+): string {
+  return tpl.replace(/\{(\w+)\}/g, (_, k) =>
+    vars[k] !== undefined ? String(vars[k]) : `{${k}}`
+  );
 }

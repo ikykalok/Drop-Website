@@ -1,0 +1,20 @@
+{
+  "brand": "DROP",
+  "tagline": "तुमच्या डिव्हाइसवरून काहीही बाहेर जात नाही",
+  "localBadge": "लोकल",
+  "toolsCount": "{count} tools",
+  "freeToolsBadge": "548 Free Tools",
+  "allToolsLink": "All {count} {category} tools",
+  "openAction": "उघडा",
+  "copy": "कॉपी",
+  "copied": "Copied",
+  "export": "Export",
+  "download": "डाउनलोड",
+  "clear": "Clear",
+  "close": "Close",
+  "start": "Start",
+  "pause": "Pause",
+  "reset": "Reset",
+  "on": "On",
+  "off": "Off"
+}

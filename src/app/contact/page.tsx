@@ -3,14 +3,17 @@
 import React from "react";
 import Link from "next/link";
 import { Bug, Coffee, Lightbulb, Mail, MessageCircle, ShieldCheck } from "lucide-react";
+import { localizePath } from "@/lib/i18n";
+import { useApp } from "@/components/jellykit/AppContext";
 import { AppShell, SOCIAL_LINKS } from "@/components/jellykit/AppShell";
 
 export default function ContactPage() {
+  const { locale, t } = useApp();
   return (
     <AppShell
       breadcrumb={
         <div className="flex items-center gap-2 text-[13px]">
-          <span className="font-bold">Contact</span>
+          <span className="font-bold">{t.navigation.contact}</span>
         </div>
       }
     >
@@ -136,10 +139,10 @@ export default function ContactPage() {
               Buy me a coffee
             </a>
             <Link
-              href="/privacy/"
+              href={localizePath("/privacy/", locale)}
               className="h-9 px-3.5 rounded-[var(--r-sm)] border-2 border-[var(--edge-strong)] bg-[var(--paper-2)] hover:bg-[var(--hover)] text-[12.5px] font-bold inline-flex items-center"
             >
-              Privacy Center →
+              {t.settings.privacyTitle} →
             </Link>
           </div>
         </div>

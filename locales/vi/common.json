@@ -1,0 +1,20 @@
+{
+  "brand": "DROP",
+  "tagline": "Không có gì rời khỏi thiết bị của bạn",
+  "localBadge": "Cục bộ",
+  "toolsCount": "{count} tools",
+  "freeToolsBadge": "548 Free Tools",
+  "allToolsLink": "All {count} {category} tools",
+  "openAction": "Mở",
+  "copy": "Sao chép",
+  "copied": "Copied",
+  "export": "Export",
+  "download": "Tải xuống",
+  "clear": "Clear",
+  "close": "Close",
+  "start": "Start",
+  "pause": "Pause",
+  "reset": "Reset",
+  "on": "On",
+  "off": "Off"
+}

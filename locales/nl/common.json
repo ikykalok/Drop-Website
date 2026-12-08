@@ -1,0 +1,20 @@
+{
+  "brand": "DROP",
+  "tagline": "Niets verlaat je apparaat",
+  "localBadge": "Lokaal",
+  "toolsCount": "{count} tools",
+  "freeToolsBadge": "548 Free Tools",
+  "allToolsLink": "All {count} {category} tools",
+  "openAction": "Openen",
+  "copy": "Kopiëren",
+  "copied": "Gekopieerd",
+  "export": "Exporteren",
+  "download": "Downloaden",
+  "clear": "Clear",
+  "close": "Close",
+  "start": "Start",
+  "pause": "Pause",
+  "reset": "Reset",
+  "on": "On",
+  "off": "Off"
+}

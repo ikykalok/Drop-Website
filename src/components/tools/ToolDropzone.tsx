@@ -24,7 +24,7 @@ export function ToolDropzone({
   toolSlug: string;
   onFiles: (files: File[]) => void;
 }) {
-  const { pendingFile, setPendingFile, addRecentFile } = useApp();
+  const { t, pendingFile, setPendingFile, addRecentFile } = useApp();
   const inputRef = useRef<HTMLInputElement>(null);
   const [isOver, setIsOver] = useState(false);
 
@@ -103,15 +103,18 @@ export function ToolDropzone({
           onClick={() => inputRef.current?.click()}
           className="h-10 px-5 rounded-[var(--r)] bg-[var(--yellow)] text-[#141414] font-bold text-[13.5px] tactile cursor-pointer"
         >
-          {buttonLabel}
+          {buttonLabel === "Choose files" ? t.tools.chooseFiles : buttonLabel}
         </button>
         <span className="text-[12.5px] text-[var(--ink-3)] inline-flex items-center gap-1.5">
-          or paste <span className="kbd">Ctrl</span>
-          <span className="kbd">V</span>
+          {t.tools.orPaste}{" "}
+          <span className="inline-flex items-center gap-1" dir="ltr">
+            <span className="kbd">Ctrl</span>
+            <span className="kbd">V</span>
+          </span>
         </span>
       </div>
 
-      <div className="mt-5 local-note">Your files stay on this device</div>
+      <div className="mt-5 local-note">{t.tools.filesStayOnDevice}</div>
     </div>
   );
 }

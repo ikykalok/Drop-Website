@@ -1,0 +1,20 @@
+{
+  "brand": "DROP",
+  "tagline": "Nichts verlässt dieses Gerät",
+  "localBadge": "Lokal",
+  "toolsCount": "{count} tools",
+  "freeToolsBadge": "548 kostenlose Tools",
+  "allToolsLink": "All {count} {category} tools",
+  "openAction": "Öffnen",
+  "copy": "Kopieren",
+  "copied": "Kopiert",
+  "export": "Exportieren",
+  "download": "Herunterladen",
+  "clear": "Leeren",
+  "close": "Schließen",
+  "start": "Start",
+  "pause": "Pause",
+  "reset": "Reset",
+  "on": "On",
+  "off": "Off"
+}

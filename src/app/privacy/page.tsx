@@ -13,7 +13,7 @@ interface CapabilityCheck {
 }
 
 export default function PrivacyPage() {
-  const { eraseAllLocalData } = useApp();
+  const { t, eraseAllLocalData } = useApp();
   const [usage, setUsage] = useState({ usedBytes: 0, quotaBytes: 0 });
   const [caps, setCaps] = useState<CapabilityCheck[]>([]);
   const [erased, setErased] = useState(false);
@@ -74,7 +74,7 @@ export default function PrivacyPage() {
     <AppShell
       breadcrumb={
         <div className="flex items-center gap-2 text-[13px]">
-          <span className="font-bold">Privacy Center</span>
+          <span className="font-bold">{t.settings.privacyTitle}</span>
         </div>
       }
     >
@@ -82,14 +82,14 @@ export default function PrivacyPage() {
         {/* Hero */}
         <section className="rounded-[var(--r-lg)] bg-[var(--mint)] text-[#141414] p-8 sm:p-10 border-2 border-[var(--edge-strong)] shadow-[var(--sh)] space-y-4">
           <div className="local-note !text-[#141414] font-bold">
-            DROP Privacy Center
+            {t.common.brand} · {t.settings.privacyTitle}
           </div>
-          <h1 className="display text-[38px] sm:text-[52px] leading-[0.95] uppercase">
-            Your files
+          <h1 className="display text-[38px] sm:text-[52px] leading-[1.02] uppercase">
+            {t.settings.privacyHero1}
             <br />
-            stay{" "}
+            {t.settings.privacyHero2}{" "}
             <span className="inline-block px-2.5 py-0.5 rounded-[10px] border-2 border-[#141414] bg-[var(--yellow)]">
-              here.
+              {t.settings.privacyHeroMark}
             </span>
           </h1>
           <p className="text-[15px] text-[#141414]/85 font-medium max-w-[600px] leading-relaxed">

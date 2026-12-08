@@ -1,0 +1,18 @@
+{
+  "loading": "加载中",
+  "processing": "处理中",
+  "completed": "已完成",
+  "downloadReady": "Download ready",
+  "invalidFile": "Invalid file",
+  "unsupportedFormat": "Unsupported format",
+  "fileTooLarge": "File is too large",
+  "permissionDenied": "Permission denied",
+  "genericError": "Something went wrong",
+  "notFoundTitle": "页面不存在",
+  "notFoundDesc": "Try searching across all 548 local tools or return to the dashboard.",
+  "goToDashboard": "Go to dashboard",
+  "noMatches": "No tools or categories match your query.",
+  "nothingYet": "Nothing yet",
+  "noFavoritesYet": "No favorites yet",
+  "dropSomethingDashboard": "Drop something on the dashboard"
+}

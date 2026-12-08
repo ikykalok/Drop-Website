@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ALL_TOOLS, getToolBySlug } from "@/lib/catalog";
+import { buildAlternates } from "@/lib/seo";
 import { ToolWorkspace } from "@/components/tools/ToolWorkspace";
 
 export function generateStaticParams() {
@@ -18,6 +19,7 @@ export async function generateMetadata({
   return {
     title: `${tool.name} — Drop`,
     description: `${tool.description}. Runs 100% locally in your browser.`,
+    alternates: buildAlternates(`/tools/${tool.slug}/`, "en"),
   };
 }
 

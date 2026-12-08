@@ -1,0 +1,20 @@
+{
+  "brand": "DROP",
+  "tagline": "ನಿಮ್ಮ ಸಾಧನದಿಂದ ಏನೂ ಹೊರಹೋಗುವುದಿಲ್ಲ",
+  "localBadge": "ಸ್ಥಳೀಯ",
+  "toolsCount": "{count} tools",
+  "freeToolsBadge": "548 Free Tools",
+  "allToolsLink": "All {count} {category} tools",
+  "openAction": "ತೆರೆ",
+  "copy": "ನಕಲಿಸಿ",
+  "copied": "Copied",
+  "export": "Export",
+  "download": "ಡೌನ್‌ಲೋಡ್",
+  "clear": "Clear",
+  "close": "Close",
+  "start": "Start",
+  "pause": "Pause",
+  "reset": "Reset",
+  "on": "On",
+  "off": "Off"
+}

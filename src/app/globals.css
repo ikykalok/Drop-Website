@@ -426,3 +426,21 @@ html[data-theme="dark"],
 .animate-pop-in { animation: pop-in var(--dur) var(--ease) both; }
 .animate-rise-in { animation: rise-in var(--dur-slow) var(--ease) both; }
 .animate-sheet-up { animation: sheet-up var(--dur-slow) var(--ease) both; }
+
+/* RTL directional icon mirroring & zero letter-spacing for Arabic/Persian/Urdu */
+[dir="rtl"] .rtl-flip {
+  transform: scaleX(-1);
+}
+[dir="rtl"] .display,
+[dir="rtl"] .headline {
+  letter-spacing: 0 !important;
+  line-height: 1.25;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

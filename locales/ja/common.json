@@ -1,0 +1,20 @@
+{
+  "brand": "DROP",
+  "tagline": "端末から外部に送信されません",
+  "localBadge": "ローカル",
+  "toolsCount": "{count} tools",
+  "freeToolsBadge": "548 Free Tools",
+  "allToolsLink": "All {count} {category} tools",
+  "openAction": "開く",
+  "copy": "コピー",
+  "copied": "Copied",
+  "export": "書き出し",
+  "download": "ダウンロード",
+  "clear": "Clear",
+  "close": "Close",
+  "start": "Start",
+  "pause": "Pause",
+  "reset": "Reset",
+  "on": "On",
+  "off": "Off"
+}

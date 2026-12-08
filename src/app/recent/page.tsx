@@ -4,13 +4,15 @@ import React from "react";
 import Link from "next/link";
 import { Clock, Download, FileIcon, Trash2 } from "lucide-react";
 import { getToolBySlug } from "@/lib/catalog";
+import { localizePath } from "@/lib/i18n";
 import { formatBytes } from "@/lib/storage";
 import { useApp } from "@/components/jellykit/AppContext";
 import { AppShell } from "@/components/jellykit/AppShell";
 import { CategoryIcon } from "@/components/jellykit/CategoryIcon";
 
 export default function RecentPage() {
-  const { recentFiles, recentTools, clearRecentFiles, clearToolHistory } = useApp();
+  const { locale, t, recentFiles, recentTools, clearRecentFiles, clearToolHistory } = useApp();
+  const lp = (path: string) => localizePath(path, locale);
 
   const downloadBlob = (name: string, blob?: Blob) => {
     if (!blob) return;
@@ -26,32 +28,34 @@ export default function RecentPage() {
     <AppShell
       breadcrumb={
         <div className="flex items-center gap-2 text-[13px]">
-          <span className="text-[var(--ink-3)]">Library</span>
+          <span className="text-[var(--ink-3)]">{t.navigation.library}</span>
           <span className="text-[var(--ink-4)]">·</span>
-          <span className="font-semibold">Recent</span>
+          <span className="font-semibold">{t.navigation.recent}</span>
         </div>
       }
     >
       <div className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
         <div className="space-y-1">
-          <h1 className="display text-[32px]">Recent</h1>
+          <h1 className="display text-[32px]">{t.navigation.recent}</h1>
           <p className="text-[14px] text-[var(--ink-3)]">
-            Files and tools you opened recently, stored locally in this browser.
+            {t.homepage.recentFilesDesc}
           </p>
         </div>
 
         {/* Recent Files */}
         <section className="space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="headline text-[18px]">Recent files ({recentFiles.length})</h2>
+            <h2 className="headline text-[18px]">
+              {t.homepage.recentFiles} ({recentFiles.length})
+            </h2>
             {recentFiles.length > 0 && (
               <button
                 type="button"
                 onClick={clearRecentFiles}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--r-sm)] border border-[var(--edge-strong)] bg-[var(--surface)] hover:bg-[var(--hover)] text-[12px] font-medium cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--r-sm)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] hover:bg-[var(--hover)] text-[12px] font-bold cursor-pointer"
               >
                 <Trash2 className="w-3.5 h-3.5" />
-                Clear files
+                {t.common.clear}
               </button>
             )}
           </div>
@@ -61,15 +65,15 @@ export default function RecentPage() {
               <div className="w-10 h-10 rounded-[10px] bg-[var(--yellow)] text-[#141414] border-2 border-[var(--edge-strong)] flex items-center justify-center">
                 <Clock className="w-5 h-5" />
               </div>
-              <div className="font-black text-[18px]">Nothing yet</div>
+              <div className="font-black text-[18px]">{t.errors.nothingYet}</div>
               <p className="text-[13.5px] text-[var(--ink-2)] max-w-[460px]">
-                Files you open show up here so you can pick up where you left off. Only names and thumbnails are kept, in this browser.
+                {t.homepage.recentFilesDesc}
               </p>
               <Link
-                href="/"
+                href={lp("/")}
                 className="inline-block text-[13px] font-bold underline hover:text-[var(--ink)]"
               >
-                Drop something on the dashboard →
+                {t.errors.dropSomethingDashboard} →
               </Link>
             </div>
           ) : (
@@ -111,10 +115,10 @@ export default function RecentPage() {
                     )}
                     {f.toolSlug && (
                       <Link
-                        href={`/tools/${f.toolSlug}/`}
-                        className="px-2.5 py-1.5 rounded-[var(--r-sm)] bg-[var(--surface-2)] hover:bg-[var(--active)] text-[12px] font-medium"
+                        href={lp(`/tools/${f.toolSlug}/`)}
+                        className="px-2.5 py-1.5 rounded-[var(--r-sm)] bg-[var(--surface-2)] hover:bg-[var(--active)] text-[12px] font-bold"
                       >
-                        Open
+                        {t.common.openAction}
                       </Link>
                     )}
                   </div>
@@ -158,8 +162,8 @@ export default function RecentPage() {
                 return (
                   <Link
                     key={entry.slug}
-                    href={`/tools/${tool.slug}/`}
-                    className="flex items-center gap-3 p-3 rounded-[var(--r)] border border-[var(--edge)] bg-[var(--surface)] hover:bg-[var(--hover)] press"
+                    href={lp(`/tools/${tool.slug}/`)}
+                    className="flex items-center gap-3 p-3 rounded-[var(--r)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] hover:bg-[var(--paper-2)] press"
                   >
                     <CategoryIcon category={tool.primaryCategory} size="md" />
                     <div className="min-w-0">

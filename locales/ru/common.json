@@ -1,0 +1,20 @@
+{
+  "brand": "DROP",
+  "tagline": "Ничего не покидает ваше устройство",
+  "localBadge": "Локально",
+  "toolsCount": "{count} tools",
+  "freeToolsBadge": "548 Free Tools",
+  "allToolsLink": "All {count} {category} tools",
+  "openAction": "Открыть",
+  "copy": "Копировать",
+  "copied": "Скопировано",
+  "export": "Экспорт",
+  "download": "Скачать",
+  "clear": "Clear",
+  "close": "Close",
+  "start": "Start",
+  "pause": "Pause",
+  "reset": "Reset",
+  "on": "On",
+  "off": "Off"
+}

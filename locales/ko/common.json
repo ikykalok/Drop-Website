@@ -1,0 +1,20 @@
+{
+  "brand": "DROP",
+  "tagline": "어떤 파일도 기기를 떠나지 않습니다",
+  "localBadge": "로컬",
+  "toolsCount": "{count} tools",
+  "freeToolsBadge": "548 Free Tools",
+  "allToolsLink": "All {count} {category} tools",
+  "openAction": "열기",
+  "copy": "복사",
+  "copied": "Copied",
+  "export": "내보내기",
+  "download": "다운로드",
+  "clear": "Clear",
+  "close": "Close",
+  "start": "Start",
+  "pause": "Pause",
+  "reset": "Reset",
+  "on": "On",
+  "off": "Off"
+}

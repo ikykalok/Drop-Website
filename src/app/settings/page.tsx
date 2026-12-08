@@ -9,11 +9,13 @@ import { AppShell, SOCIAL_LINKS } from "@/components/jellykit/AppShell";
 
 export default function SettingsPage() {
   const {
+    t,
     settings,
     updateSettings,
     clearRecentFiles,
     clearToolHistory,
     eraseAllLocalData,
+    showToast,
   } = useApp();
   const [usage, setUsage] = useState<{ usedBytes: number; quotaBytes: number }>({
     usedBytes: 0,
@@ -30,24 +32,24 @@ export default function SettingsPage() {
   }, []);
 
   const themes: { id: ThemeMode; label: string; icon: React.ReactNode }[] = [
-    { id: "light", label: "Light", icon: <Sun className="w-3.5 h-3.5" /> },
-    { id: "dark", label: "Dark", icon: <Moon className="w-3.5 h-3.5" /> },
-    { id: "system", label: "System", icon: <Monitor className="w-3.5 h-3.5" /> },
+    { id: "light", label: t.settings.light, icon: <Sun className="w-3.5 h-3.5" /> },
+    { id: "dark", label: t.settings.dark, icon: <Moon className="w-3.5 h-3.5" /> },
+    { id: "system", label: t.settings.system, icon: <Monitor className="w-3.5 h-3.5" /> },
   ];
 
   return (
     <AppShell
       breadcrumb={
         <div className="flex items-center gap-2 text-[13px]">
-          <span className="font-bold">Settings</span>
+          <span className="font-bold">{t.settings.title}</span>
         </div>
       }
     >
       <div className="max-w-[780px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         <div className="space-y-1">
-          <h1 className="display text-[34px]">Settings</h1>
+          <h1 className="display text-[34px]">{t.settings.title}</h1>
           <p className="text-[14px] text-[var(--ink-2)] font-medium">
-            Preferences and local storage controls for DROP in this browser.
+            {t.settings.subtitle}
           </p>
         </div>
 
@@ -61,9 +63,9 @@ export default function SettingsPage() {
           {/* Theme */}
           <div className="p-5 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <div className="font-bold text-[14px]">Theme</div>
+              <div className="font-bold text-[14px]">{t.settings.theme}</div>
               <div className="text-[12.5px] text-[var(--ink-3)]">
-                Choose warm cream Light, Dark, or match your system preference.
+                {t.settings.themeDesc}
               </div>
             </div>
             <div className="inline-flex rounded-[var(--r)] border-2 border-[var(--edge-strong)] bg-[var(--paper-2)] p-1 gap-1">
@@ -89,9 +91,9 @@ export default function SettingsPage() {
           {/* Sidebar */}
           <div className="p-5 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <div className="font-bold text-[14px]">Sidebar</div>
+              <div className="font-bold text-[14px]">{t.settings.sidebar}</div>
               <div className="text-[12.5px] text-[var(--ink-3)]">
-                Keep the desktop tool sidebar expanded or collapsed.
+                {t.settings.sidebarDesc}
               </div>
             </div>
             <button
@@ -101,16 +103,16 @@ export default function SettingsPage() {
               }
               className="px-3.5 py-1.5 rounded-[var(--r-sm)] border-2 border-[var(--edge-strong)] bg-[var(--paper-2)] hover:bg-[var(--yellow)] hover:text-[#141414] text-[12.5px] font-bold cursor-pointer"
             >
-              {settings.sidebarExpanded ? "Expanded" : "Collapsed"}
+              {settings.sidebarExpanded ? t.settings.expanded : t.settings.collapsed}
             </button>
           </div>
 
           {/* Recent files */}
           <div className="p-5 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <div className="font-bold text-[14px]">Recent files</div>
+              <div className="font-bold text-[14px]">{t.settings.recentFiles}</div>
               <div className="text-[12.5px] text-[var(--ink-3)]">
-                Track recently opened filenames and thumbnails in IndexedDB.
+                {t.settings.recentFilesDesc}
               </div>
             </div>
             <div className="flex items-center gap-2">
@@ -126,18 +128,19 @@ export default function SettingsPage() {
                     : "bg-[var(--paper-2)] text-[var(--ink-3)]"
                 )}
               >
-                {settings.saveRecentFiles ? "On" : "Off"}
+                {settings.saveRecentFiles ? t.common.on : t.common.off}
               </button>
               <button
                 type="button"
                 onClick={async () => {
                   await clearRecentFiles();
                   refreshUsage();
-                  setStatusMsg("Recent files cleared.");
+                  setStatusMsg(t.errors.completed);
+                  showToast(t.errors.completed);
                 }}
                 className="px-3 py-1.5 rounded-[var(--r-sm)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] hover:bg-[var(--paper-2)] text-[12.5px] font-bold cursor-pointer"
               >
-                Clear
+                {t.common.clear}
               </button>
             </div>
           </div>
@@ -146,10 +149,10 @@ export default function SettingsPage() {
           <div className="p-5 flex flex-wrap items-center justify-between gap-4">
             <div>
               <div className="font-bold text-[14px]">
-                Keep copies of recent files
+                {t.settings.keepCopies}
               </div>
               <div className="text-[12.5px] text-[var(--ink-3)]">
-                Store local file blobs up to 25 MB in IndexedDB for instant re-download.
+                {t.settings.keepCopiesDesc}
               </div>
             </div>
             <button
@@ -164,16 +167,16 @@ export default function SettingsPage() {
                   : "bg-[var(--paper-2)] text-[var(--ink-3)]"
               )}
             >
-              {settings.keepFileCopies ? "On" : "Off"}
+              {settings.keepFileCopies ? t.common.on : t.common.off}
             </button>
           </div>
 
           {/* Clear tool history */}
           <div className="p-5 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <div className="font-bold text-[14px]">Recently used tools</div>
+              <div className="font-bold text-[14px]">{t.settings.toolHistory}</div>
               <div className="text-[12.5px] text-[var(--ink-3)]">
-                Clear the list of recently visited tools.
+                {t.settings.toolHistoryDesc}
               </div>
             </div>
             <button
@@ -181,20 +184,21 @@ export default function SettingsPage() {
               onClick={() => {
                 clearToolHistory();
                 refreshUsage();
-                setStatusMsg("Tool history cleared.");
+                setStatusMsg(t.errors.completed);
+                showToast(t.errors.completed);
               }}
               className="px-3 py-1.5 rounded-[var(--r-sm)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] hover:bg-[var(--paper-2)] text-[12.5px] font-bold cursor-pointer"
             >
-              Clear tool history
+              {t.settings.clearToolHistory}
             </button>
           </div>
 
           {/* Erase all local data */}
           <div className="p-5 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <div className="font-bold text-[14px]">Local data</div>
+              <div className="font-bold text-[14px]">{t.settings.localData}</div>
               <div className="text-[12.5px] text-[var(--ink-3)]">
-                Currently using {formatBytes(usage.usedBytes)} in this browser.
+                {formatBytes(usage.usedBytes)}
               </div>
             </div>
             <button
@@ -202,21 +206,22 @@ export default function SettingsPage() {
               onClick={async () => {
                 await eraseAllLocalData();
                 refreshUsage();
-                setStatusMsg("All local DROP data erased from this browser.");
+                setStatusMsg(t.errors.completed);
+                showToast(t.errors.completed);
               }}
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--r-sm)] border-2 border-[var(--edge-strong)] bg-[var(--danger-soft)] text-[var(--danger)] text-[12.5px] font-bold cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5" />
-              Erase all local data
+              {t.settings.eraseAll}
             </button>
           </div>
         </div>
 
         <div className="rounded-[var(--r-lg)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] p-5 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <div className="font-bold text-[14px]">Support DROP</div>
+            <div className="font-bold text-[14px]">{t.settings.supportDrop}</div>
             <div className="text-[12.5px] text-[var(--ink-3)]">
-              548 free tools with zero ads, zero tracking, and zero server uploads.
+              {t.settings.supportDropDesc}
             </div>
           </div>
           <a
@@ -226,7 +231,7 @@ export default function SettingsPage() {
             className="h-10 px-4 rounded-[var(--r)] bg-[var(--yellow)] text-[#141414] font-bold text-[13px] inline-flex items-center gap-2 tactile"
           >
             <Coffee className="w-4 h-4" />
-            Buy me a coffee
+            {t.navigation.buyMeCoffee}
           </a>
         </div>
       </div>

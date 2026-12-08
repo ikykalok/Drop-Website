@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowDown, ArrowRight, ClipboardPaste, X } from "lucide-react";
 import { detectToolsForFile, type FileDetectionResult } from "@/lib/catalog";
+import { localizePath } from "@/lib/i18n";
 import { formatBytes } from "@/lib/storage";
 import { useApp } from "./AppContext";
 import { CategoryIcon } from "./CategoryIcon";
@@ -22,7 +23,7 @@ const FORMAT_CHIPS = [
 ];
 
 export function UniversalDropzone() {
-  const { strings, setPendingFile, addRecentFile } = useApp();
+  const { locale, t, setPendingFile, addRecentFile } = useApp();
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
   const [isOver, setIsOver] = useState(false);
@@ -73,9 +74,9 @@ export function UniversalDropzone() {
       if (detected?.file) {
         setPendingFile(detected.file);
       }
-      router.push(`/tools/${slug}/`);
+      router.push(localizePath(`/tools/${slug}/`, locale));
     },
-    [detected, setPendingFile, router]
+    [detected, setPendingFile, router, locale]
   );
 
   const handlePasteAction = useCallback(async () => {
@@ -191,16 +192,16 @@ export function UniversalDropzone() {
             </div>
 
             <span className="px-2.5 py-1 rounded-full border-2 border-[var(--edge-strong)] bg-[var(--lavender)] text-[11px] font-bold text-[#141414]">
-              Universal drop
+              {t.tools.universalDrop}
             </span>
           </div>
 
           <div className="mt-5">
             <h2 className="headline text-[26px] sm:text-[30px] text-[var(--ink)]">
-              {strings.dropAnything}
+              {t.homepage.dropAnything}
             </h2>
             <p className="mt-1 text-[14px] font-medium text-[var(--ink-2)]">
-              {strings.dropSubtitle}
+              {t.homepage.dropSubtitle}
             </p>
           </div>
 
@@ -226,7 +227,7 @@ export function UniversalDropzone() {
               onClick={() => inputRef.current?.click()}
               className="h-10 px-5 rounded-[var(--r)] bg-[var(--yellow)] text-[#141414] font-bold text-[13.5px] tactile cursor-pointer"
             >
-              {strings.chooseFile}
+              {t.homepage.chooseFile}
             </button>
             <button
               type="button"
@@ -234,11 +235,13 @@ export function UniversalDropzone() {
               className="h-10 px-3.5 rounded-[var(--r)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] hover:bg-[var(--paper-2)] text-[var(--ink)] font-bold text-[13px] inline-flex items-center gap-2 cursor-pointer"
             >
               <ClipboardPaste className="w-3.5 h-3.5" />
-              <span>{strings.paste}</span>
-              <span className="kbd">Ctrl</span>
-              <span className="kbd">V</span>
+              <span>{t.homepage.paste}</span>
+              <span className="flex items-center gap-1" dir="ltr">
+                <span className="kbd">Ctrl</span>
+                <span className="kbd">V</span>
+              </span>
             </button>
-            <span className="local-note ml-auto">{strings.nothingLeaves}</span>
+            <span className="local-note ms-auto">{t.homepage.nothingLeaves}</span>
           </div>
         </>
       ) : (
@@ -276,7 +279,7 @@ export function UniversalDropzone() {
             </p>
 
             <p className="local-note mt-auto pt-4">
-              Read by this tab only, not uploaded
+              {t.tools.readByTabOnly}
             </p>
           </div>
 
@@ -284,9 +287,9 @@ export function UniversalDropzone() {
           <div
             className="flex flex-col gap-2 p-4 bg-[var(--surface)]"
             role="list"
-            aria-label="Open with"
+            aria-label={t.tools.openWith}
           >
-            <p className="label mb-0.5 text-[var(--ink-2)]">Open with</p>
+            <p className="label mb-0.5 text-[var(--ink-2)]">{t.tools.openWith}</p>
             {detected.result.recommendations.map((rec, i) => {
               const isPrimary = i === 0;
               return (
@@ -326,7 +329,7 @@ export function UniversalDropzone() {
                       Enter
                     </span>
                   ) : (
-                    <ArrowRight className="w-4 h-4 shrink-0 opacity-80" />
+                    <ArrowRight className="w-4 h-4 shrink-0 opacity-80 rtl-flip" />
                   )}
                 </button>
               );

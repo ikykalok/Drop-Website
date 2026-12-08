@@ -8,7 +8,6 @@ import {
   Coffee,
   HardDrive,
   Lock,
-  Mail,
   Search,
   ShieldCheck,
   ShieldOff,
@@ -23,6 +22,7 @@ import {
   MOST_USED_SLUGS,
   QUICK_ACTION_SLUGS,
 } from "@/lib/catalog";
+import { formatNumberLocale, formatTemplate, localizePath } from "@/lib/i18n";
 import { formatBytes } from "@/lib/storage";
 import { useApp } from "@/components/jellykit/AppContext";
 import { AppShell, SOCIAL_LINKS } from "@/components/jellykit/AppShell";
@@ -45,8 +45,9 @@ const COMMON_TASK_SLUGS = [
 ];
 
 export default function HomePage() {
-  const { strings, favorites, recentFiles, recentTools, setSearchOpen } = useApp();
+  const { locale, t, favorites, recentFiles, recentTools, setSearchOpen } = useApp();
 
+  const lp = (path: string) => localizePath(path, locale);
   const quickTools = QUICK_ACTION_SLUGS.map(getToolBySlug).filter(Boolean);
   const mostUsedTools = MOST_USED_SLUGS.map(getToolBySlug).filter(Boolean);
   const commonTasks = COMMON_TASK_SLUGS.map(getToolBySlug).filter(Boolean);
@@ -62,43 +63,43 @@ export default function HomePage() {
   return (
     <AppShell>
       <div className="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9 space-y-12">
-        {/* Hero + Universal Dropzone (Zero Sponsors) */}
+        {/* Hero + Universal Dropzone (Zero Sponsors, No Hero Contact Button) */}
         <section className="grid grid-cols-1 xl:grid-cols-[0.95fr_1.05fr] gap-8 items-center">
           <div className="space-y-5">
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[var(--edge-strong)] bg-[var(--yellow)] px-3 py-1 text-[12px] font-extrabold text-[#141414] shadow-[var(--sh-sm)]">
                 <ShieldCheck className="w-3.5 h-3.5" />
-                DROP · 100% Browser-Local
+                {t.homepage.heroEyebrow}
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[var(--edge-strong)] bg-[var(--mint)] px-3 py-1 text-[12px] font-bold text-[#141414]">
-                548 Free Tools
+                {t.common.freeToolsBadge}
               </span>
             </div>
 
-            <h1 className="text-[42px] leading-[0.95] font-black tracking-[-0.04em] sm:text-[54px] text-[var(--ink)]">
-              Everything
+            <h1 className="text-[42px] leading-[0.96] font-black tracking-[-0.04em] sm:text-[54px] text-[var(--ink)]">
+              {t.homepage.heroTitle1}
               <br />
-              you need.
-              <span className="block mt-2.5 text-[0.62em] font-extrabold tracking-[-0.03em] leading-[1.12]">
-                Right in your{" "}
+              {t.homepage.heroTitle2}
+              <span className="block mt-2.5 text-[0.62em] font-extrabold tracking-[-0.03em] leading-[1.14]">
+                {t.homepage.heroHighlight}{" "}
                 <span className="inline-block px-2.5 py-0.5 rounded-[10px] border-2 border-[var(--edge-strong)] bg-[var(--yellow)] text-[#141414] shadow-[var(--sh-sm)]">
-                  browser.
+                  {t.homepage.heroBrowser}
                 </span>
               </span>
             </h1>
 
             <p className="text-[15.5px] text-[var(--ink-2)] max-w-[520px] leading-relaxed">
               <strong className="text-[var(--ink)] font-bold">
-                Images. PDFs. Data. Code. Audio. Video. Files.
+                {t.homepage.heroLead}
               </strong>{" "}
-              All processed directly inside your browser — your files never leave this device.
+              {t.homepage.heroLeadDesc}
             </p>
 
             <p className="text-[14px] text-[var(--ink-3)] max-w-[520px] leading-relaxed">
-              Edit photos, compress images, merge and sign PDFs, clean CSV &amp; JSON, format code, and convert media. No sign-up, no install, no server uploads.
+              {t.homepage.heroSub}
             </p>
 
-            {/* Clean Search Trigger + CTAs */}
+            {/* Search + Buy Me a Coffee CTAs (Contact removed from Hero) */}
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
                 type="button"
@@ -106,9 +107,11 @@ export default function HomePage() {
                 className="h-11 px-4 rounded-[var(--r)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] hover:bg-[var(--paper-2)] text-[var(--ink)] font-bold text-[13.5px] inline-flex items-center gap-2.5 shadow-[var(--sh-sm)] cursor-pointer"
               >
                 <Search className="w-4 h-4" />
-                <span>Search 548 tools…</span>
-                <span className="kbd">Ctrl</span>
-                <span className="kbd">K</span>
+                <span>{t.homepage.searchCta}</span>
+                <span className="flex items-center gap-1" dir="ltr">
+                  <span className="kbd">Ctrl</span>
+                  <span className="kbd">K</span>
+                </span>
               </button>
               <a
                 href={SOCIAL_LINKS.coffee}
@@ -117,15 +120,8 @@ export default function HomePage() {
                 className="h-11 px-4 rounded-[var(--r)] bg-[var(--yellow)] text-[#141414] font-bold text-[13.5px] inline-flex items-center gap-2 tactile"
               >
                 <Coffee className="w-4 h-4" />
-                <span>{strings.buyMeCoffee}</span>
+                <span>{t.navigation.buyMeCoffee}</span>
               </a>
-              <Link
-                href="/contact/"
-                className="h-11 px-4 rounded-[var(--r)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] hover:bg-[var(--paper-2)] text-[var(--ink)] font-bold text-[13.5px] inline-flex items-center gap-2"
-              >
-                <Mail className="w-4 h-4" />
-                <span>{strings.contact}</span>
-              </Link>
             </div>
           </div>
 
@@ -136,27 +132,32 @@ export default function HomePage() {
 
         {/* Mobile Category Strip */}
         <section className="lg:hidden -mx-4 px-4 overflow-x-auto flex items-center gap-2 pb-1">
-          {CATEGORIES.map((cat) => (
-            <Link
-              key={cat.id}
-              href={`/${cat.id}/`}
-              className="shrink-0 inline-flex items-center gap-2 px-3 py-1.5 rounded-full border-2 border-[var(--edge-strong)] bg-[var(--surface)] text-[12.5px] font-bold"
-            >
-              <CategoryIcon category={cat.id} size="xs" />
-              <span>{cat.shortName}</span>
-            </Link>
-          ))}
+          {CATEGORIES.map((cat) => {
+            const catShort =
+              (t.categories as Record<string, string>)[`${cat.id}_short`] ??
+              cat.shortName;
+            return (
+              <Link
+                key={cat.id}
+                href={lp(`/${cat.id}/`)}
+                className="shrink-0 inline-flex items-center gap-2 px-3 py-1.5 rounded-full border-2 border-[var(--edge-strong)] bg-[var(--surface)] text-[12.5px] font-bold"
+              >
+                <CategoryIcon category={cat.id} size="xs" />
+                <span>{catShort}</span>
+              </Link>
+            );
+          })}
         </section>
 
         {/* Quick Actions */}
         <section className="space-y-3.5">
-          <h2 className="headline text-[21px]">{strings.quickActions}</h2>
+          <h2 className="headline text-[21px]">{t.homepage.quickActions}</h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 gap-3">
             {quickTools.map((tool) =>
               tool ? (
                 <Link
                   key={tool.slug}
-                  href={`/tools/${tool.slug}/`}
+                  href={lp(`/tools/${tool.slug}/`)}
                   className="group flex items-center gap-3 p-3 rounded-[var(--r)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] hover:bg-[var(--paper-2)] press"
                 >
                   <CategoryIcon
@@ -179,13 +180,13 @@ export default function HomePage() {
             <div className="flex items-center justify-between">
               <h2 className="headline text-[18px] flex items-center gap-2">
                 <Clock className="w-4 h-4" />
-                Recently used
+                {t.homepage.recentlyUsed}
               </h2>
               <Link
-                href="/recent/"
+                href={lp("/recent/")}
                 className="text-[12.5px] font-bold text-[var(--ink-2)] hover:underline"
               >
-                All →
+                {t.navigation.recent} →
               </Link>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -193,7 +194,7 @@ export default function HomePage() {
                 tool ? (
                   <Link
                     key={tool.slug}
-                    href={`/tools/${tool.slug}/`}
+                    href={lp(`/tools/${tool.slug}/`)}
                     className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[var(--r)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] hover:bg-[var(--paper-2)] text-[12.5px] font-bold press"
                   >
                     <CategoryIcon category={tool.primaryCategory} size="xs" />
@@ -209,20 +210,22 @@ export default function HomePage() {
         <section className="grid grid-cols-1 lg:grid-cols-[1.5fr_0.85fr] gap-6">
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <h2 className="headline text-[20px]">{strings.recentFiles}</h2>
+              <h2 className="headline text-[20px]">{t.homepage.recentFiles}</h2>
               <Link
-                href="/recent/"
+                href={lp("/recent/")}
                 className="text-[12.5px] font-bold text-[var(--ink-2)] hover:underline"
               >
-                All →
+                {t.navigation.recent} →
               </Link>
             </div>
 
             {recentFiles.length === 0 ? (
               <div className="rounded-[var(--r-lg)] border-2 border-dashed border-[var(--edge-strong)] bg-[var(--surface)] stripes p-6 min-h-[180px] flex flex-col justify-center">
-                <div className="font-extrabold text-[18px]">Nothing here yet</div>
+                <div className="font-extrabold text-[18px]">
+                  {t.homepage.nothingHereYet}
+                </div>
                 <p className="mt-1 text-[14px] text-[var(--ink-2)] max-w-[440px]">
-                  Files you open show up here so you can pick up where you left off. Only names and thumbnails are kept, in this browser.
+                  {t.homepage.recentFilesDesc}
                 </p>
               </div>
             ) : (
@@ -230,7 +233,7 @@ export default function HomePage() {
                 {recentFiles.slice(0, 4).map((f) => (
                   <Link
                     key={f.id}
-                    href={f.toolSlug ? `/tools/${f.toolSlug}/` : "/recent/"}
+                    href={lp(f.toolSlug ? `/tools/${f.toolSlug}/` : "/recent/")}
                     className="flex items-center gap-3 p-3.5 rounded-[var(--r)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] hover:bg-[var(--paper-2)] press"
                   >
                     {f.thumbnailDataUrl ? (
@@ -244,7 +247,7 @@ export default function HomePage() {
                     )}
                     <div className="min-w-0">
                       <div className="text-[13.5px] font-bold truncate">
-                        {f.name}
+                        <bdi>{f.name}</bdi>
                       </div>
                       <div className="text-[11.5px] text-[var(--ink-3)] font-medium">
                         {formatBytes(f.size)}
@@ -259,12 +262,12 @@ export default function HomePage() {
 
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <h2 className="headline text-[20px]">{strings.yourTools}</h2>
+              <h2 className="headline text-[20px]">{t.homepage.yourTools}</h2>
               <Link
-                href="/favorites/"
+                href={lp("/favorites/")}
                 className="text-[12.5px] font-bold text-[var(--ink-2)] hover:underline"
               >
-                All →
+                {t.navigation.favorites} →
               </Link>
             </div>
 
@@ -273,23 +276,25 @@ export default function HomePage() {
                 <div className="w-9 h-9 rounded-[8px] border-2 border-[var(--edge-strong)] bg-[var(--yellow)] flex items-center justify-center mb-3">
                   <Star className="w-4 h-4 text-[#141414]" />
                 </div>
-                <div className="font-extrabold text-[16px]">Pin your favorites</div>
+                <div className="font-extrabold text-[16px]">
+                  {t.homepage.pinFavorites}
+                </div>
                 <p className="mt-1 text-[13px] text-[var(--ink-2)]">
-                  Tap the star on any tool to keep it here. Favorites are stored in this browser.
+                  {t.homepage.pinFavoritesDesc}
                 </p>
               </div>
             ) : (
               <div className="rounded-[var(--r-lg)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] p-3 space-y-1.5">
-                {favoriteTools.slice(0, 4).map((t) =>
-                  t ? (
+                {favoriteTools.slice(0, 4).map((tItem) =>
+                  tItem ? (
                     <Link
-                      key={t.slug}
-                      href={`/tools/${t.slug}/`}
+                      key={tItem.slug}
+                      href={lp(`/tools/${tItem.slug}/`)}
                       className="flex items-center gap-2.5 p-2 rounded-[var(--r-sm)] hover:bg-[var(--paper-2)]"
                     >
-                      <CategoryIcon category={t.primaryCategory} size="sm" />
+                      <CategoryIcon category={tItem.primaryCategory} size="sm" />
                       <span className="text-[13px] font-bold truncate">
-                        {t.name}
+                        {tItem.name}
                       </span>
                     </Link>
                   ) : null
@@ -302,22 +307,26 @@ export default function HomePage() {
         {/* Popular Tools (Most Used) */}
         <section className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="headline text-[22px]">Popular tools</h2>
+            <h2 className="headline text-[22px]">{t.homepage.popularTools}</h2>
             <span className="text-[12.5px] font-semibold text-[var(--ink-3)]">
-              Top 16 in DROP
+              {t.homepage.top16Label}
             </span>
           </div>
           <div className="rounded-[var(--r-lg)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] shadow-[var(--sh)] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 overflow-hidden">
             {mostUsedTools.map((tool, i) => {
               if (!tool) return null;
               const num = String(i + 1).padStart(2, "0");
+              const catShort =
+                (t.categories as Record<string, string>)[
+                  `${tool.primaryCategory}_short`
+                ] ?? tool.primaryCategory;
               return (
                 <Link
                   key={tool.slug}
-                  href={`/tools/${tool.slug}/`}
+                  href={lp(`/tools/${tool.slug}/`)}
                   className="flex items-center gap-3.5 px-4 py-3 bg-[var(--surface)] hover:bg-[var(--paper-2)] transition-colors border-b border-[var(--line-soft)]"
                 >
-                  <span className="font-mono text-[14px] font-black text-[var(--ink-3)] w-6 shrink-0">
+                  <span className="font-mono text-[14px] font-black text-[var(--ink-3)] w-6 shrink-0 tabular-nums">
                     {num}
                   </span>
                   <CategoryIcon category={tool.primaryCategory} size="md" />
@@ -325,8 +334,8 @@ export default function HomePage() {
                     <div className="text-[14px] font-black truncate">
                       {tool.name}
                     </div>
-                    <div className="text-[12px] text-[var(--ink-3)] font-medium capitalize">
-                      {tool.primaryCategory}
+                    <div className="text-[12px] text-[var(--ink-3)] font-medium">
+                      {catShort}
                     </div>
                   </div>
                 </Link>
@@ -337,13 +346,13 @@ export default function HomePage() {
 
         {/* Common Tasks */}
         <section className="space-y-3">
-          <h2 className="headline text-[20px]">Common tasks</h2>
+          <h2 className="headline text-[20px]">{t.homepage.commonTasks}</h2>
           <div className="flex flex-wrap gap-2">
             {commonTasks.map((tool) =>
               tool ? (
                 <Link
                   key={tool.slug}
-                  href={`/tools/${tool.slug}/`}
+                  href={lp(`/tools/${tool.slug}/`)}
                   className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border-2 border-[var(--edge-strong)] bg-[var(--surface)] hover:bg-[var(--yellow)] hover:text-[#141414] text-[12.5px] font-bold press"
                 >
                   <CategoryIcon category={tool.primaryCategory} size="xs" />
@@ -356,24 +365,29 @@ export default function HomePage() {
 
         {/* Browse by Category */}
         <section className="space-y-4">
-          <h2 className="headline text-[22px]">Browse by category</h2>
+          <h2 className="headline text-[22px]">{t.homepage.browseByCategory}</h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-            {showcaseCategories.map((cat) => (
-              <Link
-                key={cat.id}
-                href={`/${cat.id}/`}
-                data-cat={cat.id}
-                className="p-4 rounded-[var(--r-lg)] border-2 border-[var(--edge-strong)] bg-[var(--cat-tint)] hover:bg-[var(--cat-soft)] press flex flex-col justify-between gap-5"
-              >
-                <div className="flex items-center justify-between">
-                  <CategoryIcon category={cat.id} size="md" />
-                  <span className="font-mono text-[13px] font-black text-[var(--ink)]">
-                    {cat.count}
-                  </span>
-                </div>
-                <div className="font-black text-[14px]">{cat.shortName}</div>
-              </Link>
-            ))}
+            {showcaseCategories.map((cat) => {
+              const catShort =
+                (t.categories as Record<string, string>)[`${cat.id}_short`] ??
+                cat.shortName;
+              return (
+                <Link
+                  key={cat.id}
+                  href={lp(`/${cat.id}/`)}
+                  data-cat={cat.id}
+                  className="p-4 rounded-[var(--r-lg)] border-2 border-[var(--edge-strong)] bg-[var(--cat-tint)] hover:bg-[var(--cat-soft)] press flex flex-col justify-between gap-5"
+                >
+                  <div className="flex items-center justify-between">
+                    <CategoryIcon category={cat.id} size="md" />
+                    <span className="font-mono text-[13px] font-black text-[var(--ink)] tabular-nums">
+                      {formatNumberLocale(cat.count, locale)}
+                    </span>
+                  </div>
+                  <div className="font-black text-[14px]">{catShort}</div>
+                </Link>
+              );
+            })}
           </div>
         </section>
 
@@ -381,12 +395,21 @@ export default function HomePage() {
         <div className="space-y-12 pt-2">
           {showcaseCategories.map((cat) => {
             const catTools = getToolsByCategory(cat.id);
+            const catName =
+              (t.categories as Record<string, string>)[`${cat.id}_name`] ??
+              cat.name;
+            const catShort =
+              (t.categories as Record<string, string>)[`${cat.id}_short`] ??
+              cat.shortName;
+            const catDesc =
+              (t.categories as Record<string, string>)[`${cat.id}_desc`] ??
+              cat.description;
             const featured = cat.featured
               .slice(0, 2)
               .map(getToolBySlug)
               .filter(Boolean);
             const rest = catTools
-              .filter((t) => !cat.featured.slice(0, 2).includes(t.slug))
+              .filter((item) => !cat.featured.slice(0, 2).includes(item.slug))
               .slice(0, 6);
 
             return (
@@ -401,30 +424,30 @@ export default function HomePage() {
                       <span className="px-2 py-0.5 rounded-[6px] border-2 border-[var(--edge-strong)] bg-[var(--cat)] text-[#141414] font-mono">
                         {cat.num}
                       </span>
-                      <span className="text-[var(--ink-2)]">{cat.shortName}</span>
+                      <span className="text-[var(--ink-2)]">{catShort}</span>
                     </div>
                     <h2 className="display text-[28px] sm:text-[34px]">
-                      {cat.name}
+                      {catName}
                     </h2>
                     <p className="text-[14px] text-[var(--ink-2)] font-medium">
-                      {cat.description}
+                      {catDesc}
                     </p>
                   </div>
 
                   <Link
-                    href={`/${cat.id}/`}
+                    href={lp(`/${cat.id}/`)}
                     className="inline-flex items-center gap-3 group"
                   >
-                    <div className="text-right">
-                      <div className="font-mono text-[22px] font-black leading-none">
-                        {cat.count}
+                    <div className="text-end">
+                      <div className="font-mono text-[22px] font-black leading-none tabular-nums">
+                        {formatNumberLocale(cat.count, locale)}
                       </div>
                       <div className="text-[11px] font-semibold text-[var(--ink-3)]">
-                        tools
+                        {t.navigation.tools}
                       </div>
                     </div>
                     <span className="w-10 h-10 rounded-[var(--r)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] group-hover:bg-[var(--cat)] group-hover:text-[#141414] flex items-center justify-center transition-colors">
-                      <ArrowRight className="w-4 h-4" />
+                      <ArrowRight className="w-4 h-4 rtl-flip" />
                     </span>
                   </Link>
                 </div>
@@ -434,14 +457,14 @@ export default function HomePage() {
                     tool ? (
                       <Link
                         key={tool.slug}
-                        href={`/tools/${tool.slug}/`}
+                        href={lp(`/tools/${tool.slug}/`)}
                         className="rounded-[var(--r-lg)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] overflow-hidden flex flex-col justify-between press"
                       >
                         <div className="min-h-[150px] bg-[var(--cat-soft)] border-b-2 border-[var(--edge)] px-6 py-6 flex flex-col justify-between stripes">
                           <div className="flex items-center justify-between text-[11px] font-bold text-[#141414] mb-3">
-                            <span>{cat.shortName}</span>
+                            <span>{catShort}</span>
                             <span className="px-2 py-0.5 rounded bg-[var(--surface)] border border-[var(--edge-strong)] text-[var(--ink)]">
-                              Featured
+                              {t.homepage.featured}
                             </span>
                           </div>
                           <div className="flex items-center justify-center flex-1">
@@ -458,8 +481,8 @@ export default function HomePage() {
                           <p className="text-[13px] text-[var(--ink-2)] line-clamp-2">
                             {tool.description}
                           </p>
-                          <div className="pt-1 text-right text-[12.5px] font-bold text-[var(--ink)]">
-                            Open →
+                          <div className="pt-1 text-end text-[12.5px] font-bold text-[var(--ink)]">
+                            {t.common.openAction} →
                           </div>
                         </div>
                       </Link>
@@ -471,7 +494,7 @@ export default function HomePage() {
                       {rest.map((tool) => (
                         <Link
                           key={tool.slug}
-                          href={`/tools/${tool.slug}/`}
+                          href={lp(`/tools/${tool.slug}/`)}
                           className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-[var(--paper-2)] transition-colors"
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
@@ -485,15 +508,19 @@ export default function HomePage() {
                               </div>
                             </div>
                           </div>
-                          <ArrowRight className="w-3.5 h-3.5 text-[var(--ink)] shrink-0" />
+                          <ArrowRight className="w-3.5 h-3.5 text-[var(--ink)] shrink-0 rtl-flip" />
                         </Link>
                       ))}
                     </div>
                     <Link
-                      href={`/${cat.id}/`}
+                      href={lp(`/${cat.id}/`)}
                       className="px-4 py-3 text-[12.5px] font-extrabold text-[var(--ink)] bg-[var(--paper-2)] hover:bg-[var(--cat-tint)] border-t-2 border-[var(--edge)]"
                     >
-                      All {cat.count} {cat.shortName} tools →
+                      {formatTemplate(t.common.allToolsLink, {
+                        count: formatNumberLocale(cat.count, locale),
+                        category: catShort,
+                      })}{" "}
+                      →
                     </Link>
                   </div>
                 </div>
@@ -507,21 +534,21 @@ export default function HomePage() {
           data-cat="security"
           className="rounded-[var(--r-lg)] border-2 border-[var(--edge-strong)] shadow-[var(--sh)] overflow-hidden grid grid-cols-1 lg:grid-cols-2"
         >
-          <div className="bg-[var(--mint)] text-[#141414] p-6 sm:p-8 flex flex-col justify-between gap-6 border-b-2 lg:border-b-0 lg:border-r-2 border-[var(--edge-strong)]">
+          <div className="bg-[var(--mint)] text-[#141414] p-6 sm:p-8 flex flex-col justify-between gap-6 border-b-2 lg:border-b-0 lg:border-e-2 border-[var(--edge-strong)]">
             <div className="space-y-4">
               <div className="inline-flex items-center gap-2 text-[12px] font-bold">
                 <span className="px-2 py-0.5 rounded-[6px] border-2 border-[#141414] bg-[var(--yellow)] text-[#141414] font-mono">
                   12
                 </span>
-                <span>Privacy-first architecture</span>
+                <span>{t.homepage.privacyTag}</span>
               </div>
 
-              <h2 className="display text-[32px] sm:text-[42px] leading-[0.98]">
-                {strings.privacyHeading1}
+              <h2 className="display text-[32px] sm:text-[42px] leading-[1.02]">
+                {t.homepage.privacyHeading1}
                 <br />
-                {strings.privacyHeading2}{" "}
+                {t.homepage.privacyHeading2}{" "}
                 <span className="inline-block px-2.5 py-0.5 rounded-[10px] border-2 border-[#141414] bg-[var(--yellow)]">
-                  {strings.privacyHighlight}
+                  {t.homepage.privacyHighlight}
                 </span>
               </h2>
 
@@ -529,37 +556,29 @@ export default function HomePage() {
                 <div className="flex items-start gap-2.5">
                   <ShieldOff className="w-4 h-4 mt-0.5 shrink-0" />
                   <div>
-                    <div className="font-extrabold">No uploads</div>
-                    <p className="text-[#2a2723]">
-                      Files are read by this tab and processed with browser APIs.
-                    </p>
+                    <div className="font-extrabold">{t.homepage.noUploads}</div>
+                    <p className="text-[#2a2723]">{t.homepage.noUploadsDesc}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-2.5">
                   <UserX className="w-4 h-4 mt-0.5 shrink-0" />
                   <div>
-                    <div className="font-extrabold">No account</div>
-                    <p className="text-[#2a2723]">
-                      Nothing to sign in to. No tracking of your files.
-                    </p>
+                    <div className="font-extrabold">{t.homepage.noAccount}</div>
+                    <p className="text-[#2a2723]">{t.homepage.noAccountDesc}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-2.5">
                   <Lock className="w-4 h-4 mt-0.5 shrink-0" />
                   <div>
-                    <div className="font-extrabold">No cloud AI</div>
-                    <p className="text-[#2a2723]">
-                      No external processing services, ever.
-                    </p>
+                    <div className="font-extrabold">{t.homepage.noCloudAi}</div>
+                    <p className="text-[#2a2723]">{t.homepage.noCloudAiDesc}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-2.5">
                   <WifiOff className="w-4 h-4 mt-0.5 shrink-0" />
                   <div>
-                    <div className="font-extrabold">Works offline</div>
-                    <p className="text-[#2a2723]">
-                      Once loaded, the tools keep working without a connection.
-                    </p>
+                    <div className="font-extrabold">{t.homepage.worksOffline}</div>
+                    <p className="text-[#2a2723]">{t.homepage.worksOfflineDesc}</p>
                   </div>
                 </div>
               </div>
@@ -567,25 +586,25 @@ export default function HomePage() {
 
             <div>
               <Link
-                href="/privacy/"
+                href={lp("/privacy/")}
                 className="inline-flex items-center gap-2 h-10 px-5 rounded-[var(--r)] bg-[var(--surface)] text-[#141414] font-bold text-[13px] tactile"
               >
-                <span>{strings.howItWorks}</span>
-                <ArrowRight className="w-4 h-4" />
+                <span>{t.homepage.howItWorks}</span>
+                <ArrowRight className="w-4 h-4 rtl-flip" />
               </Link>
             </div>
           </div>
 
           <div className="bg-[var(--surface)] p-6 sm:p-8 flex flex-col justify-between">
             <div>
-              <div className="text-[12px] font-bold uppercase tracking-wider text-[var(--ink-3)] mb-3">
-                Security &amp; Privacy tools · 36
+              <div className="text-[12px] font-bold text-[var(--ink-3)] mb-3">
+                {t.categories.security_name} · 36
               </div>
               <div className="divide-y divide-[var(--line-soft)]">
                 {privacyTools.map((tool) => (
                   <Link
                     key={tool.slug}
-                    href={`/tools/${tool.slug}/`}
+                    href={lp(`/tools/${tool.slug}/`)}
                     className="flex items-center justify-between gap-3 py-2.5 hover:bg-[var(--paper-2)] px-2 -mx-2 rounded-[var(--r-sm)] transition-colors"
                   >
                     <div className="flex items-center gap-3 min-w-0">
@@ -599,7 +618,7 @@ export default function HomePage() {
                         </div>
                       </div>
                     </div>
-                    <ArrowRight className="w-3.5 h-3.5 text-[var(--ink)] shrink-0" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[var(--ink)] shrink-0 rtl-flip" />
                   </Link>
                 ))}
               </div>
@@ -608,10 +627,10 @@ export default function HomePage() {
             <div className="pt-4 mt-2 border-t-2 border-[var(--edge)] flex items-center justify-between text-[12px] text-[var(--ink-2)] font-semibold">
               <span className="inline-flex items-center gap-1.5">
                 <HardDrive className="w-3.5 h-3.5" />
-                IndexedDB local storage
+                {t.homepage.indexedDbStorage}
               </span>
-              <Link href="/security/" className="font-bold hover:underline">
-                All 36 security tools →
+              <Link href={lp("/security/")} className="font-bold hover:underline">
+                {t.homepage.allSecurityTools} →
               </Link>
             </div>
           </div>

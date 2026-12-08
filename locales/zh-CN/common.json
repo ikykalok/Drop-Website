@@ -1,0 +1,20 @@
+{
+  "brand": "DROP",
+  "tagline": "所有文件均不离开您的设备",
+  "localBadge": "本地运行",
+  "toolsCount": "{count} tools",
+  "freeToolsBadge": "548 款免费工具",
+  "allToolsLink": "All {count} {category} tools",
+  "openAction": "打开",
+  "copy": "复制",
+  "copied": "已复制",
+  "export": "导出",
+  "download": "下载",
+  "clear": "Clear",
+  "close": "Close",
+  "start": "Start",
+  "pause": "Pause",
+  "reset": "Reset",
+  "on": "On",
+  "off": "Off"
+}

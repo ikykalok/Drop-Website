@@ -1,0 +1,20 @@
+{
+  "brand": "DROP",
+  "tagline": "Tidak ada yang keluar dari perangkat Anda",
+  "localBadge": "Lokal",
+  "toolsCount": "{count} tools",
+  "freeToolsBadge": "548 Free Tools",
+  "allToolsLink": "All {count} {category} tools",
+  "openAction": "Buka",
+  "copy": "Salin",
+  "copied": "Copied",
+  "export": "Export",
+  "download": "Unduh",
+  "clear": "Clear",
+  "close": "Close",
+  "start": "Start",
+  "pause": "Pause",
+  "reset": "Reset",
+  "on": "On",
+  "off": "Off"
+}
