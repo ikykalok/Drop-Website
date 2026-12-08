@@ -104,26 +104,26 @@ export function CommandPalette() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 backdrop-blur-[2px] pt-[12vh] px-4 animate-fade-in"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/45 backdrop-blur-[2px] pt-[12vh] px-4 animate-fade-in"
       onClick={() => setSearchOpen(false)}
     >
       <div
-        className="w-full max-w-[620px] rounded-[var(--r-lg)] border border-[var(--edge-strong)] bg-[var(--surface)] shadow-[var(--sh-xl)] overflow-hidden animate-pop-in"
+        className="w-full max-w-[640px] rounded-[var(--r-lg)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] shadow-[var(--sh-xl)] overflow-hidden animate-pop-in"
         onClick={(e) => e.stopPropagation()}
         onKeyDown={handleKeyDown}
         role="dialog"
         aria-modal="true"
-        aria-label="Search tools"
+        aria-label="Search DROP tools"
       >
-        <div className="flex items-center gap-3 px-4 py-3 border-b border-[var(--edge)]">
-          <Search className="w-4 h-4 text-[var(--ink-3)] shrink-0" />
+        <div className="flex items-center gap-3 px-4 py-3.5 border-b-2 border-[var(--edge)] bg-[var(--paper-2)]">
+          <Search className="w-4 h-4 text-[var(--ink)] shrink-0" />
           <input
             ref={inputRef}
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={strings.searchPlaceholder}
-            className="flex-1 bg-transparent text-[15px] text-[var(--ink)] placeholder:text-[var(--ink-4)] outline-none"
+            className="flex-1 bg-transparent text-[15px] font-medium text-[var(--ink)] placeholder:text-[var(--ink-4)] outline-none"
           />
           <button
             type="button"
@@ -134,7 +134,7 @@ export function CommandPalette() {
           </button>
         </div>
 
-        <div className="max-h-[420px] overflow-y-auto p-2 space-y-0.5">
+        <div className="max-h-[420px] overflow-y-auto p-2 space-y-1">
           {items.length === 0 ? (
             <div className="py-12 text-center text-sm text-[var(--ink-3)]">
               No tools or categories match &ldquo;{query}&rdquo;.
@@ -149,22 +149,22 @@ export function CommandPalette() {
                   onMouseEnter={() => setActiveIndex(idx)}
                   onClick={() => handleSelect(item.href)}
                   className={cn(
-                    "w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-[var(--r)] text-left transition-colors cursor-pointer",
+                    "w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-[var(--r)] text-left transition-colors cursor-pointer border-2",
                     isActive
-                      ? "bg-[var(--yellow)] text-[#161513]"
-                      : "text-[var(--ink)] hover:bg-[var(--hover)]"
+                      ? "bg-[var(--yellow)] text-[#141414] border-[var(--edge-strong)]"
+                      : "border-transparent text-[var(--ink)] hover:bg-[var(--hover)]"
                   )}
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <CategoryIcon category={item.category} size="sm" />
                     <div className="min-w-0 truncate">
-                      <span className="font-semibold text-[13.5px] mr-2">
+                      <span className="font-bold text-[13.5px] mr-2">
                         {item.title}
                       </span>
                       <span
                         className={cn(
                           "text-[12.5px] truncate",
-                          isActive ? "text-[#161513]/75" : "text-[var(--ink-3)]"
+                          isActive ? "text-[#141414]/80" : "text-[var(--ink-3)]"
                         )}
                       >
                         {item.subtitle}
@@ -172,7 +172,7 @@ export function CommandPalette() {
                     </div>
                   </div>
                   {isActive && (
-                    <CornerDownLeft className="w-3.5 h-3.5 shrink-0 opacity-80" />
+                    <CornerDownLeft className="w-3.5 h-3.5 shrink-0" />
                   )}
                 </button>
               );
@@ -180,7 +180,7 @@ export function CommandPalette() {
           )}
         </div>
 
-        <div className="flex items-center justify-between px-4 py-2.5 border-t border-[var(--edge)] bg-[var(--paper-2)] text-[11.5px] text-[var(--ink-3)]">
+        <div className="flex items-center justify-between px-4 py-2.5 border-t-2 border-[var(--edge)] bg-[var(--paper-2)] text-[11.5px] text-[var(--ink-2)] font-medium">
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1">
               <span className="kbd">↑</span>

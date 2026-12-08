@@ -16,20 +16,39 @@ import {
 import type { CategoryId } from "@/lib/catalog-types";
 import { cn } from "@/lib/utils";
 
-export function JellykitLogo({ size = 24 }: { size?: number }) {
+export function DropLogo({ size = 26 }: { size?: number }) {
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 24 24"
+      viewBox="0 0 64 64"
       fill="none"
       aria-hidden="true"
       className="shrink-0"
     >
-      <rect x="2" y="2" width="9" height="9" rx="2.4" fill="var(--blue)" />
-      <rect x="13" y="2" width="9" height="9" rx="2.4" fill="var(--coral)" />
-      <rect x="2" y="13" width="9" height="9" rx="2.4" fill="var(--acid)" />
-      <rect x="13" y="13" width="9" height="9" rx="2.4" fill="var(--yellow)" />
+      <rect
+        x="4"
+        y="4"
+        width="56"
+        height="56"
+        rx="14"
+        fill="var(--yellow)"
+        stroke="var(--edge)"
+        strokeWidth="4.5"
+      />
+      <path
+        d="M32 16V37M32 37L23 28M32 37L41 28"
+        stroke="#141414"
+        strokeWidth="4.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M20 45H44"
+        stroke="#141414"
+        strokeWidth="4.5"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
@@ -62,12 +81,12 @@ export function CategoryIcon({
   const Icon = ICON_MAP[category] ?? FileText;
   const dims =
     size === "xs"
-      ? "w-5 h-5 rounded-[5px]"
+      ? "w-5 h-5 rounded-[6px]"
       : size === "sm"
-      ? "w-6 h-6 rounded-[6px]"
+      ? "w-6 h-6 rounded-[7px]"
       : size === "md"
-      ? "w-8 h-8 rounded-[8px]"
-      : "w-10 h-10 rounded-[10px]";
+      ? "w-8 h-8 rounded-[9px]"
+      : "w-10 h-10 rounded-[11px]";
   const iconDims =
     size === "xs"
       ? "w-3 h-3"
@@ -81,7 +100,7 @@ export function CategoryIcon({
     <span
       data-cat={category}
       className={cn(
-        "inline-flex shrink-0 items-center justify-center bg-[var(--cat)] text-[#161513] border border-black/15",
+        "inline-flex shrink-0 items-center justify-center bg-[var(--cat)] text-[#141414] border-2 border-[var(--edge-strong)]",
         dims,
         className
       )}

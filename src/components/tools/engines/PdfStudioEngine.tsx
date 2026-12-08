@@ -26,7 +26,7 @@ export function PdfStudioEngine({ tool }: { tool: ToolItem }) {
   const [pdfs, setPdfs] = useState<LoadedPdf[]>([]);
   const [images, setImages] = useState<File[]>([]);
   const [textInput, setTextInput] = useState(
-    "# Jellykit Local PDF\n\nEverything in this document was generated directly inside your browser without uploading a single byte."
+    "# DROP Local PDF\n\nEverything in this document was generated directly inside your browser without uploading a single byte."
   );
   const [pageRange, setPageRange] = useState("1-3");
   const [watermarkText, setWatermarkText] = useState("CONFIDENTIAL");

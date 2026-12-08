@@ -169,7 +169,7 @@ export function DesignStudioEngine({ tool }: { tool: ToolItem }) {
             boxShadow: `0 12px ${blur}px ${spread}px ${color1}55`,
           }}
         >
-          {s === "contrast-checker" ? `Contrast ${contrastRatio}:1` : "Jellykit Preview"}
+          {s === "contrast-checker" ? `Contrast ${contrastRatio}:1` : "DROP Preview"}
         </div>
 
         <div className="w-full flex items-center justify-between gap-3 p-3 rounded-[var(--r)] border border-[var(--edge)] bg-[var(--field)] font-mono text-[12px]">

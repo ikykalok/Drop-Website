@@ -13,7 +13,7 @@ interface LineItem {
 
 export function BusinessStudioEngine({ tool }: { tool: ToolItem }) {
   const docTitle = tool.name.replace(" Generator", "").toUpperCase();
-  const [fromName, setFromName] = useState("Jellykit Studio");
+  const [fromName, setFromName] = useState("DROP Studio");
   const [toName, setToName] = useState("Acme Corporation");
   const [docNumber, setDocNumber] = useState("INV-2026-001");
   const [currency, setCurrency] = useState("$");

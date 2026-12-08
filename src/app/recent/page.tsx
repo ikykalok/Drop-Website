@@ -57,17 +57,17 @@ export default function RecentPage() {
           </div>
 
           {recentFiles.length === 0 ? (
-            <div className="rounded-[var(--r-lg)] border border-[var(--edge)] bg-[var(--surface)] stripes p-8 space-y-3">
-              <div className="w-10 h-10 rounded-[8px] bg-[var(--yellow)] text-[#161513] border border-black/15 flex items-center justify-center">
+            <div className="rounded-[var(--r-lg)] border-2 border-dashed border-[var(--edge-strong)] bg-[var(--surface)] stripes p-8 space-y-3">
+              <div className="w-10 h-10 rounded-[10px] bg-[var(--yellow)] text-[#141414] border-2 border-[var(--edge-strong)] flex items-center justify-center">
                 <Clock className="w-5 h-5" />
               </div>
-              <div className="font-bold text-[18px]">Nothing yet</div>
-              <p className="text-[13.5px] text-[var(--ink-3)] max-w-[460px]">
+              <div className="font-black text-[18px]">Nothing yet</div>
+              <p className="text-[13.5px] text-[var(--ink-2)] max-w-[460px]">
                 Files you open show up here so you can pick up where you left off. Only names and thumbnails are kept, in this browser.
               </p>
               <Link
                 href="/"
-                className="inline-block text-[13px] font-semibold underline hover:text-[var(--ink)]"
+                className="inline-block text-[13px] font-bold underline hover:text-[var(--ink)]"
               >
                 Drop something on the dashboard →
               </Link>

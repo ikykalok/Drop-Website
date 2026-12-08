@@ -83,7 +83,7 @@ export function ImageStudioEngine({ tool }: { tool: ToolItem }) {
       tool.slug === "meme-generator" ||
       tool.slug === "add-caption" ||
       tool.slug === "add-text-to-image"
-      ? "Jellykit Local"
+      ? "DROP Local"
       : ""
   );
   const [pixelateSize, setPixelateSize] = useState(
@@ -170,7 +170,7 @@ export function ImageStudioEngine({ tool }: { tool: ToolItem }) {
           ctx.fill();
           ctx.fillStyle = "#e6e2da";
           ctx.font = "600 24px monospace";
-          const lines = (genText || 'console.log("Hello Jellykit");').split("\n");
+          const lines = (genText || 'console.log("Hello DROP");').split("\n");
           lines.forEach((ln, idx) => {
             ctx.fillText(ln, w * 0.12, h * 0.25 + idx * 34);
           });
@@ -376,7 +376,7 @@ export function ImageStudioEngine({ tool }: { tool: ToolItem }) {
       const base = activeImg
         ? activeImg.file.name.replace(/\.[^.]+$/, "")
         : tool.slug;
-      downloadBlob(blob, `${base}-jellykit.${ext}`);
+      downloadBlob(blob, `${base}-drop.${ext}`);
     } finally {
       setProcessing(false);
     }

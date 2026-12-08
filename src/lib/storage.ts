@@ -25,17 +25,17 @@ export interface RecentToolEntry {
 }
 
 export const DEFAULT_SETTINGS: AppSettings = {
-  theme: "dark",
+  theme: "light",
   saveRecentFiles: true,
   keepFileCopies: false,
   sidebarExpanded: true,
   locale: "en",
 };
 
-const SETTINGS_KEY = "jellykit_settings";
-const FAVORITES_KEY = "jellykit_favorites";
-const RECENT_TOOLS_KEY = "jellykit_recent_tools";
-const DB_NAME = "jellykit-local-db";
+const SETTINGS_KEY = "drop_settings";
+const FAVORITES_KEY = "drop_favorites";
+const RECENT_TOOLS_KEY = "drop_recent_tools";
+const DB_NAME = "drop-local-db";
 const DB_VERSION = 1;
 const STORE_FILES = "recent_files";
 

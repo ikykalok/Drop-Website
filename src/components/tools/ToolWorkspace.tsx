@@ -117,38 +117,38 @@ export function ToolWorkspace({ tool }: { tool: ToolItem }) {
         </div>
 
         {/* Status Footer */}
-        <div className="px-6 py-2.5 border-t border-[var(--edge)] bg-[var(--paper-2)] flex flex-wrap items-center justify-between gap-2 text-[12px] text-[var(--ink-3)]">
+        <div className="px-6 py-2.5 border-t-2 border-[var(--edge)] bg-[var(--paper-2)] flex flex-wrap items-center justify-between gap-2 text-[12px] font-medium text-[var(--ink-2)]">
           <span className="local-note">{tool.description}</span>
           <span>Runs in this browser · nothing uploaded</span>
         </div>
 
         {/* Below-the-fold How-To & Local-First Info */}
-        <section className="max-w-[960px] w-full mx-auto px-4 sm:px-6 py-10 space-y-6 border-t border-[var(--edge)]">
+        <section className="max-w-[960px] w-full mx-auto px-4 sm:px-6 py-10 space-y-6 border-t-2 border-[var(--edge)]">
           <div className="space-y-1">
             <h2 className="headline text-[20px]">How {tool.name} works</h2>
-            <p className="text-[13.5px] text-[var(--ink-3)]">
+            <p className="text-[13.5px] text-[var(--ink-2)]">
               {tool.description}. Everything executes locally in your browser tab using standard Web APIs.
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="p-4 rounded-[var(--r)] border border-[var(--edge)] bg-[var(--surface)] space-y-1">
-              <div className="font-mono text-[11px] text-[var(--ink-4)]">01</div>
-              <div className="font-semibold text-[13.5px]">Open or paste</div>
-              <p className="text-[12.5px] text-[var(--ink-3)]">
+            <div className="p-4 rounded-[var(--r)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] space-y-1">
+              <div className="font-mono text-[11px] font-bold text-[var(--ink-3)]">01</div>
+              <div className="font-bold text-[13.5px]">Open or paste</div>
+              <p className="text-[12.5px] text-[var(--ink-2)]">
                 Drop files, paste from clipboard, or type directly into the workspace.
               </p>
             </div>
-            <div className="p-4 rounded-[var(--r)] border border-[var(--edge)] bg-[var(--surface)] space-y-1">
-              <div className="font-mono text-[11px] text-[var(--ink-4)]">02</div>
-              <div className="font-semibold text-[13.5px]">Adjust locally</div>
-              <p className="text-[12.5px] text-[var(--ink-3)]">
+            <div className="p-4 rounded-[var(--r)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] space-y-1">
+              <div className="font-mono text-[11px] font-bold text-[var(--ink-3)]">02</div>
+              <div className="font-bold text-[13.5px]">Adjust locally</div>
+              <p className="text-[12.5px] text-[var(--ink-2)]">
                 Configure options with instant live previews — zero network latency.
               </p>
             </div>
-            <div className="p-4 rounded-[var(--r)] border border-[var(--edge)] bg-[var(--surface)] space-y-1">
-              <div className="font-mono text-[11px] text-[var(--ink-4)]">03</div>
-              <div className="font-semibold text-[13.5px]">Export result</div>
-              <p className="text-[12.5px] text-[var(--ink-3)]">
+            <div className="p-4 rounded-[var(--r)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] space-y-1">
+              <div className="font-mono text-[11px] font-bold text-[var(--ink-3)]">03</div>
+              <div className="font-bold text-[13.5px]">Export result</div>
+              <p className="text-[12.5px] text-[var(--ink-2)]">
                 Copy output or download generated Blobs directly to your device.
               </p>
             </div>

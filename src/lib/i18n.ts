@@ -79,7 +79,7 @@ const EN_STRINGS: UIStrings = {
   searchPlaceholder: "Search tools, categories, recent files…",
   dashboard: "Dashboard",
   localBadge: "Local",
-  heroEyebrow: "Jellykit · runs in your browser",
+  heroEyebrow: "DROP · runs 100% locally in your browser",
   heroTitle1: "Everything",
   heroTitle2: "you need.",
   heroHighlight: "Right in your",

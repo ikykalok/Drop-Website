@@ -167,7 +167,7 @@ function PasswordAndSecretWorkspace({ mode }: { mode: string }) {
 
 function AesCryptoWorkspace({ isDecrypt }: { isDecrypt: boolean }) {
   const [text, setText] = useState("");
-  const [passphrase, setPassphrase] = useState("jellykit-local-secret");
+  const [passphrase, setPassphrase] = useState("drop-local-secret");
   const [result, setResult] = useState("");
   const [err, setErr] = useState("");
 

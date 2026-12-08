@@ -9,7 +9,7 @@ import { useApp } from "@/components/jellykit/AppContext";
 import { downloadBlob } from "../ToolDropzone";
 
 const SAMPLE_JSON = `{
-  "project": "Jellykit",
+  "project": "DROP",
   "version": 1.2,
   "local": true,
   "tags": ["privacy", "offline", "tools"],
@@ -85,8 +85,8 @@ export function DataStudioEngine({ tool }: { tool: ToolItem }) {
   const [input, setInput] = useState(() => {
     if (isCsvTool) return SAMPLE_CSV;
     if (isSqlTool) return SAMPLE_SQL;
-    if (isYamlTool) return "project: Jellykit\nlocal: true\ntools: 548\n";
-    if (isXmlTool) return `<jellykit><tool name="XML Formatter" local="true" /></jellykit>`;
+    if (isYamlTool) return "project: DROP\nlocal: true\ntools: 548\n";
+    if (isXmlTool) return `<drop><tool name="XML Formatter" local="true" /></drop>`;
     return SAMPLE_JSON;
   });
 

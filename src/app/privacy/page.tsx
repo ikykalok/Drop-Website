@@ -74,43 +74,43 @@ export default function PrivacyPage() {
     <AppShell
       breadcrumb={
         <div className="flex items-center gap-2 text-[13px]">
-          <span className="font-semibold">Privacy Center</span>
+          <span className="font-bold">Privacy Center</span>
         </div>
       }
     >
       <div className="max-w-[920px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
         {/* Hero */}
-        <section className="rounded-[var(--r-lg)] bg-[#f2efe8] text-[#161513] p-8 sm:p-10 border border-[var(--edge-strong)] space-y-4">
-          <div className="local-note !text-[#4d4943] font-medium">
-            Privacy Center
+        <section className="rounded-[var(--r-lg)] bg-[var(--mint)] text-[#141414] p-8 sm:p-10 border-2 border-[var(--edge-strong)] shadow-[var(--sh)] space-y-4">
+          <div className="local-note !text-[#141414] font-bold">
+            DROP Privacy Center
           </div>
           <h1 className="display text-[38px] sm:text-[52px] leading-[0.95] uppercase">
             Your files
             <br />
             stay{" "}
-            <span className="inline-block px-2.5 py-0.5 rounded-[8px] bg-[var(--cyan)]">
+            <span className="inline-block px-2.5 py-0.5 rounded-[10px] border-2 border-[#141414] bg-[var(--yellow)]">
               here.
             </span>
           </h1>
-          <p className="text-[15px] text-[#2a2723] max-w-[600px] leading-relaxed">
+          <p className="text-[15px] text-[#141414]/85 font-medium max-w-[600px] leading-relaxed">
             Your files are processed inside this browser. Nothing is uploaded for processing. No account is required. What is stored, is stored in this browser, and you can erase it at any time.
           </p>
         </section>
 
         {/* Details grid */}
-        <section className="divide-y divide-[var(--edge)] border-y border-[var(--edge)]">
+        <section className="divide-y-2 divide-[var(--edge)] border-y-2 border-[var(--edge)]">
           <div className="py-6 grid grid-cols-1 md:grid-cols-[240px_1fr] gap-4">
-            <h2 className="font-extrabold text-[13px] uppercase tracking-wider text-[var(--ink-2)]">
+            <h2 className="font-black text-[13px] uppercase tracking-wider text-[var(--ink)]">
               What happens to your files
             </h2>
             <div className="space-y-3 text-[14px] text-[var(--ink-2)] leading-relaxed">
               <p>
-                When you open a file, the browser gives this page read access to that file only. Tools read it into memory as an{" "}
-                <code className="font-mono text-[12.5px] px-1.5 py-0.5 rounded bg-[var(--surface-2)]">
+                When you open a file in DROP, the browser gives this page read access to that file only. Tools read it into memory as an{" "}
+                <code className="font-mono text-[12.5px] px-1.5 py-0.5 rounded border border-[var(--edge)] bg-[var(--surface)]">
                   ArrayBuffer
                 </code>{" "}
                 or{" "}
-                <code className="font-mono text-[12.5px] px-1.5 py-0.5 rounded bg-[var(--surface-2)]">
+                <code className="font-mono text-[12.5px] px-1.5 py-0.5 rounded border border-[var(--edge)] bg-[var(--surface)]">
                   Blob
                 </code>{" "}
                 and process it with JavaScript, WebAssembly, Canvas and Web Workers running on your device.
@@ -122,7 +122,7 @@ export default function PrivacyPage() {
           </div>
 
           <div className="py-6 grid grid-cols-1 md:grid-cols-[240px_1fr] gap-4">
-            <h2 className="font-extrabold text-[13px] uppercase tracking-wider text-[var(--ink-2)]">
+            <h2 className="font-black text-[13px] uppercase tracking-wider text-[var(--ink)]">
               What the network is used for
             </h2>
             <div className="space-y-3 text-[14px] text-[var(--ink-2)] leading-relaxed">
@@ -136,13 +136,13 @@ export default function PrivacyPage() {
           </div>
 
           <div className="py-6 grid grid-cols-1 md:grid-cols-[240px_1fr] gap-4">
-            <h2 className="font-extrabold text-[13px] uppercase tracking-wider text-[var(--ink-2)]">
+            <h2 className="font-black text-[13px] uppercase tracking-wider text-[var(--ink)]">
               Local browser storage
             </h2>
             <div className="space-y-4">
-              <div className="p-4 rounded-[var(--r)] border border-[var(--edge)] bg-[var(--surface)] flex flex-wrap items-center justify-between gap-4">
+              <div className="p-4 rounded-[var(--r)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <div className="font-semibold text-[14px]">
+                  <div className="font-bold text-[14px]">
                     {formatBytes(usage.usedBytes)} used{" "}
                     {usage.quotaBytes > 0 &&
                       `of ~${formatBytes(usage.quotaBytes)} available`}
@@ -158,14 +158,14 @@ export default function PrivacyPage() {
                     refresh();
                     setErased(true);
                   }}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--r-sm)] border border-[var(--danger)]/40 bg-[var(--danger-soft)] text-[var(--danger)] text-[12.5px] font-semibold cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--r-sm)] border-2 border-[var(--edge-strong)] bg-[var(--danger-soft)] text-[var(--danger)] text-[12.5px] font-bold cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   Erase local data
                 </button>
               </div>
               {erased && (
-                <div className="text-[12.5px] text-[var(--success)] font-medium">
+                <div className="text-[12.5px] text-[var(--success)] font-bold">
                   Local data erased cleanly.
                 </div>
               )}
@@ -173,14 +173,14 @@ export default function PrivacyPage() {
           </div>
 
           <div className="py-6 grid grid-cols-1 md:grid-cols-[240px_1fr] gap-4">
-            <h2 className="font-extrabold text-[13px] uppercase tracking-wider text-[var(--ink-2)]">
+            <h2 className="font-black text-[13px] uppercase tracking-wider text-[var(--ink)]">
               Browser capabilities
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {caps.map((cap) => (
                 <div
                   key={cap.name}
-                  className="p-3 rounded-[var(--r)] border border-[var(--edge)] bg-[var(--surface)] flex items-start gap-2.5"
+                  className="p-3.5 rounded-[var(--r)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] flex items-start gap-2.5"
                 >
                   {cap.supported ? (
                     <CheckCircle2 className="w-4 h-4 text-[var(--success)] shrink-0 mt-0.5" />
@@ -188,7 +188,7 @@ export default function PrivacyPage() {
                     <XCircle className="w-4 h-4 text-[var(--ink-4)] shrink-0 mt-0.5" />
                   )}
                   <div>
-                    <div className="text-[13px] font-semibold">{cap.name}</div>
+                    <div className="text-[13px] font-bold">{cap.name}</div>
                     <div className="text-[11.5px] text-[var(--ink-3)]">
                       {cap.detail}
                     </div>

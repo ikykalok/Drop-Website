@@ -14,9 +14,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const tool = getToolBySlug(slug);
-  if (!tool) return { title: "Tool not found — Jellykit" };
+  if (!tool) return { title: "Tool not found — Drop" };
   return {
-    title: `${tool.name} — Jellykit`,
+    title: `${tool.name} — Drop`,
     description: `${tool.description}. Runs 100% locally in your browser.`,
   };
 }

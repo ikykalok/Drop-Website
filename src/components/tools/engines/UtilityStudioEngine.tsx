@@ -47,7 +47,7 @@ export function UtilityStudioEngine({ tool }: { tool: ToolItem }) {
 
 function QrGeneratorWorkspace({ mode }: { mode: string }) {
   const [tab, setTab] = useState(mode === "wifi-qr" ? "Wi-Fi" : mode === "vcard-qr" ? "Contact" : "Link");
-  const [content, setContent] = useState("https://jellykit.site");
+  const [content, setContent] = useState("https://github.com/ikykalok");
   const [ecLevel, setEcLevel] = useState<"L" | "M" | "Q" | "H">("M");
   const [margin, setMargin] = useState(2);
   const [size, setSize] = useState(320);
@@ -56,12 +56,12 @@ function QrGeneratorWorkspace({ mode }: { mode: string }) {
 
   const payload = useMemo(() => {
     if (tab === "Wi-Fi" && !content.startsWith("WIFI:")) {
-      return `WIFI:T:WPA;S:${content || "JellykitWiFi"};P:password123;;`;
+      return `WIFI:T:WPA;S:${content || "DROPWiFi"};P:password123;;`;
     }
     if (tab === "Contact" && !content.startsWith("BEGIN:VCARD")) {
       return `BEGIN:VCARD\nVERSION:3.0\nFN:${content || "Ada Lovelace"}\nEND:VCARD`;
     }
-    return content || "https://jellykit.site";
+    return content || "https://github.com/ikykalok";
   }, [tab, content]);
 
   useEffect(() => {
@@ -227,7 +227,7 @@ function QrScannerWorkspace() {
 
 function BarcodeWorkspace({ mode }: { mode: string }) {
   const [value, setValue] = useState(
-    mode === "ean-barcode" ? "5901234123457" : mode === "upc-barcode" ? "012345678905" : "JELLYKIT-2026"
+    mode === "ean-barcode" ? "5901234123457" : mode === "upc-barcode" ? "012345678905" : "DROP-2026"
   );
   const svgRef = useRef<SVGSVGElement>(null);
 

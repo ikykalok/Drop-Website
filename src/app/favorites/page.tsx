@@ -35,13 +35,13 @@ export default function FavoritesPage() {
         </div>
 
         {favoriteTools.length === 0 ? (
-          <div className="rounded-[var(--r-lg)] border border-[var(--edge)] bg-[var(--surface)] stripes p-6 sm:p-8 space-y-6">
+          <div className="rounded-[var(--r-lg)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] stripes p-6 sm:p-8 space-y-6">
             <div className="space-y-2">
-              <div className="w-10 h-10 rounded-[8px] bg-[var(--yellow)] text-[#161513] border border-black/15 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-[10px] bg-[var(--yellow)] text-[#141414] border-2 border-[var(--edge-strong)] flex items-center justify-center">
                 <Star className="w-5 h-5" />
               </div>
-              <div className="font-bold text-[18px]">No favorites yet</div>
-              <p className="text-[13.5px] text-[var(--ink-3)]">
+              <div className="font-black text-[18px]">No favorites yet</div>
+              <p className="text-[13.5px] text-[var(--ink-2)]">
                 Open a tool and tap the ☆ next to its name. Some good places to start:
               </p>
             </div>
@@ -51,7 +51,7 @@ export default function FavoritesPage() {
                 tool ? (
                   <div
                     key={tool.slug}
-                    className="flex items-start justify-between gap-3 p-3.5 rounded-[var(--r)] border border-[var(--edge-strong)] bg-[var(--surface)]"
+                    className="flex items-start justify-between gap-3 p-3.5 rounded-[var(--r)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] press"
                   >
                     <Link
                       href={`/tools/${tool.slug}/`}

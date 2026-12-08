@@ -15,7 +15,7 @@ function toWords(str: string): string[] {
     .filter(Boolean);
 }
 
-const SAMPLE_MD = `# Jellykit Markdown Editor
+const SAMPLE_MD = `# DROP Markdown Editor
 
 Write **Markdown** on the left, see sanitized HTML on the right.
 
@@ -37,11 +37,11 @@ export function TextStudioEngine({ tool }: { tool: ToolItem }) {
   const [text, setText] = useState(() =>
     isMarkdown
       ? SAMPLE_MD
-      : "Jellykit runs 548 local tools directly in your browser.\nContact hello@jellykit.site or #localfirst @AbhinavXJ.\nJellykit runs 548 local tools directly in your browser."
+      : "DROP runs 548 local tools directly in your browser.\nContact Kanufreefire07@gmail.com or #localfirst @ikykAlok.\nDROP runs 548 local tools directly in your browser."
   );
   const [loadedFileName, setLoadedFileName] = useState<string | null>(null);
-  const [findStr, setFindStr] = useState("Jellykit");
-  const [replaceStr, setReplaceStr] = useState("Jellykit Local");
+  const [findStr, setFindStr] = useState("DROP");
+  const [replaceStr, setReplaceStr] = useState("DROP Local");
   const [caseMode, setCaseMode] = useState(s);
 
   useEffect(() => {

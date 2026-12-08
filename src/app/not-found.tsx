@@ -12,7 +12,7 @@ export default function NotFoundPage() {
   return (
     <AppShell>
       <div className="max-w-[600px] mx-auto px-6 py-24 text-center space-y-5">
-        <div className="font-mono text-[13px] px-2.5 py-1 rounded bg-[var(--surface-2)] inline-block text-[var(--ink-3)]">
+        <div className="font-mono text-[13px] font-bold px-3 py-1 rounded-[var(--r-sm)] border-2 border-[var(--edge-strong)] bg-[var(--yellow)] text-[#141414] inline-block">
           404
         </div>
         <h1 className="display text-[36px] sm:text-[42px]">

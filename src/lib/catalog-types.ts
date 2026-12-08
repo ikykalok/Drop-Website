@@ -116,8 +116,8 @@ export const CATEGORIES: CategoryMeta[] = [
     name: "Career",
     shortName: "Career",
     description: "Profiles, outreach and career-building tools.",
-    count: 1,
-    featured: [],
+    count: 8,
+    featured: ["markdown-editor", "pdf-studio", "linkedin-banner-image"],
     colorVar: "--sky",
   },
   {

@@ -47,7 +47,7 @@ function RegexWorkspace() {
   const [pattern, setPattern] = useState("\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Z|a-z]{2,}\\b");
   const [flags, setFlags] = useState("g");
   const [text, setText] = useState(
-    "Contact support@jellykit.site or ada@example.com for local-first tool updates."
+    "Contact Kanufreefire07@gmail.com or ada@example.com for local-first tool updates."
   );
 
   const matches = useMemo(() => {
@@ -167,7 +167,7 @@ function DiffWorkspace() {
 }
 
 function HashWorkspace() {
-  const [text, setText] = useState("hello jellykit");
+  const [text, setText] = useState("hello drop");
   const [hashes, setHashes] = useState<Record<string, string>>({});
 
   useEffect(() => {
@@ -374,7 +374,7 @@ function JwtWorkspace() {
 
 function PlaygroundWorkspace() {
   const [code, setCode] = useState(
-    `<div style="font-family:sans-serif;padding:24px">\n  <h2>Hello from Jellykit Sandbox</h2>\n  <button onclick="this.textContent='Clicked!'">Click me</button>\n</div>`
+    `<div style="font-family:sans-serif;padding:24px">\n  <h2>Hello from DROP Sandbox</h2>\n  <button onclick="this.textContent='Clicked!'">Click me</button>\n</div>`
   );
   const [srcDoc, setSrcDoc] = useState(code);
 
@@ -442,10 +442,10 @@ function GenericDevTransform({ tool }: { tool: ToolItem }) {
   const { pendingFile, setPendingFile } = useApp();
   const [input, setInput] = useState(
     tool.slug.includes("url")
-      ? "https://jellykit.site/tools/url-cleaner/?utm_source=x&utm_medium=social&ref=home"
+      ? "https://drop.tools/url-cleaner/?utm_source=x&utm_medium=social&ref=home"
       : tool.slug.startsWith("html-")
       ? "<!doctype html><html><body><h1>Hello</h1><p>Local HTML</p></body></html>"
-      : "Hello Jellykit! 100% local."
+      : "Hello DROP! 100% local."
   );
 
   useEffect(() => {

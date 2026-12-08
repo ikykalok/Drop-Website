@@ -5,7 +5,7 @@ import { Coffee, Monitor, Moon, Sun, Trash2 } from "lucide-react";
 import { formatBytes, getLocalStorageEstimate, type ThemeMode } from "@/lib/storage";
 import { cn } from "@/lib/utils";
 import { useApp } from "@/components/jellykit/AppContext";
-import { AppShell } from "@/components/jellykit/AppShell";
+import { AppShell, SOCIAL_LINKS } from "@/components/jellykit/AppShell";
 
 export default function SettingsPage() {
   const {
@@ -39,44 +39,44 @@ export default function SettingsPage() {
     <AppShell
       breadcrumb={
         <div className="flex items-center gap-2 text-[13px]">
-          <span className="font-semibold">Settings</span>
+          <span className="font-bold">Settings</span>
         </div>
       }
     >
-      <div className="max-w-[760px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <div className="max-w-[780px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         <div className="space-y-1">
-          <h1 className="display text-[32px]">Settings</h1>
-          <p className="text-[14px] text-[var(--ink-3)]">
-            Preferences and local storage controls for this browser.
+          <h1 className="display text-[34px]">Settings</h1>
+          <p className="text-[14px] text-[var(--ink-2)] font-medium">
+            Preferences and local storage controls for DROP in this browser.
           </p>
         </div>
 
         {statusMsg && (
-          <div className="px-4 py-2.5 rounded-[var(--r)] border border-[var(--success)]/30 bg-[var(--success-soft)] text-[var(--success)] text-[13px] font-medium">
+          <div className="px-4 py-2.5 rounded-[var(--r)] border-2 border-[var(--edge-strong)] bg-[var(--mint)] text-[#141414] text-[13px] font-bold">
             {statusMsg}
           </div>
         )}
 
-        <div className="rounded-[var(--r-lg)] border border-[var(--edge)] bg-[var(--surface)] divide-y divide-[var(--edge)]">
+        <div className="rounded-[var(--r-lg)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] shadow-[var(--sh)] divide-y-2 divide-[var(--edge)] overflow-hidden">
           {/* Theme */}
           <div className="p-5 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <div className="font-semibold text-[14px]">Theme</div>
+              <div className="font-bold text-[14px]">Theme</div>
               <div className="text-[12.5px] text-[var(--ink-3)]">
-                Choose light, dark, or match your system preference.
+                Choose warm cream Light, Dark, or match your system preference.
               </div>
             </div>
-            <div className="inline-flex rounded-[var(--r)] border border-[var(--edge-strong)] bg-[var(--paper-2)] p-1">
+            <div className="inline-flex rounded-[var(--r)] border-2 border-[var(--edge-strong)] bg-[var(--paper-2)] p-1 gap-1">
               {themes.map((t) => (
                 <button
                   key={t.id}
                   type="button"
                   onClick={() => updateSettings({ theme: t.id })}
                   className={cn(
-                    "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] text-[12.5px] font-medium cursor-pointer transition-colors",
+                    "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] text-[12.5px] font-bold cursor-pointer transition-colors",
                     settings.theme === t.id
-                      ? "bg-[var(--surface)] text-[var(--ink)] shadow-[var(--sh-sm)] font-semibold"
-                      : "text-[var(--ink-3)] hover:text-[var(--ink)]"
+                      ? "bg-[var(--yellow)] text-[#141414] border-2 border-[var(--edge-strong)]"
+                      : "text-[var(--ink-3)] hover:text-[var(--ink)] border-2 border-transparent"
                   )}
                 >
                   {t.icon}
@@ -89,7 +89,7 @@ export default function SettingsPage() {
           {/* Sidebar */}
           <div className="p-5 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <div className="font-semibold text-[14px]">Sidebar</div>
+              <div className="font-bold text-[14px]">Sidebar</div>
               <div className="text-[12.5px] text-[var(--ink-3)]">
                 Keep the desktop tool sidebar expanded or collapsed.
               </div>
@@ -99,7 +99,7 @@ export default function SettingsPage() {
               onClick={() =>
                 updateSettings({ sidebarExpanded: !settings.sidebarExpanded })
               }
-              className="px-3.5 py-1.5 rounded-[var(--r-sm)] border border-[var(--edge-strong)] bg-[var(--paper-2)] hover:bg-[var(--hover)] text-[12.5px] font-semibold cursor-pointer"
+              className="px-3.5 py-1.5 rounded-[var(--r-sm)] border-2 border-[var(--edge-strong)] bg-[var(--paper-2)] hover:bg-[var(--yellow)] hover:text-[#141414] text-[12.5px] font-bold cursor-pointer"
             >
               {settings.sidebarExpanded ? "Expanded" : "Collapsed"}
             </button>
@@ -108,7 +108,7 @@ export default function SettingsPage() {
           {/* Recent files */}
           <div className="p-5 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <div className="font-semibold text-[14px]">Recent files</div>
+              <div className="font-bold text-[14px]">Recent files</div>
               <div className="text-[12.5px] text-[var(--ink-3)]">
                 Track recently opened filenames and thumbnails in IndexedDB.
               </div>
@@ -120,10 +120,10 @@ export default function SettingsPage() {
                   updateSettings({ saveRecentFiles: !settings.saveRecentFiles })
                 }
                 className={cn(
-                  "px-3 py-1.5 rounded-[var(--r-sm)] border text-[12.5px] font-semibold cursor-pointer",
+                  "px-3 py-1.5 rounded-[var(--r-sm)] border-2 border-[var(--edge-strong)] text-[12.5px] font-bold cursor-pointer",
                   settings.saveRecentFiles
-                    ? "border-[var(--success)]/40 bg-[var(--success-soft)] text-[var(--success)]"
-                    : "border-[var(--edge-strong)] bg-[var(--paper-2)] text-[var(--ink-3)]"
+                    ? "bg-[var(--mint)] text-[#141414]"
+                    : "bg-[var(--paper-2)] text-[var(--ink-3)]"
                 )}
               >
                 {settings.saveRecentFiles ? "On" : "Off"}
@@ -135,7 +135,7 @@ export default function SettingsPage() {
                   refreshUsage();
                   setStatusMsg("Recent files cleared.");
                 }}
-                className="px-3 py-1.5 rounded-[var(--r-sm)] border border-[var(--edge-strong)] bg-[var(--surface)] hover:bg-[var(--hover)] text-[12.5px] font-medium cursor-pointer"
+                className="px-3 py-1.5 rounded-[var(--r-sm)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] hover:bg-[var(--paper-2)] text-[12.5px] font-bold cursor-pointer"
               >
                 Clear
               </button>
@@ -145,7 +145,7 @@ export default function SettingsPage() {
           {/* Keep file copies */}
           <div className="p-5 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <div className="font-semibold text-[14px]">
+              <div className="font-bold text-[14px]">
                 Keep copies of recent files
               </div>
               <div className="text-[12.5px] text-[var(--ink-3)]">
@@ -158,10 +158,10 @@ export default function SettingsPage() {
                 updateSettings({ keepFileCopies: !settings.keepFileCopies })
               }
               className={cn(
-                "px-3 py-1.5 rounded-[var(--r-sm)] border text-[12.5px] font-semibold cursor-pointer",
+                "px-3 py-1.5 rounded-[var(--r-sm)] border-2 border-[var(--edge-strong)] text-[12.5px] font-bold cursor-pointer",
                 settings.keepFileCopies
-                  ? "border-[var(--success)]/40 bg-[var(--success-soft)] text-[var(--success)]"
-                  : "border-[var(--edge-strong)] bg-[var(--paper-2)] text-[var(--ink-3)]"
+                  ? "bg-[var(--mint)] text-[#141414]"
+                  : "bg-[var(--paper-2)] text-[var(--ink-3)]"
               )}
             >
               {settings.keepFileCopies ? "On" : "Off"}
@@ -171,7 +171,7 @@ export default function SettingsPage() {
           {/* Clear tool history */}
           <div className="p-5 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <div className="font-semibold text-[14px]">Tool history</div>
+              <div className="font-bold text-[14px]">Recently used tools</div>
               <div className="text-[12.5px] text-[var(--ink-3)]">
                 Clear the list of recently visited tools.
               </div>
@@ -183,7 +183,7 @@ export default function SettingsPage() {
                 refreshUsage();
                 setStatusMsg("Tool history cleared.");
               }}
-              className="px-3 py-1.5 rounded-[var(--r-sm)] border border-[var(--edge-strong)] bg-[var(--surface)] hover:bg-[var(--hover)] text-[12.5px] font-medium cursor-pointer"
+              className="px-3 py-1.5 rounded-[var(--r-sm)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] hover:bg-[var(--paper-2)] text-[12.5px] font-bold cursor-pointer"
             >
               Clear tool history
             </button>
@@ -192,7 +192,7 @@ export default function SettingsPage() {
           {/* Erase all local data */}
           <div className="p-5 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <div className="font-semibold text-[14px]">Erase all local data</div>
+              <div className="font-bold text-[14px]">Local data</div>
               <div className="text-[12.5px] text-[var(--ink-3)]">
                 Currently using {formatBytes(usage.usedBytes)} in this browser.
               </div>
@@ -202,9 +202,9 @@ export default function SettingsPage() {
               onClick={async () => {
                 await eraseAllLocalData();
                 refreshUsage();
-                setStatusMsg("All local Jellykit data erased from this browser.");
+                setStatusMsg("All local DROP data erased from this browser.");
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--r-sm)] border border-[var(--danger)]/40 bg-[var(--danger-soft)] text-[var(--danger)] text-[12.5px] font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--r-sm)] border-2 border-[var(--edge-strong)] bg-[var(--danger-soft)] text-[var(--danger)] text-[12.5px] font-bold cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5" />
               Erase all local data
@@ -212,18 +212,18 @@ export default function SettingsPage() {
           </div>
         </div>
 
-        <div className="rounded-[var(--r-lg)] border border-[var(--edge)] bg-[var(--surface)] p-5 flex flex-wrap items-center justify-between gap-4">
+        <div className="rounded-[var(--r-lg)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] p-5 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <div className="font-semibold text-[14px]">Support Jellykit</div>
+            <div className="font-bold text-[14px]">Support DROP</div>
             <div className="text-[12.5px] text-[var(--ink-3)]">
-              548 free tools with zero ads on the workspace and zero server uploads.
+              548 free tools with zero ads, zero tracking, and zero server uploads.
             </div>
           </div>
           <a
-            href="https://buymeacoffee.com"
+            href={SOCIAL_LINKS.coffee}
             target="_blank"
             rel="noopener noreferrer"
-            className="h-9 px-4 rounded-[var(--r)] bg-[var(--yellow)] text-[#161513] font-semibold text-[13px] inline-flex items-center gap-2 tactile"
+            className="h-10 px-4 rounded-[var(--r)] bg-[var(--yellow)] text-[#141414] font-bold text-[13px] inline-flex items-center gap-2 tactile"
           >
             <Coffee className="w-4 h-4" />
             Buy me a coffee
