@@ -26,7 +26,22 @@ import { formatBytes } from "@/lib/storage";
 import { useApp } from "@/components/jellykit/AppContext";
 import { AppShell } from "@/components/jellykit/AppShell";
 import { CategoryIcon } from "@/components/jellykit/CategoryIcon";
+import { FeaturedPreview } from "@/components/jellykit/FeaturedPreview";
 import { UniversalDropzone } from "@/components/jellykit/UniversalDropzone";
+
+const COMMON_TASK_SLUGS = [
+  "jpg-to-png",
+  "png-to-jpg",
+  "webp-to-jpg",
+  "webp-to-png",
+  "remove-background",
+  "pdf-to-jpg",
+  "pdf-sign",
+  "pdf-protect",
+  "pdf-watermark",
+  "pdf-to-text",
+  "svg-to-png",
+];
 
 const SPONSORS = [
   { name: "Doomers AI", desc: "Launch virality for AI companies", badge: null },
@@ -47,6 +62,7 @@ export default function HomePage() {
 
   const quickTools = QUICK_ACTION_SLUGS.map(getToolBySlug).filter(Boolean);
   const mostUsedTools = MOST_USED_SLUGS.map(getToolBySlug).filter(Boolean);
+  const commonTasks = COMMON_TASK_SLUGS.map(getToolBySlug).filter(Boolean);
   const favoriteTools = favorites.map(getToolBySlug).filter(Boolean);
   const recentToolItems = recentTools
     .slice(0, 8)
@@ -62,23 +78,20 @@ export default function HomePage() {
         {/* Hero + Sponsor Grid */}
         <section className="grid grid-cols-1 xl:grid-cols-[1.15fr_0.85fr] gap-8 items-start">
           <div className="space-y-5">
-            <div className="flex flex-wrap items-center gap-2.5 text-[12.5px]">
-              <span className="local-note font-medium text-[var(--ink-2)]">
-                {strings.heroEyebrow}
+            <h1 className="text-[42px] leading-[0.95] font-extrabold tracking-[-0.04em] sm:text-[56px] text-[var(--ink)]">
+              <span className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.55em] font-bold tracking-[-0.03em]">
+                <span>Jellykit.</span>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--edge)] bg-[var(--yellow)] px-2.5 py-1 text-[12px] leading-none font-bold tracking-normal text-[#111] shadow-[var(--sh-sm)]">
+                  <Users className="w-3.5 h-3.5" />
+                  The original · 4M+ users
+                </span>
               </span>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-[var(--edge-strong)] bg-[var(--surface)] text-[12px] text-[var(--ink-2)]">
-                <Users className="w-3.5 h-3.5 text-[var(--ink-3)]" />
-                3,000,000+ users
-              </span>
-            </div>
-
-            <h1 className="display text-[40px] sm:text-[52px] lg:text-[58px] text-[var(--ink)]">
               {strings.heroTitle1}
               <br />
               {strings.heroTitle2}
-              <span className="block mt-2 text-[28px] sm:text-[34px] lg:text-[38px] font-extrabold tracking-tight leading-[1.1]">
+              <span className="block mt-2 text-[0.62em] font-bold tracking-[-0.03em] leading-[1.1]">
                 {strings.heroHighlight}{" "}
-                <span className="inline-block px-2.5 py-0.5 rounded-[8px] bg-[var(--yellow)] text-[#161513]">
+                <span className="inline-block px-2 py-0.5 rounded-[0.18em] bg-[var(--yellow)] text-[#111]">
                   browser.
                 </span>
               </span>
@@ -219,17 +232,21 @@ export default function HomePage() {
 
         {/* Quick Actions */}
         <section className="space-y-3">
-          <h2 className="headline text-[18px]">{strings.quickActions}</h2>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+          <h2 className="headline text-[20px]">{strings.quickActions}</h2>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 gap-2.5">
             {quickTools.map((tool) =>
               tool ? (
                 <Link
                   key={tool.slug}
                   href={`/tools/${tool.slug}/`}
-                  className="flex items-center gap-2.5 p-2.5 rounded-[var(--r)] border border-[var(--edge)] bg-[var(--surface)] hover:border-[var(--edge-strong)] hover:bg-[var(--hover)] press"
+                  className="group flex items-center gap-3 p-2.5 rounded-[var(--r)] border border-[var(--edge)] bg-[var(--surface)] hover:border-[var(--edge-strong)] hover:bg-[var(--hover)] press"
                 >
-                  <CategoryIcon category={tool.primaryCategory} size="md" />
-                  <span className="text-[12.5px] font-semibold leading-tight line-clamp-2">
+                  <CategoryIcon
+                    category={tool.primaryCategory}
+                    size="lg"
+                    className="transition-transform group-hover:rotate-[-6deg]"
+                  />
+                  <span className="text-[13.5px] font-black leading-tight line-clamp-2">
                     {tool.name}
                   </span>
                 </Link>
@@ -284,9 +301,9 @@ export default function HomePage() {
             </div>
 
             {recentFiles.length === 0 ? (
-              <div className="rounded-[var(--r-lg)] border border-[var(--edge)] bg-[var(--surface)] stripes p-6 min-h-[150px] flex flex-col justify-center">
-                <div className="font-semibold text-[14px]">Nothing here yet</div>
-                <p className="mt-1 text-[13px] text-[var(--ink-3)] max-w-[420px]">
+              <div className="rounded-[var(--r-lg)] border border-dashed border-[var(--edge-strong)] bg-[var(--surface)] stripes p-6 min-h-[180px] flex flex-col justify-center">
+                <div className="font-bold text-[18px]">Nothing here yet</div>
+                <p className="mt-1 text-[14px] text-[var(--ink-3)] max-w-[440px]">
                   Files you open show up here so you can pick up where you left off. Only names and thumbnails are kept, in this browser.
                 </p>
               </div>
@@ -398,6 +415,25 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* Common Tasks */}
+        <section className="space-y-3">
+          <h2 className="headline text-[20px]">Common tasks</h2>
+          <div className="flex flex-wrap gap-2">
+            {commonTasks.map((tool) =>
+              tool ? (
+                <Link
+                  key={tool.slug}
+                  href={`/tools/${tool.slug}/`}
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[var(--edge-strong)] bg-[var(--surface)] hover:bg-[var(--hover)] text-[12.5px] font-semibold press"
+                >
+                  <CategoryIcon category={tool.primaryCategory} size="xs" />
+                  <span>{tool.name}</span>
+                </Link>
+              ) : null
+            )}
+          </div>
+        </section>
+
         {/* Browse 548 Tools */}
         <section className="space-y-4">
           <h2 className="headline text-[20px]">{strings.browseTools}</h2>
@@ -478,13 +514,13 @@ export default function HomePage() {
                         href={`/tools/${tool.slug}/`}
                         className="rounded-[var(--r-lg)] border border-[var(--edge)] bg-[var(--surface)] hover:border-[var(--edge-strong)] overflow-hidden flex flex-col justify-between press"
                       >
-                        <div className="h-[116px] bg-[var(--cat-tint)] border-b border-[var(--edge)] p-4 flex flex-col justify-between grid-paper">
-                          <div className="flex items-center justify-between text-[11px] text-[var(--ink-3)]">
+                        <div className="min-h-[150px] bg-[var(--cat-soft)] border-b border-[var(--edge)] px-6 py-6 flex flex-col justify-between stripes">
+                          <div className="flex items-center justify-between text-[11px] font-semibold text-[var(--ink-2)] mb-3">
                             <span>{cat.shortName}</span>
                             <span>Featured</span>
                           </div>
-                          <div className="self-center px-3 py-1.5 rounded-[var(--r-sm)] border border-[var(--edge-strong)] bg-[var(--surface)] font-mono text-[12px] text-[var(--ink)] shadow-[var(--sh-sm)]">
-                            {tool.slug}
+                          <div className="flex items-center justify-center flex-1">
+                            <FeaturedPreview slug={tool.slug} category={cat.id} />
                           </div>
                         </div>
                         <div className="p-4 space-y-2">

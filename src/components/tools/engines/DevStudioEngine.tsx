@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { diffLines } from "diff";
 import { Copy, Play, RefreshCw } from "lucide-react";
 import type { ToolItem } from "@/lib/catalog-types";
+import { useApp } from "@/components/jellykit/AppContext";
 
 export function DevStudioEngine({ tool }: { tool: ToolItem }) {
   const s = tool.slug;
@@ -114,8 +115,16 @@ function RegexWorkspace() {
 }
 
 function DiffWorkspace() {
+  const { pendingFile, setPendingFile } = useApp();
   const [left, setLeft] = useState("const local = true;\nconst tools = 540;\nconst cloud = true;");
   const [right, setRight] = useState("const local = true;\nconst tools = 548;\nconst offline = true;");
+
+  useEffect(() => {
+    if (!pendingFile) return;
+    const f = pendingFile;
+    setPendingFile(null);
+    f.text().then((content) => setLeft(content));
+  }, [pendingFile, setPendingFile]);
 
   const parts = useMemo(() => diffLines(left, right), [left, right]);
 
@@ -430,15 +439,51 @@ function HttpStatusReference() {
 }
 
 function GenericDevTransform({ tool }: { tool: ToolItem }) {
+  const { pendingFile, setPendingFile } = useApp();
   const [input, setInput] = useState(
     tool.slug.includes("url")
       ? "https://jellykit.site/tools/url-cleaner/?utm_source=x&utm_medium=social&ref=home"
+      : tool.slug.startsWith("html-")
+      ? "<!doctype html><html><body><h1>Hello</h1><p>Local HTML</p></body></html>"
       : "Hello Jellykit! 100% local."
   );
+
+  useEffect(() => {
+    if (!pendingFile) return;
+    const f = pendingFile;
+    setPendingFile(null);
+    f.text().then((content) => setInput(content));
+  }, [pendingFile, setPendingFile]);
 
   const output = useMemo(() => {
     const s = tool.slug;
     try {
+      if (s === "html-formatter") {
+        let indent = 0;
+        return input
+          .replace(/>\s*</g, ">\n<")
+          .split("\n")
+          .map((line) => {
+            const trimmed = line.trim();
+            if (/^<\//.test(trimmed)) indent = Math.max(0, indent - 1);
+            const padded = "  ".repeat(indent) + trimmed;
+            if (/^<[^/!][^>]*[^/]>$/.test(trimmed) && !/<\/[^>]+>$/.test(trimmed)) {
+              indent += 1;
+            }
+            return padded;
+          })
+          .join("\n");
+      }
+      if (s === "html-minifier" || s === "css-minifier") {
+        return input.replace(/<!--[\s\S]*?-->/g, "").replace(/\s+/g, " ").trim();
+      }
+      if (s === "css-formatter") {
+        return input
+          .replace(/\{/g, " {\n  ")
+          .replace(/;\s*/g, ";\n  ")
+          .replace(/\}/g, "\n}\n")
+          .trim();
+      }
       if (s === "base64") return btoa(unescape(encodeURIComponent(input)));
       if (s === "base64-decode") return decodeURIComponent(escape(atob(input.trim())));
       if (s === "url-encoder") return encodeURIComponent(input);

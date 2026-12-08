@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import * as yaml from "js-yaml";
 import Papa from "papaparse";
 import { CheckCircle2, Copy, Download, FileCode2, FolderOpen, Sparkles, XCircle } from "lucide-react";
 import type { ToolItem } from "@/lib/catalog-types";
+import { useApp } from "@/components/jellykit/AppContext";
 import { downloadBlob } from "../ToolDropzone";
 
 const SAMPLE_JSON = `{
@@ -69,6 +70,7 @@ function jsonToTs(obj: unknown, name = "Root"): string {
 }
 
 export function DataStudioEngine({ tool }: { tool: ToolItem }) {
+  const { pendingFile, setPendingFile } = useApp();
   const isCsvTool =
     tool.slug.startsWith("csv-") ||
     tool.slug === "tsv-to-csv" ||
@@ -87,6 +89,19 @@ export function DataStudioEngine({ tool }: { tool: ToolItem }) {
     if (isXmlTool) return `<jellykit><tool name="XML Formatter" local="true" /></jellykit>`;
     return SAMPLE_JSON;
   });
+
+  useEffect(() => {
+    if (!pendingFile) return;
+    const f = pendingFile;
+    setPendingFile(null);
+    f.text().then((content) => {
+      setInput(content);
+      const lower = f.name.toLowerCase();
+      if (lower.endsWith(".csv") || lower.endsWith(".tsv")) setTab("table");
+      else if (lower.endsWith(".yaml") || lower.endsWith(".yml")) setTab("yaml");
+      else setTab("raw");
+    });
+  }, [pendingFile, setPendingFile]);
   const [indent, setIndent] = useState<2 | 4 | "\t">(2);
   const [sortKeys, setSortKeys] = useState(false);
   const [copied, setCopied] = useState(false);

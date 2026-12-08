@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import DOMPurify from "dompurify";
 import { marked } from "marked";
 import { Copy, Download } from "lucide-react";
 import type { ToolItem } from "@/lib/catalog-types";
+import { useApp } from "@/components/jellykit/AppContext";
 import { downloadBlob } from "../ToolDropzone";
 
 function toWords(str: string): string[] {
@@ -28,6 +29,7 @@ const local = true;
 `;
 
 export function TextStudioEngine({ tool }: { tool: ToolItem }) {
+  const { pendingFile, setPendingFile } = useApp();
   const s = tool.slug;
   const isMarkdown =
     s.startsWith("markdown-") || s === "latex-editor" || s === "html-to-markdown";
@@ -37,9 +39,20 @@ export function TextStudioEngine({ tool }: { tool: ToolItem }) {
       ? SAMPLE_MD
       : "Jellykit runs 548 local tools directly in your browser.\nContact hello@jellykit.site or #localfirst @AbhinavXJ.\nJellykit runs 548 local tools directly in your browser."
   );
+  const [loadedFileName, setLoadedFileName] = useState<string | null>(null);
   const [findStr, setFindStr] = useState("Jellykit");
   const [replaceStr, setReplaceStr] = useState("Jellykit Local");
   const [caseMode, setCaseMode] = useState(s);
+
+  useEffect(() => {
+    if (!pendingFile) return;
+    const f = pendingFile;
+    setPendingFile(null);
+    f.text().then((content) => {
+      setText(content);
+      setLoadedFileName(f.name);
+    });
+  }, [pendingFile, setPendingFile]);
 
   const stats = useMemo(() => {
     const words = text.trim() ? text.trim().split(/\s+/).length : 0;
@@ -184,6 +197,11 @@ export function TextStudioEngine({ tool }: { tool: ToolItem }) {
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="text-[12.5px] text-[var(--ink-3)]">
+            {loadedFileName && (
+              <span className="font-mono font-semibold text-[var(--ink)] mr-2">
+                {loadedFileName} ·
+              </span>
+            )}
             {stats.words} words · {stats.readingMin} min read
           </div>
           <div className="flex gap-2">

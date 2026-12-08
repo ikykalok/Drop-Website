@@ -25,44 +25,53 @@ export default function FavoritesPage() {
       }
     >
       <div className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-        <div className="space-y-1">
-          <h1 className="display text-[32px]">Favorites</h1>
+        <div className="space-y-2 border-b border-[var(--edge)] pb-6">
+          <h1 className="text-[44px] sm:text-[64px] leading-[0.88] font-extrabold tracking-[-0.05em]">
+            Your tools
+          </h1>
           <p className="text-[14px] text-[var(--ink-3)]">
-            Pin the tools you reach for every day. Stored locally in your browser.
+            Star any tool to pin it here and to the top of search. Favorites are stored in this browser.
           </p>
         </div>
 
         {favoriteTools.length === 0 ? (
-          <div className="rounded-[var(--r-lg)] border border-[var(--edge)] bg-[var(--surface)] stripes p-8 space-y-6">
-            <div className="text-center space-y-2">
-              <Star className="w-7 h-7 text-[var(--ink-3)] mx-auto" />
-              <div className="font-bold text-[16px]">No favorites pinned yet</div>
-              <p className="text-[13px] text-[var(--ink-3)] max-w-[420px] mx-auto">
-                Click the star button inside any tool header, or pick from these popular starter tools:
+          <div className="rounded-[var(--r-lg)] border border-[var(--edge)] bg-[var(--surface)] stripes p-6 sm:p-8 space-y-6">
+            <div className="space-y-2">
+              <div className="w-10 h-10 rounded-[8px] bg-[var(--yellow)] text-[#161513] border border-black/15 flex items-center justify-center">
+                <Star className="w-5 h-5" />
+              </div>
+              <div className="font-bold text-[18px]">No favorites yet</div>
+              <p className="text-[13.5px] text-[var(--ink-3)]">
+                Open a tool and tap the ☆ next to its name. Some good places to start:
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-[780px]">
               {starterTools.map((tool) =>
                 tool ? (
                   <div
                     key={tool.slug}
-                    className="flex items-center justify-between gap-2 p-3 rounded-[var(--r)] border border-[var(--edge-strong)] bg-[var(--surface)]"
+                    className="flex items-start justify-between gap-3 p-3.5 rounded-[var(--r)] border border-[var(--edge-strong)] bg-[var(--surface)]"
                   >
                     <Link
                       href={`/tools/${tool.slug}/`}
-                      className="flex items-center gap-2.5 min-w-0 flex-1"
+                      className="flex items-start gap-3 min-w-0 flex-1"
                     >
-                      <CategoryIcon category={tool.primaryCategory} size="sm" />
-                      <span className="text-[13px] font-semibold truncate hover:underline">
-                        {tool.name}
-                      </span>
+                      <CategoryIcon category={tool.primaryCategory} size="md" />
+                      <div className="min-w-0">
+                        <div className="text-[14px] font-bold truncate hover:underline">
+                          {tool.name}
+                        </div>
+                        <div className="text-[12px] text-[var(--ink-3)] line-clamp-2 mt-0.5">
+                          {tool.description}
+                        </div>
+                      </div>
                     </Link>
                     <button
                       type="button"
                       onClick={() => toggleFavoriteTool(tool.slug)}
                       title="Pin to favorites"
-                      className="p-1.5 rounded hover:bg-[var(--hover)] text-[var(--ink-3)] hover:text-[var(--yellow)] cursor-pointer"
+                      className="p-1.5 rounded hover:bg-[var(--hover)] text-[var(--ink-3)] hover:text-[var(--yellow)] cursor-pointer shrink-0"
                     >
                       <Star className="w-4 h-4" />
                     </button>

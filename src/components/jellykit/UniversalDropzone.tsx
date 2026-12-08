@@ -29,16 +29,53 @@ export function UniversalDropzone() {
   const [detected, setDetected] = useState<{
     file: File;
     result: FileDetectionResult;
+    previewUrl?: string;
+    pdfVersion?: string;
   } | null>(null);
+
+  const clearDetected = useCallback(() => {
+    setDetected((prev) => {
+      if (prev?.previewUrl) URL.revokeObjectURL(prev.previewUrl);
+      return null;
+    });
+  }, []);
 
   const handleFile = useCallback(
     async (file: File) => {
       const result = detectToolsForFile(file);
+      let previewUrl: string | undefined;
+      let pdfVersion: string | undefined;
+
+      if (result.isRasterImage) {
+        previewUrl = URL.createObjectURL(file);
+      } else if (result.formatLabel === "PDF") {
+        try {
+          const head = await file.slice(0, 16).text();
+          const m = head.match(/%PDF-(\d\.\d)/);
+          if (m) pdfVersion = `PDF ${m[1]}`;
+        } catch {
+          // ignore
+        }
+      }
+
       setPendingFile(file);
-      setDetected({ file, result });
+      setDetected((prev) => {
+        if (prev?.previewUrl) URL.revokeObjectURL(prev.previewUrl);
+        return { file, result, previewUrl, pdfVersion };
+      });
       await addRecentFile(file, result.primaryTool);
     },
     [setPendingFile, addRecentFile]
+  );
+
+  const openTool = useCallback(
+    (slug: string) => {
+      if (detected?.file) {
+        setPendingFile(detected.file);
+      }
+      router.push(`/tools/${slug}/`);
+    },
+    [detected, setPendingFile, router]
   );
 
   const handlePasteAction = useCallback(async () => {
@@ -99,15 +136,23 @@ export function UniversalDropzone() {
     return () => window.removeEventListener("paste", onPaste);
   }, [handleFile]);
 
-  const openTool = (slug: string) => {
-    if (detected?.file) {
-      setPendingFile(detected.file);
-    }
-    router.push(`/tools/${slug}/`);
-  };
+  useEffect(() => {
+    if (!detected) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Enter" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const tag = (e.target as HTMLElement)?.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "BUTTON") return;
+        e.preventDefault();
+        openTool(detected.result.primaryTool);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [detected, openTool]);
 
   return (
-    <div
+    <section
+      aria-label="Open a file"
       data-cat="utilities"
       data-over={isOver}
       onDragOver={(e) => {
@@ -121,7 +166,11 @@ export function UniversalDropzone() {
         const file = e.dataTransfer.files?.[0];
         if (file) handleFile(file);
       }}
-      className="dropzone p-6 sm:p-7"
+      className={
+        detected
+          ? "rounded-[var(--r-lg)] border border-[var(--edge-strong)] bg-[var(--surface)] overflow-hidden"
+          : "dropzone p-6 sm:p-7"
+      }
     >
       <input
         ref={inputRef}
@@ -134,18 +183,18 @@ export function UniversalDropzone() {
         }}
       />
 
-      <div className="flex items-start justify-between gap-4">
-        <div className="dropzone-icon w-14 h-14 rounded-[12px] bg-[#161513] border border-[var(--edge-strong)] flex items-center justify-center shadow-[var(--sh)]">
-          <Plus className="w-6 h-6 text-[#e6e2da]" />
-        </div>
-
-        <span className="px-2.5 py-1 rounded-[var(--r-sm)] border border-[var(--edge-strong)] bg-[var(--surface)]/70 text-[11px] font-medium text-[var(--ink-2)]">
-          Universal drop
-        </span>
-      </div>
-
       {!detected ? (
         <>
+          <div className="flex items-start justify-between gap-4">
+            <div className="dropzone-icon w-14 h-14 rounded-[12px] bg-[#161513] border border-[var(--edge-strong)] flex items-center justify-center shadow-[var(--sh)]">
+              <Plus className="w-6 h-6 text-[#e6e2da]" />
+            </div>
+
+            <span className="px-2.5 py-1 rounded-[var(--r-sm)] border border-[var(--edge-strong)] bg-[var(--surface)]/70 text-[11px] font-medium text-[var(--ink-2)]">
+              Universal drop
+            </span>
+          </div>
+
           <div className="mt-5">
             <h2 className="headline text-[26px] sm:text-[28px] text-[var(--ink)]">
               {strings.dropAnything}
@@ -155,10 +204,15 @@ export function UniversalDropzone() {
             </p>
           </div>
 
-          <div className="mt-4 flex flex-wrap gap-1.5">
+          <div
+            role="list"
+            aria-label="Supported kinds"
+            className="mt-4 flex flex-wrap gap-1.5"
+          >
             {FORMAT_CHIPS.map((chip) => (
               <span
                 key={chip}
+                role="listitem"
                 className="px-2 py-0.5 rounded-[5px] border border-[var(--edge-strong)] bg-[var(--surface)]/75 text-[11px] font-medium text-[var(--ink-2)]"
               >
                 {chip}
@@ -188,54 +242,98 @@ export function UniversalDropzone() {
           </div>
         </>
       ) : (
-        <div className="mt-4 animate-pop-in">
-          <div className="flex items-center justify-between gap-2 p-3 rounded-[var(--r)] border border-[var(--edge-strong)] bg-[var(--surface)]">
-            <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-[var(--cat)] text-[#161513]">
-                  {detected.result.kind}
-                </span>
-                <span className="font-semibold text-[13.5px] truncate">
-                  {detected.file.name}
-                </span>
-              </div>
-              <div className="mt-0.5 text-[12px] text-[var(--ink-3)]">
-                {formatBytes(detected.file.size)} · Ready to open locally
-              </div>
+        <div className="grid grid-cols-1 h-full md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] animate-pop-in">
+          {/* Left Column: Detected File Info */}
+          <div className="flex flex-col gap-3 border-b border-[var(--edge)] p-5 md:border-e md:border-b-0">
+            <div className="flex items-center gap-2">
+              <span className="rounded-[4px] border border-[var(--edge)] bg-[var(--ink)] px-2 py-0.5 text-[11px] font-semibold text-[var(--paper)]">
+                {detected.result.badge}
+              </span>
+              <button
+                type="button"
+                onClick={clearDetected}
+                aria-label="Clear and drop something else"
+                className="ms-auto rounded-md border border-[var(--edge)] bg-[var(--surface)] p-1 hover:bg-[var(--hover)] cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={() => setDetected(null)}
-              aria-label="Clear selected file"
-              className="p-1.5 rounded-[var(--r-sm)] text-[var(--ink-3)] hover:text-[var(--ink)] hover:bg-[var(--hover)] cursor-pointer"
-            >
-              <X className="w-4 h-4" />
-            </button>
+
+            {detected.previewUrl && (
+              <img
+                src={detected.previewUrl}
+                alt=""
+                className="checker h-40 w-full rounded-[6px] border border-[var(--edge)] object-cover"
+              />
+            )}
+
+            <p className="truncate text-[19px] leading-tight font-black">
+              {detected.file.name}
+            </p>
+            <p className="font-mono text-xs font-bold text-[var(--ink-2)]">
+              {detected.pdfVersion ?? detected.result.formatLabel} ·{" "}
+              {formatBytes(detected.file.size)}
+            </p>
+
+            <p className="local-note mt-auto pt-4">
+              Read by this tab only, not uploaded
+            </p>
           </div>
 
-          <div className="mt-3 text-[12px] font-semibold text-[var(--ink-2)]">
-            Recommended tools for this {detected.result.kind.toLowerCase()}:
-          </div>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {detected.result.suggestedTools.map((tool, i) => (
-              <button
-                key={tool.slug}
-                type="button"
-                onClick={() => openTool(tool.slug)}
-                className={
-                  i === 0
-                    ? "h-9 px-3.5 rounded-[var(--r)] bg-[var(--ink)] text-[var(--paper)] font-semibold text-[12.5px] inline-flex items-center gap-2 tactile cursor-pointer"
-                    : "h-9 px-3 rounded-[var(--r)] border border-[var(--edge-strong)] bg-[var(--surface)] hover:bg-[var(--hover)] text-[12.5px] font-medium inline-flex items-center gap-2 cursor-pointer"
-                }
-              >
-                <CategoryIcon category={tool.primaryCategory} size="xs" />
-                <span>{tool.name}</span>
-                {i === 0 && <ArrowRight className="w-3.5 h-3.5" />}
-              </button>
-            ))}
+          {/* Right Column: Open With Recommendations */}
+          <div
+            className="flex flex-col gap-1.5 p-4"
+            role="list"
+            aria-label="Open with"
+          >
+            <p className="label mb-1 text-[var(--ink-2)]">Open with</p>
+            {detected.result.recommendations.map((rec, i) => {
+              const isPrimary = i === 0;
+              return (
+                <button
+                  key={`${rec.tool.slug}-${i}`}
+                  type="button"
+                  role="listitem"
+                  data-action="true"
+                  data-cat={rec.tool.primaryCategory}
+                  onClick={() => openTool(rec.tool.slug)}
+                  className={
+                    isPrimary
+                      ? "flex items-center gap-3 w-full px-3 py-2.5 rounded-[var(--r)] border border-[var(--edge)] bg-[var(--ink)] text-[var(--paper)] shadow-[3px_3px_0_var(--cat,var(--yellow))] text-left transition-transform hover:-translate-x-px hover:-translate-y-px cursor-pointer"
+                      : "flex items-center gap-3 w-full px-3 py-2 rounded-[var(--r)] border border-[var(--edge)] bg-[var(--surface)] text-[var(--ink)] text-left transition-all hover:-translate-x-px hover:-translate-y-px hover:shadow-[var(--sh)] cursor-pointer"
+                  }
+                >
+                  <CategoryIcon category={rec.tool.primaryCategory} size="sm" />
+                  <div className="min-w-0 flex-1">
+                    <div className="text-[14px] leading-tight font-black truncate">
+                      {rec.actionLabel}
+                    </div>
+                    <div
+                      className={
+                        isPrimary
+                          ? "text-xs opacity-80 truncate"
+                          : "text-xs text-[var(--ink-3)] truncate"
+                      }
+                    >
+                      {rec.tool.name}
+                    </div>
+                  </div>
+                  {isPrimary ? (
+                    <span
+                      aria-label="Enter"
+                      className="max-md:hidden shrink-0 px-2 py-0.5 rounded bg-[var(--surface)] text-[var(--ink)] border border-[var(--edge-strong)] font-mono text-[11px] font-semibold"
+                    >
+                      Enter
+                    </span>
+                  ) : (
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0 opacity-70" />
+                  )}
+                </button>
+              );
+            })}
           </div>
         </div>
       )}
-    </div>
+    </section>
   );
 }

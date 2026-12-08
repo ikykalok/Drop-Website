@@ -71,58 +71,219 @@ export function searchCatalog(query: string): {
   };
 }
 
+export interface FileActionRecommendation {
+  actionLabel: string;
+  tool: ToolItem;
+}
+
 export interface FileDetectionResult {
-  kind: string;
+  badge: string;
+  formatLabel: string;
+  isRasterImage: boolean;
   primaryTool: string;
+  recommendations: FileActionRecommendation[];
   suggestedTools: ToolItem[];
+}
+
+function buildRecommendations(
+  specs: [actionLabel: string, slug: string][]
+): FileActionRecommendation[] {
+  const out: FileActionRecommendation[] = [];
+  for (const [actionLabel, slug] of specs) {
+    const tool = getToolBySlug(slug);
+    if (tool) out.push({ actionLabel, tool });
+  }
+  return out;
 }
 
 export function detectToolsForFile(file: File): FileDetectionResult {
   const name = file.name.toLowerCase();
   const type = file.type.toLowerCase();
+  const ext = name.includes(".") ? name.split(".").pop()?.toUpperCase() || "FILE" : "FILE";
 
-  let kind = "File";
-  let slugs: string[] = ["file-inspector", "file-hash", "hex-viewer", "zip-create", "encrypt-file"];
+  let badge = "File detected";
+  let formatLabel = ext;
+  let isRasterImage = false;
+  let specs: [string, string][] = [
+    ["Inspect file", "file-inspector"],
+    ["Compute hash", "file-hash"],
+    ["View hex", "hex-viewer"],
+    ["Add to ZIP", "zip-create"],
+    ["Analyze sizes", "file-size-analyzer"],
+    ["Rename files", "batch-rename"],
+    ["Encrypt file", "encrypt-file"],
+  ];
 
-  if (name.endsWith(".svg") || type === "image/svg+xml") {
-    kind = "SVG Vector";
-    slugs = ["svg-tools", "svg-optimizer", "svg-to-png", "svg-inspector"];
-  } else if (type.startsWith("image/") || /\.(png|jpe?g|webp|avif|gif|bmp|ico)$/i.test(name)) {
-    kind = "Image";
-    slugs = ["photo-editor", "image-compress", "image-convert", "image-resize", "image-metadata", "screenshot-studio"];
-  } else if (type === "application/pdf" || name.endsWith(".pdf")) {
-    kind = "PDF Document";
-    slugs = ["pdf-editor", "pdf-compress", "pdf-merge", "pdf-split", "pdf-to-images", "pdf-to-text", "pdf-inspector"];
-  } else if (name.endsWith(".csv") || name.endsWith(".tsv") || type === "text/csv") {
-    kind = "CSV / Table";
-    slugs = ["csv-studio", "csv-analyzer", "csv-cleaner", "csv-chart", "csv-to-json"];
+  if (name.endsWith(".md") || name.endsWith(".markdown") || name.endsWith(".mdx")) {
+    badge = "Markdown detected";
+    formatLabel = "MARKDOWN";
+    specs = [
+      ["Open in Markdown Editor", "markdown-editor"],
+      ["Count words", "text-analyzer"],
+      ["Clean text", "text-cleaner"],
+      ["Compare", "diff-checker"],
+      ["Convert to HTML", "markdown-to-html"],
+      ["Inspect file", "file-inspector"],
+      ["Add to ZIP", "zip-create"],
+    ];
+  } else if (name.endsWith(".html") || name.endsWith(".htm") || type === "text/html") {
+    badge = "HTML detected";
+    formatLabel = "HTML";
+    specs = [
+      ["Format HTML", "html-formatter"],
+      ["Convert to Markdown", "html-to-markdown"],
+      ["Inspect file", "file-inspector"],
+      ["Add to ZIP", "zip-create"],
+      ["Analyze sizes", "file-size-analyzer"],
+      ["Rename files", "batch-rename"],
+      ["Find duplicates", "duplicate-files"],
+    ];
   } else if (name.endsWith(".json") || type === "application/json") {
-    kind = "JSON";
-    slugs = ["json-formatter", "json-studio", "json-viewer", "json-to-csv", "json-to-typescript", "yaml-json"];
+    badge = "JSON detected";
+    formatLabel = "JSON";
+    specs = [
+      ["Open in JSON Studio", "json-studio"],
+      ["Format", "json-formatter"],
+      ["Validate", "json-validator"],
+      ["Convert to CSV", "json-to-csv"],
+      ["Convert YAML ⇄ JSON", "yaml-json"],
+      ["Compare", "diff-checker"],
+      ["Inspect file", "file-inspector"],
+    ];
+  } else if (name.endsWith(".csv") || name.endsWith(".tsv") || type === "text/csv") {
+    badge = "CSV detected";
+    formatLabel = name.endsWith(".tsv") ? "TSV" : "CSV";
+    specs = [
+      ["Open in CSV Studio", "csv-studio"],
+      ["Analyze", "csv-analyzer"],
+      ["Clean", "csv-cleaner"],
+      ["Chart", "csv-chart"],
+      ["Validate", "csv-validator"],
+      ["Convert to JSON", "csv-to-json"],
+      ["Clean text", "text-cleaner"],
+    ];
+  } else if (name.endsWith(".svg") || type === "image/svg+xml") {
+    badge = "SVG detected";
+    formatLabel = "SVG";
+    specs = [
+      ["Open SVG", "svg-tools"],
+      ["Optimize SVG", "svg-optimizer"],
+      ["Convert to PNG", "svg-to-png"],
+      ["Convert format", "image-convert"],
+      ["Make favicons", "favicon-generator"],
+      ["Inspect file", "file-inspector"],
+      ["Add to ZIP", "zip-create"],
+    ];
+  } else if (
+    type.startsWith("image/") ||
+    /\.(png|jpe?g|webp|avif|gif|bmp|ico)$/i.test(name)
+  ) {
+    badge = "Image detected";
+    formatLabel = ext === "JPG" ? "JPEG" : ext;
+    isRasterImage = true;
+    specs = [
+      ["Edit in Photo Editor", "photo-editor"],
+      ["Compress", "image-compress"],
+      ["Resize", "image-resize"],
+      ["Crop", "image-crop"],
+      ["Convert format", "image-convert"],
+      ["View", "image-viewer"],
+      ["Present screenshot", "screenshot-studio"],
+    ];
+  } else if (type === "application/pdf" || name.endsWith(".pdf")) {
+    badge = "PDF detected";
+    formatLabel = "PDF";
+    specs = [
+      ["Open in PDF Studio", "pdf-studio"],
+      ["Edit in PDF Editor", "pdf-editor"],
+      ["View", "pdf-viewer"],
+      ["Merge", "pdf-merge"],
+      ["Split", "pdf-split"],
+      ["Extract pages", "pdf-extract"],
+      ["Compress", "pdf-compress"],
+    ];
   } else if (name.endsWith(".zip") || type.includes("zip")) {
-    kind = "ZIP Archive";
-    slugs = ["zip-tool", "zip-browser", "file-inspector", "file-hash"];
-  } else if (type.startsWith("audio/") || /\.(mp3|wav|ogg|m4a|flac|aac|webm)$/i.test(name)) {
-    kind = "Audio";
-    slugs = ["audio-inspector", "audio-trimmer", "audio-waveform", "audio-converter", "audio-volume"];
-  } else if (type.startsWith("video/") || /\.(mp4|mov|mkv|avi|webm)$/i.test(name)) {
-    kind = "Video";
-    slugs = ["video-inspector", "video-frames", "video-thumbnails", "video-to-gif", "extract-audio", "video-trim"];
-  } else if (/\.(md|markdown|txt|log|tex|html|css|js|ts|tsx|py|sql|xml|ya?ml)$/i.test(name) || type.startsWith("text/")) {
-    kind = "Text / Code";
-    slugs = ["markdown-editor", "text-analyzer", "word-counter", "diff-checker", "text-cleaner"];
-  } else if (/\.(ttf|otf|woff2?)$/i.test(name)) {
-    kind = "Font";
-    slugs = ["font-inspector", "file-inspector", "base64"];
+    badge = "ZIP archive detected";
+    formatLabel = "ZIP";
+    specs = [
+      ["Open ZIP", "zip-tool"],
+      ["Inspect file", "file-inspector"],
+      ["Add to ZIP", "zip-create"],
+      ["Analyze sizes", "file-size-analyzer"],
+      ["Rename files", "batch-rename"],
+      ["Find duplicates", "duplicate-files"],
+      ["Compare files", "file-compare"],
+    ];
+  } else if (
+    type.startsWith("audio/") ||
+    /\.(mp3|wav|ogg|m4a|flac|aac)$/i.test(name)
+  ) {
+    badge = "Audio detected";
+    formatLabel = ext;
+    specs = [
+      ["Inspect audio", "audio-inspector"],
+      ["Trim audio", "audio-trimmer"],
+      ["Spectrogram", "audio-spectrogram"],
+      ["Convert to WAV", "audio-converter"],
+      ["Inspect file", "file-inspector"],
+      ["Add to ZIP", "zip-create"],
+      ["Analyze sizes", "file-size-analyzer"],
+    ];
+  } else if (
+    type.startsWith("video/") ||
+    /\.(mp4|mov|mkv|avi|webm)$/i.test(name)
+  ) {
+    badge = "Video detected";
+    formatLabel = name.endsWith(".webm") ? "WebM / Matroska" : ext;
+    specs = [
+      ["Extract frames", "video-frames"],
+      ["Make GIF", "video-to-gif"],
+      ["Inspect video", "video-inspector"],
+      ["Trim", "video-trim"],
+      ["Compress", "video-compress"],
+      ["Extract audio", "extract-audio"],
+      ["Convert to WAV", "audio-converter"],
+    ];
+  } else if (
+    /\.(ttf|otf|woff2?)$/i.test(name) ||
+    type.includes("font")
+  ) {
+    badge = "Font detected";
+    formatLabel = ext;
+    specs = [
+      ["Preview font", "font-inspector"],
+      ["Inspect file", "file-inspector"],
+      ["Encode Base64", "base64"],
+      ["Add to ZIP", "zip-create"],
+      ["Compute hash", "file-hash"],
+      ["View hex", "hex-viewer"],
+      ["Encrypt file", "encrypt-file"],
+    ];
+  } else if (
+    /\.(txt|log|css|scss|js|jsx|ts|tsx|py|sql|xml|ya?ml|ini|env|sh|bat|ps1)$/i.test(name) ||
+    type.startsWith("text/")
+  ) {
+    badge = "Text detected";
+    formatLabel = ext;
+    specs = [
+      ["Open in Markdown Editor", "markdown-editor"],
+      ["Count words", "text-analyzer"],
+      ["Clean text", "text-cleaner"],
+      ["Compare", "diff-checker"],
+      ["Convert case", "case-converter"],
+      ["Redact", "text-redactor"],
+      ["Inspect file", "file-inspector"],
+    ];
   }
 
-  const suggestedTools = slugs
-    .map((s) => getToolBySlug(s))
-    .filter((t): t is ToolItem => Boolean(t));
+  const recommendations = buildRecommendations(specs);
 
   return {
-    kind,
-    primaryTool: suggestedTools[0]?.slug ?? "file-inspector",
-    suggestedTools,
+    badge,
+    formatLabel,
+    isRasterImage,
+    primaryTool: recommendations[0]?.tool.slug ?? "file-inspector",
+    recommendations,
+    suggestedTools: recommendations.map((r) => r.tool),
   };
 }

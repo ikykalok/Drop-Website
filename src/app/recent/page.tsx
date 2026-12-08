@@ -57,12 +57,20 @@ export default function RecentPage() {
           </div>
 
           {recentFiles.length === 0 ? (
-            <div className="rounded-[var(--r-lg)] border border-[var(--edge)] bg-[var(--surface)] stripes p-8 text-center space-y-2">
-              <FileIcon className="w-6 h-6 text-[var(--ink-3)] mx-auto" />
-              <div className="font-semibold text-[14px]">No recent files yet</div>
-              <p className="text-[13px] text-[var(--ink-3)] max-w-[420px] mx-auto">
-                Drop a file on the dashboard or inside any tool. Names and thumbnails stay in IndexedDB on your device.
+            <div className="rounded-[var(--r-lg)] border border-[var(--edge)] bg-[var(--surface)] stripes p-8 space-y-3">
+              <div className="w-10 h-10 rounded-[8px] bg-[var(--yellow)] text-[#161513] border border-black/15 flex items-center justify-center">
+                <Clock className="w-5 h-5" />
+              </div>
+              <div className="font-bold text-[18px]">Nothing yet</div>
+              <p className="text-[13.5px] text-[var(--ink-3)] max-w-[460px]">
+                Files you open show up here so you can pick up where you left off. Only names and thumbnails are kept, in this browser.
               </p>
+              <Link
+                href="/"
+                className="inline-block text-[13px] font-semibold underline hover:text-[var(--ink)]"
+              >
+                Drop something on the dashboard →
+              </Link>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

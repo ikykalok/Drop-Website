@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import DOMPurify from "dompurify";
 import { Copy, RefreshCw } from "lucide-react";
 import type { ToolItem } from "@/lib/catalog-types";
+import { useApp } from "@/components/jellykit/AppContext";
 
 function hexToRgb(hex: string): [number, number, number] {
   const clean = hex.replace("#", "");
@@ -27,6 +28,7 @@ function luminance([r, g, b]: [number, number, number]): number {
 }
 
 export function DesignStudioEngine({ tool }: { tool: ToolItem }) {
+  const { pendingFile, setPendingFile } = useApp();
   const s = tool.slug;
   const [color1, setColor1] = useState("#8ea2ff");
   const [color2, setColor2] = useState("#f2c14e");
@@ -39,6 +41,15 @@ export function DesignStudioEngine({ tool }: { tool: ToolItem }) {
   const [svgCode, setSvgCode] = useState(
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">\n  <rect x="10" y="10" width="100" height="100" rx="20" fill="#8ea2ff" />\n  <circle cx="60" cy="60" r="28" fill="#161513" />\n</svg>`
   );
+
+  useEffect(() => {
+    if (!pendingFile) return;
+    const f = pendingFile;
+    setPendingFile(null);
+    if (f.name.toLowerCase().endsWith(".svg") || f.type === "image/svg+xml") {
+      f.text().then((content) => setSvgCode(content));
+    }
+  }, [pendingFile, setPendingFile]);
 
   const contrastRatio = useMemo(() => {
     const l1 = luminance(hexToRgb(color1));
