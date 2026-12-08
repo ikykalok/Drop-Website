@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://drop.tools").replace(/\/$/, "");
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://drop.tools";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -8,9 +8,8 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/favorites/", "/recent/", "/settings/", "/*/favorites/", "/*/recent/", "/*/settings/"],
       },
     ],
-    sitemap: `${SITE_URL}/sitemap.xml`,
+    sitemap: `${BASE_URL}/sitemap.xml`,
   };
 }

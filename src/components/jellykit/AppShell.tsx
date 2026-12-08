@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  BookOpen,
   ChevronDown,
   ChevronRight,
   Clock,
@@ -159,6 +160,13 @@ export function AppShell({
             expanded={sidebarExpanded}
             icon={<Star className="w-4 h-4" />}
             label={t.navigation.favorites}
+          />
+          <SidebarNavLink
+            href="/blog/"
+            active={pathname.startsWith("/blog")}
+            expanded={sidebarExpanded}
+            icon={<BookOpen className="w-4 h-4" />}
+            label="Blog"
           />
         </nav>
 

@@ -1,64 +1,59 @@
 import type { MetadataRoute } from "next";
 import { ALL_TOOLS, CATEGORIES } from "@/lib/catalog";
-import { LOCALES, NON_EN_LOCALES, localizePath } from "@/lib/i18n";
+import { getAllBlogPosts } from "@/components/blog";
 
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://drop.tools").replace(/\/$/, "");
-
-function languageAlternates(basePath: string): Record<string, string> {
-  const languages: Record<string, string> = {
-    "x-default": `${SITE_URL}${localizePath(basePath, "en")}`,
-  };
-  for (const loc of LOCALES) {
-    languages[loc.code] = `${SITE_URL}${localizePath(basePath, loc.code)}`;
-  }
-  return languages;
-}
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://drop.tools";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const entries: MetadataRoute.Sitemap = [];
 
-  const basePages = [
-    { path: "/", priority: 1.0, changeFrequency: "weekly" as const },
-    ...CATEGORIES.map((c) => ({
-      path: `/${c.id}/`,
-      priority: 0.85,
-      changeFrequency: "weekly" as const,
-    })),
-    { path: "/privacy/", priority: 0.5, changeFrequency: "monthly" as const },
-    { path: "/contact/", priority: 0.5, changeFrequency: "monthly" as const },
-  ];
-
-  for (const page of basePages) {
-    const alternates = { languages: languageAlternates(page.path) };
-    entries.push({
-      url: `${SITE_URL}${localizePath(page.path, "en")}`,
+  const staticRoutes: MetadataRoute.Sitemap = [
+    {
+      url: `${BASE_URL}/`,
       lastModified: now,
-      changeFrequency: page.changeFrequency,
-      priority: page.priority,
-      alternates,
-    });
-    for (const code of NON_EN_LOCALES) {
-      entries.push({
-        url: `${SITE_URL}${localizePath(page.path, code)}`,
-        lastModified: now,
-        changeFrequency: page.changeFrequency,
-        priority: Math.max(0.4, page.priority - 0.1),
-        alternates,
-      });
-    }
-  }
-
-  for (const tool of ALL_TOOLS) {
-    const toolPath = `/tools/${tool.slug}/`;
-    entries.push({
-      url: `${SITE_URL}${toolPath}`,
+      changeFrequency: "weekly",
+      priority: 1.0,
+    },
+    {
+      url: `${BASE_URL}/blog/`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${BASE_URL}/privacy/`,
       lastModified: now,
       changeFrequency: "monthly",
-      priority: 0.7,
-      alternates: { languages: languageAlternates(toolPath) },
-    });
-  }
+      priority: 0.5,
+    },
+    {
+      url: `${BASE_URL}/contact/`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.4,
+    },
+  ];
 
-  return entries;
+  const categoryRoutes: MetadataRoute.Sitemap = CATEGORIES.map((cat) => ({
+    url: `${BASE_URL}/${cat.id}/`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }));
+
+  const blogRoutes: MetadataRoute.Sitemap = getAllBlogPosts().map((post) => ({
+    url: `${BASE_URL}/blog/${post.slug}/`,
+    lastModified: new Date(post.updatedAt),
+    changeFrequency: "monthly",
+    priority: 0.85,
+  }));
+
+  const toolRoutes: MetadataRoute.Sitemap = ALL_TOOLS.map((tool) => ({
+    url: `${BASE_URL}/tools/${tool.slug}/`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
+  return [...staticRoutes, ...blogRoutes, ...categoryRoutes, ...toolRoutes];
 }
