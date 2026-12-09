@@ -1,18 +1,32 @@
 import type { Metadata, Viewport } from "next";
 import { Providers } from "@/components/jellykit/Providers";
-import { buildAlternates } from "@/lib/seo";
+import {
+  JsonLd,
+  buildOrganizationSchema,
+  buildWebSiteSchema,
+} from "@/components/seo/JsonLd";
+import { SITE_NAME, SITE_URL, buildAlternates } from "@/lib/seo";
 import "./globals.css";
 
+const SITE_DESCRIPTION =
+  "548 free browser-local tools for images, PDFs, CSV/JSON data, code, text, audio, and video. Files stay on your device with zero uploads or sign-up.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://drop.tools"),
-  alternates: buildAlternates("/", "en"),
+  metadataBase: new URL(SITE_URL),
+  alternates: buildAlternates("/", "en", "hub"),
   title: {
-    default: "Drop — 548 Free Local-First Browser Tools",
-    template: "%s — Drop",
+    default: "DROP — 548 Free Browser-Local File & Developer Tools",
+    template: "%s — DROP",
   },
-  description:
-    "Drop anything. Images, PDFs, Data, Code, Audio, Video & Files processed directly inside your browser. Zero uploads, zero sign-up.",
+  description: SITE_DESCRIPTION,
   manifest: "/manifest.webmanifest",
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? {
+        verification: {
+          google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+        },
+      }
+    : {}),
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
@@ -23,18 +37,18 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
   },
   openGraph: {
-    title: "Drop — 548 Free Local-First Browser Tools",
-    description:
-      "Images, PDFs, Data, Code, Audio, Video & Files processed 100% locally in your browser.",
-    siteName: "DROP",
+    title: "DROP — 548 Free Browser-Local File & Developer Tools",
+    description: SITE_DESCRIPTION,
+    url: `${SITE_URL}/`,
+    siteName: SITE_NAME,
     type: "website",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "DROP" }],
+    locale: "en",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: SITE_NAME }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Drop — 548 Free Local-First Browser Tools",
-    description:
-      "Images, PDFs, Data, Code, Audio, Video & Files processed 100% locally in your browser.",
+    title: "DROP — 548 Free Browser-Local File & Developer Tools",
+    description: SITE_DESCRIPTION,
     images: ["/og-image.png"],
   },
 };
@@ -51,9 +65,23 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const globalSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildOrganizationSchema(),
+      buildWebSiteSchema(SITE_DESCRIPTION),
+    ],
+  };
+
   return (
-    <html lang="en" data-theme="light" suppressHydrationWarning className="h-full">
+    <html
+      lang="en"
+      data-theme="light"
+      suppressHydrationWarning
+      className="h-full"
+    >
       <body className="min-h-full flex flex-col bg-[var(--paper)] text-[var(--ink)] antialiased">
+        <JsonLd data={globalSchema} />
         <Providers>{children}</Providers>
       </body>
     </html>

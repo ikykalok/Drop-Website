@@ -239,6 +239,15 @@ export function CategoryPageClient({
             </section>
           </>
         )}
+
+        <div className="pt-4 border-t-2 border-[var(--edge)] flex flex-wrap items-center justify-between gap-3 text-[13px] font-semibold text-[var(--ink-2)]">
+          <span>
+            All {catName.toLowerCase()} run locally in your browser with zero file uploads.
+          </span>
+          <Link href="/tools/" className="font-bold underline hover:text-[var(--ink)]">
+            Browse all 548 tools →
+          </Link>
+        </div>
       </div>
     </AppShell>
   );

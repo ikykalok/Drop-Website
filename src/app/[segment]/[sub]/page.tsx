@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getCategoryById, getToolsByCategory } from "@/lib/catalog";
-import { isNonEnLocale, loadLocaleBundle } from "@/lib/i18n";
-import { buildAlternates } from "@/lib/seo";
+import { isNonEnLocale, loadLocaleBundle, localizePath } from "@/lib/i18n";
+import { buildPageMetadata } from "@/lib/seo";
+import { JsonLd, buildCollectionPageSchema } from "@/components/seo/JsonLd";
 import { CategoryPageClient } from "@/components/jellykit/CategoryPageClient";
 import ContactPage from "@/app/contact/page";
 import FavoritesPage from "@/app/favorites/page";
@@ -27,7 +28,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { segment, sub } = await params;
   if (!isNonEnLocale(segment)) {
-    return { title: "Not found — Drop" };
+    return { title: "Not found" };
   }
 
   const bundle = await loadLocaleBundle(segment);
@@ -36,11 +37,13 @@ export async function generateMetadata({
     const cats = bundle.categories as Record<string, string>;
     const catName = cats[`${category.id}_name`] ?? category.name;
     const catDesc = cats[`${category.id}_desc`] ?? category.description;
-    return {
+    return buildPageMetadata({
       title: `${catName} — ${bundle.common.brand}`,
       description: catDesc,
-      alternates: buildAlternates(`/${category.id}/`, segment),
-    };
+      basePath: `/${category.id}/`,
+      locale: segment,
+      scope: "hub",
+    });
   }
 
   if (STATIC_SUBPAGES.has(sub)) {
@@ -51,17 +54,17 @@ export async function generateMetadata({
       recent: bundle.navigation.recent,
       settings: bundle.navigation.settings,
     };
-    const isPrivate =
-      sub === "favorites" || sub === "recent" || sub === "settings";
-    return {
+    return buildPageMetadata({
       title: `${titles[sub] ?? sub} — ${bundle.common.brand}`,
       description: bundle.homepage.heroLeadDesc,
-      alternates: buildAlternates(`/${sub}/`, segment),
-      ...(isPrivate ? { robots: { index: false, follow: true } } : {}),
-    };
+      basePath: `/${sub}/`,
+      locale: segment,
+      scope: "tool",
+      noIndex: true,
+    });
   }
 
-  return { title: "Not found — Drop" };
+  return { title: "Not found" };
 }
 
 export default async function LocalizedSubPage({
@@ -77,7 +80,28 @@ export default async function LocalizedSubPage({
   const category = getCategoryById(sub);
   if (category) {
     const tools = getToolsByCategory(category.id);
-    return <CategoryPageClient category={category} tools={tools} />;
+    const bundle = await loadLocaleBundle(segment);
+    const cats = bundle.categories as Record<string, string>;
+    const catName = cats[`${category.id}_name`] ?? category.name;
+    const catDesc = cats[`${category.id}_desc`] ?? category.description;
+    const path = localizePath(`/${category.id}/`, segment);
+    const schema = buildCollectionPageSchema({
+      name: catName,
+      description: catDesc,
+      path,
+      inLanguage: segment,
+      itemCount: tools.length,
+      breadcrumbs: [
+        { name: bundle.navigation.home, path: localizePath("/", segment) },
+        { name: catName, path },
+      ],
+    });
+    return (
+      <>
+        <JsonLd data={schema} />
+        <CategoryPageClient category={category} tools={tools} />
+      </>
+    );
   }
 
   switch (sub) {

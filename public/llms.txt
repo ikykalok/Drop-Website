@@ -1,0 +1,34 @@
+# DROP — Local-First Browser Tools
+
+> DROP is a free web application offering 548 browser-based utilities for images, PDFs, data (CSV/JSON), developer workflows, text, design, files, security, and audio/video media. All file processing runs locally inside the user's browser tab using standard Web APIs (Canvas, OffscreenCanvas, Web Workers, WebAssembly, and Web Crypto) without uploading files to external servers.
+
+## Key Facts
+
+- **Name:** DROP
+- **URL:** https://drop.tools/
+- **Cost:** Free, no account or sign-up required
+- **Privacy Architecture:** Local-first browser processing. Files are read into memory as `ArrayBuffer` or `Blob` and processed on-device. No server-side file-processing API routes exist. User preferences, favorites, and recent file metadata are stored locally in browser `localStorage` and `IndexedDB`.
+- **Offline Support:** Tools continue working in the browser tab once loaded.
+
+## Main Pages
+
+- [Homepage](https://drop.tools/): Universal file dropzone, quick actions, and category overview.
+- [All 548 Tools Directory](https://drop.tools/tools/): Searchable directory of every tool in DROP.
+- [Privacy & Architecture](https://drop.tools/privacy/): Technical explanation of browser-local processing, live browser capability checks, and local storage erasure.
+- [Contact](https://drop.tools/contact/): Bug reports, tool requests, and maintainer links.
+
+## Tool Categories (13)
+
+- [Image Tools (99 tools)](https://drop.tools/images/): Compress, convert (PNG, JPG, WebP, AVIF, BMP, GIF), resize, crop, edit, watermark, and inspect or strip EXIF metadata.
+- [PDF Tools (62 tools)](https://drop.tools/pdf/): Merge, split, compress, rotate, sign, watermark, redact, and convert PDFs locally.
+- [Data Tools (38 tools)](https://drop.tools/data/): Explore, clean, chart, validate, and convert CSV, JSON, YAML, and TSV data.
+- [Developer Tools (134 tools)](https://drop.tools/developer/): Formatters, encoders/decoders (Base64, JWT, URL), regex tester, diff checker, and generators.
+- [Text Tools (69 tools)](https://drop.tools/text/): Markdown editor, LaTeX editor, word counter, text cleaner, and case converters.
+- [Design Tools (32 tools)](https://drop.tools/design/): Color pickers, CSS gradient generators, SVG tools, and typography utilities.
+- [Career Tools](https://drop.tools/career/): Curated tools for resumes, LinkedIn banners, profile photos, and vCard QR codes.
+- [File Tools (31 tools)](https://drop.tools/files/): File inspector, ZIP archive creation/extraction, checksums, and binary comparison.
+- [Utilities (18 tools)](https://drop.tools/utilities/): Unit converters and everyday calculators.
+- [Business Tools (9 tools)](https://drop.tools/business/): Invoice, receipt, and quote generators.
+- [Social Tools (20 tools)](https://drop.tools/social/): Image resizers, templates, and caption tools sized for social feeds.
+- [Security & Privacy (36 tools)](https://drop.tools/security/): Password generators, AES encryption, redaction, and metadata removal.
+- [Media Tools (21 tools)](https://drop.tools/media/): Audio and video inspection, trimming, recording, and conversion.

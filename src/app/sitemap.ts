@@ -1,59 +1,69 @@
 import type { MetadataRoute } from "next";
 import { ALL_TOOLS, CATEGORIES } from "@/lib/catalog";
-import { getAllBlogPosts } from "@/components/blog";
+import { localizePath } from "@/lib/i18n";
+import { INDEXABLE_HUB_LOCALES, SITE_URL } from "@/lib/seo";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://drop.tools";
+function hubAlternates(basePath: string): Record<string, string> {
+  const languages: Record<string, string> = {
+    "x-default": `${SITE_URL}${localizePath(basePath, "en")}`,
+  };
+  for (const code of INDEXABLE_HUB_LOCALES) {
+    languages[code] = `${SITE_URL}${localizePath(basePath, code)}`;
+  }
+  return languages;
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
+  const entries: MetadataRoute.Sitemap = [];
 
-  const staticRoutes: MetadataRoute.Sitemap = [
-    {
-      url: `${BASE_URL}/`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 1.0,
-    },
-    {
-      url: `${BASE_URL}/blog/`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${BASE_URL}/privacy/`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
-    {
-      url: `${BASE_URL}/contact/`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.4,
-    },
+  const hubPages = [
+    { path: "/", priority: 1.0, changeFrequency: "weekly" as const },
+    ...CATEGORIES.map((c) => ({
+      path: `/${c.id}/`,
+      priority: 0.85,
+      changeFrequency: "weekly" as const,
+    })),
   ];
 
-  const categoryRoutes: MetadataRoute.Sitemap = CATEGORIES.map((cat) => ({
-    url: `${BASE_URL}/${cat.id}/`,
-    lastModified: now,
-    changeFrequency: "weekly",
-    priority: 0.8,
-  }));
+  for (const page of hubPages) {
+    const alternates = { languages: hubAlternates(page.path) };
+    for (const code of INDEXABLE_HUB_LOCALES) {
+      entries.push({
+        url: `${SITE_URL}${localizePath(page.path, code)}`,
+        lastModified: now,
+        changeFrequency: page.changeFrequency,
+        priority: code === "en" ? page.priority : Math.max(0.5, page.priority - 0.1),
+        alternates,
+      });
+    }
+  }
 
-  const blogRoutes: MetadataRoute.Sitemap = getAllBlogPosts().map((post) => ({
-    url: `${BASE_URL}/blog/${post.slug}/`,
-    lastModified: new Date(post.updatedAt),
-    changeFrequency: "monthly",
-    priority: 0.85,
-  }));
+  // English-only canonical directory & informational pages
+  const staticPages = [
+    { path: "/tools/", priority: 0.9, changeFrequency: "weekly" as const },
+    { path: "/privacy/", priority: 0.6, changeFrequency: "monthly" as const },
+    { path: "/contact/", priority: 0.5, changeFrequency: "monthly" as const },
+  ];
 
-  const toolRoutes: MetadataRoute.Sitemap = ALL_TOOLS.map((tool) => ({
-    url: `${BASE_URL}/tools/${tool.slug}/`,
-    lastModified: now,
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }));
+  for (const page of staticPages) {
+    entries.push({
+      url: `${SITE_URL}${page.path}`,
+      lastModified: now,
+      changeFrequency: page.changeFrequency,
+      priority: page.priority,
+    });
+  }
 
-  return [...staticRoutes, ...blogRoutes, ...categoryRoutes, ...toolRoutes];
+  // All 548 individual tool pages (canonical English URLs)
+  for (const tool of ALL_TOOLS) {
+    entries.push({
+      url: `${SITE_URL}/tools/${tool.slug}/`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.75,
+    });
+  }
+
+  return entries;
 }
