@@ -8,6 +8,7 @@ import { localizePath } from "@/lib/i18n";
 import { formatBytes } from "@/lib/storage";
 import { useApp } from "./AppContext";
 import { CategoryIcon } from "./CategoryIcon";
+import { VenomButton } from "@/components/ui/venom-button";
 
 const FORMAT_CHIPS = [
   "Image",
@@ -222,13 +223,12 @@ export function UniversalDropzone() {
           </div>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
+            <VenomButton
+              label={t.homepage.chooseFile}
               onClick={() => inputRef.current?.click()}
-              className="h-10 px-5 rounded-full bg-[var(--sage-deep)] text-[#f4f5e6] font-semibold text-[13.5px] tactile-primary cursor-pointer"
-            >
-              {t.homepage.chooseFile}
-            </button>
+              cursor="native"
+              inline
+            />
             <button
               type="button"
               onClick={handlePasteAction}
