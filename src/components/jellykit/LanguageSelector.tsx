@@ -83,7 +83,7 @@ export function LanguageSelector({ compact = false }: { compact?: boolean }) {
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={t.navigation.language}
-        className="h-8 px-2.5 rounded-[var(--r-sm)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] hover:bg-[var(--paper-2)] flex items-center gap-1.5 text-[12px] font-bold cursor-pointer"
+        className="h-8 px-3 rounded-full border border-[var(--edge-strong)] bg-[var(--surface)] hover:bg-[var(--paper-2)] flex items-center gap-1.5 text-[12px] font-medium cursor-pointer transition-colors"
       >
         <Globe className="w-3.5 h-3.5 shrink-0" />
         <span>{compact ? current.label : `${current.label} · ${current.nativeName}`}</span>
@@ -95,9 +95,9 @@ export function LanguageSelector({ compact = false }: { compact?: boolean }) {
           onKeyDown={onKeyDown}
           role="dialog"
           aria-label={t.navigation.language}
-          className="absolute end-0 mt-1.5 w-[270px] rounded-[var(--r)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] shadow-[var(--sh-lg)] overflow-hidden z-50 animate-pop-in"
+          className="absolute end-0 mt-1.5 w-[270px] rounded-[var(--r)] border border-[var(--edge-strong)] bg-[var(--surface)] shadow-[var(--sh-lg)] overflow-hidden z-50 animate-pop-in"
         >
-          <div className="p-2 border-b-2 border-[var(--edge)] bg-[var(--paper-2)] flex items-center gap-2">
+          <div className="p-2 border-b border-[var(--edge)] bg-[var(--paper-2)] flex items-center gap-2">
             <Search className="w-3.5 h-3.5 text-[var(--ink-3)] shrink-0" />
             <input
               ref={inputRef}
@@ -132,7 +132,7 @@ export function LanguageSelector({ compact = false }: { compact?: boolean }) {
                     className={cn(
                       "w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-[var(--r-sm)] text-[12.5px] cursor-pointer text-start",
                       isSelected
-                        ? "bg-[var(--yellow)] font-bold text-[#141414] border border-[var(--edge-strong)]"
+                        ? "bg-[var(--sage-muted)]/20 font-semibold text-[var(--sage-deep)] border border-[var(--sage-muted)]/40"
                         : isHighlighted
                         ? "bg-[var(--paper-2)] font-semibold text-[var(--ink)]"
                         : "text-[var(--ink-2)] hover:bg-[var(--hover)]"

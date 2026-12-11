@@ -119,9 +119,10 @@ export function detectToolsForFile(file: File): FileDetectionResult {
     formatLabel = "MARKDOWN";
     specs = [
       ["Open in Markdown Editor", "markdown-editor"],
-      ["Count words", "text-analyzer"],
-      ["Clean text", "text-cleaner"],
+      ["Analyze text", "text-analyzer"],
+      ["Count words", "word-counter"],
       ["Compare", "diff-checker"],
+      ["Clean text", "text-cleaner"],
       ["Convert to HTML", "markdown-to-html"],
       ["Inspect file", "file-inspector"],
       ["Add to ZIP", "zip-create"],
