@@ -5,6 +5,7 @@ import enCategories from "../../locales/en/categories.json";
 import enTools from "../../locales/en/tools.json";
 import enSettings from "../../locales/en/settings.json";
 import enErrors from "../../locales/en/errors.json";
+import enDownload from "../../locales/en/download.json";
 
 export interface LocaleOption {
   code: string;
@@ -79,6 +80,7 @@ export interface TranslationBundle {
   tools: typeof enTools;
   settings: typeof enSettings;
   errors: typeof enErrors;
+  download: typeof enDownload;
 }
 
 export const EN_BUNDLE: TranslationBundle = {
@@ -89,6 +91,7 @@ export const EN_BUNDLE: TranslationBundle = {
   tools: enTools,
   settings: enSettings,
   errors: enErrors,
+  download: enDownload,
 };
 
 const BUNDLE_CACHE = new Map<string, TranslationBundle>([["en", EN_BUNDLE]]);
@@ -111,7 +114,7 @@ export async function loadLocaleBundle(code: string): Promise<TranslationBundle>
   if (cached) return cached;
 
   try {
-    const [common, navigation, homepage, categories, tools, settings, errors] =
+    const [common, navigation, homepage, categories, tools, settings, errors, download] =
       await Promise.all([
         import(`../../locales/${code}/common.json`).then((m) => m.default),
         import(`../../locales/${code}/navigation.json`).then((m) => m.default),
@@ -120,6 +123,9 @@ export async function loadLocaleBundle(code: string): Promise<TranslationBundle>
         import(`../../locales/${code}/tools.json`).then((m) => m.default),
         import(`../../locales/${code}/settings.json`).then((m) => m.default),
         import(`../../locales/${code}/errors.json`).then((m) => m.default),
+        import(`../../locales/${code}/download.json`)
+          .then((m) => m.default)
+          .catch(() => enDownload),
       ]);
 
     const bundle: TranslationBundle = {
@@ -130,6 +136,7 @@ export async function loadLocaleBundle(code: string): Promise<TranslationBundle>
       tools: { ...EN_BUNDLE.tools, ...tools },
       settings: { ...EN_BUNDLE.settings, ...settings },
       errors: { ...EN_BUNDLE.errors, ...errors },
+      download: { ...EN_BUNDLE.download, ...download },
     };
     BUNDLE_CACHE.set(code, bundle);
     return bundle;

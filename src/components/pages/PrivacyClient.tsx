@@ -80,25 +80,25 @@ export default function PrivacyPage() {
     >
       <div className="max-w-[920px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
         {/* Hero */}
-        <section className="rounded-[var(--r-lg)] bg-[var(--sage-deep)] text-[#f4f5e6] p-8 sm:p-10 border border-[var(--edge-strong)] shadow-[var(--sh)] space-y-4">
-          <div className="eyebrow-rule !text-[#c5cbb3]">
+        <section className="rounded-[var(--r-lg)] bg-[var(--mint)] text-[#141414] p-8 sm:p-10 border-2 border-[var(--edge-strong)] shadow-[var(--sh)] space-y-4">
+          <div className="local-note !text-[#141414] font-bold">
             {t.common.brand} · {t.settings.privacyTitle}
           </div>
-          <h1 className="display text-[38px] sm:text-[52px] leading-[1.02]">
+          <h1 className="display text-[38px] sm:text-[52px] leading-[1.02] uppercase">
             {t.settings.privacyHero1}
             <br />
             {t.settings.privacyHero2}{" "}
-            <span className="inline-block px-3 py-0.5 rounded-full border border-[#f4f5e6]/30 bg-[var(--sage-muted)] text-[#f4f5e6]">
+            <span className="inline-block px-2.5 py-0.5 rounded-[10px] border-2 border-[#141414] bg-[var(--yellow)]">
               {t.settings.privacyHeroMark}
             </span>
           </h1>
-          <p className="text-[15px] text-[#f4f5e6]/85 max-w-[600px] leading-relaxed">
+          <p className="text-[15px] text-[#141414]/85 font-medium max-w-[600px] leading-relaxed">
             Your files are processed inside this browser. Nothing is uploaded for processing. No account is required. What is stored, is stored in this browser, and you can erase it at any time.
           </p>
         </section>
 
         {/* Details grid */}
-        <section className="divide-y divide-[var(--edge)] border-y border-[var(--edge)]">
+        <section className="divide-y-2 divide-[var(--edge)] border-y-2 border-[var(--edge)]">
           <div className="py-6 grid grid-cols-1 md:grid-cols-[240px_1fr] gap-4">
             <h2 className="font-black text-[13px] uppercase tracking-wider text-[var(--ink)]">
               What happens to your files
@@ -140,7 +140,7 @@ export default function PrivacyPage() {
               Local browser storage
             </h2>
             <div className="space-y-4">
-              <div className="p-4 rounded-[var(--r)] border border-[var(--edge-strong)] bg-[var(--surface)] flex flex-wrap items-center justify-between gap-4">
+              <div className="p-4 rounded-[var(--r)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <div className="font-bold text-[14px]">
                     {formatBytes(usage.usedBytes)} used{" "}
@@ -158,7 +158,7 @@ export default function PrivacyPage() {
                     refresh();
                     setErased(true);
                   }}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[var(--danger)]/35 bg-[var(--danger-soft)] text-[var(--danger)] text-[12.5px] font-semibold cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--r-sm)] border-2 border-[var(--edge-strong)] bg-[var(--danger-soft)] text-[var(--danger)] text-[12.5px] font-bold cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   Erase local data
@@ -180,7 +180,7 @@ export default function PrivacyPage() {
               {caps.map((cap) => (
                 <div
                   key={cap.name}
-                  className="p-3.5 rounded-[var(--r)] border border-[var(--edge)] bg-[var(--surface)] flex items-start gap-2.5"
+                  className="p-3.5 rounded-[var(--r)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] flex items-start gap-2.5"
                 >
                   {cap.supported ? (
                     <CheckCircle2 className="w-4 h-4 text-[var(--success)] shrink-0 mt-0.5" />

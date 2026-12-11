@@ -42,6 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // English-only canonical directory & informational pages
   const staticPages = [
     { path: "/tools/", priority: 0.9, changeFrequency: "weekly" as const },
+    { path: "/download/", priority: 0.85, changeFrequency: "weekly" as const },
     { path: "/privacy/", priority: 0.6, changeFrequency: "monthly" as const },
     { path: "/contact/", priority: 0.5, changeFrequency: "monthly" as const },
   ];

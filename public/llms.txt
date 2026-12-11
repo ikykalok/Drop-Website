@@ -14,6 +14,7 @@
 
 - [Homepage](https://drop.tools/): Universal file dropzone, quick actions, and category overview.
 - [All 548 Tools Directory](https://drop.tools/tools/): Searchable directory of every tool in DROP.
+- [Download Center](https://drop.tools/download/): Official DROP Android APK releases fetched from GitHub Releases.
 - [Privacy & Architecture](https://drop.tools/privacy/): Technical explanation of browser-local processing, live browser capability checks, and local storage erasure.
 - [Contact](https://drop.tools/contact/): Bug reports, tool requests, and maintainer links.
 

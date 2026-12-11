@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getCategoryById, getToolBySlug } from "@/lib/catalog";
-import { isNonEnLocale, loadLocaleBundle, localizePath } from "@/lib/i18n";
-import { buildPageMetadata } from "@/lib/seo";
-import { JsonLd, buildToolPageSchema } from "@/components/seo/JsonLd";
+import { getToolBySlug } from "@/lib/catalog";
+import { isNonEnLocale, loadLocaleBundle } from "@/lib/i18n";
+import { buildAlternates } from "@/lib/seo";
 import { ToolWorkspace } from "@/components/tools/ToolWorkspace";
 
 export const dynamicParams = true;
@@ -15,21 +14,19 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { segment, slug } = await params;
   if (!isNonEnLocale(segment)) {
-    return { title: "Not found" };
+    return { title: "Not found — Drop" };
   }
   const tool = getToolBySlug(slug);
   if (!tool) {
-    return { title: "Tool not found" };
+    return { title: "Tool not found — Drop" };
   }
 
   const bundle = await loadLocaleBundle(segment);
-  return buildPageMetadata({
+  return {
     title: `${tool.name} — ${bundle.common.brand}`,
     description: `${tool.description}. ${bundle.tools.runsInBrowser}`,
-    basePath: `/tools/${tool.slug}/`,
-    locale: segment,
-    scope: "tool",
-  });
+    alternates: buildAlternates(`/tools/${tool.slug}/`, segment),
+  };
 }
 
 export default async function LocalizedToolPage({
@@ -45,17 +42,5 @@ export default async function LocalizedToolPage({
   if (!tool) {
     notFound();
   }
-  const category = getCategoryById(tool.primaryCategory);
-  const schema = buildToolPageSchema({
-    tool,
-    category,
-    path: localizePath(`/tools/${tool.slug}/`, segment),
-  });
-
-  return (
-    <>
-      <JsonLd data={schema} />
-      <ToolWorkspace tool={tool} />
-    </>
-  );
+  return <ToolWorkspace tool={tool} />;
 }

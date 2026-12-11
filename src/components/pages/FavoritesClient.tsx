@@ -37,9 +37,9 @@ export default function FavoritesPage() {
         </div>
 
         {favoriteTools.length === 0 ? (
-          <div className="rounded-[var(--r-lg)] border border-[var(--edge-strong)] bg-[var(--surface)] p-6 sm:p-8 space-y-6">
+          <div className="rounded-[var(--r-lg)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] stripes p-6 sm:p-8 space-y-6">
             <div className="space-y-2">
-              <div className="w-10 h-10 rounded-full bg-[var(--sage-muted)]/18 text-[var(--sage-deep)] border border-[var(--sage-muted)]/40 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-[10px] bg-[var(--yellow)] text-[#141414] border-2 border-[var(--edge-strong)] flex items-center justify-center">
                 <Star className="w-5 h-5" />
               </div>
               <div className="font-black text-[18px]">{t.errors.noFavoritesYet}</div>
@@ -53,7 +53,7 @@ export default function FavoritesPage() {
                 tool ? (
                   <div
                     key={tool.slug}
-                    className="flex items-start justify-between gap-3 p-3.5 rounded-[var(--r)] border border-[var(--edge)] bg-[var(--surface)] press"
+                    className="flex items-start justify-between gap-3 p-3.5 rounded-[var(--r)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] press"
                   >
                     <Link
                       href={lp(`/tools/${tool.slug}/`)}
@@ -73,7 +73,7 @@ export default function FavoritesPage() {
                       type="button"
                       onClick={() => toggleFavoriteTool(tool.slug)}
                       title="Pin to favorites"
-                      className="p-1.5 rounded hover:bg-[var(--hover)] text-[var(--ink-3)] hover:text-[var(--sage-deep)] cursor-pointer shrink-0"
+                      className="p-1.5 rounded hover:bg-[var(--hover)] text-[var(--ink-3)] hover:text-[var(--yellow)] cursor-pointer shrink-0"
                     >
                       <Star className="w-4 h-4" />
                     </button>
@@ -108,7 +108,7 @@ export default function FavoritesPage() {
                     type="button"
                     onClick={() => toggleFavoriteTool(tool.slug)}
                     title="Remove from favorites"
-                    className="p-1.5 rounded hover:bg-[var(--hover)] text-[var(--sage-deep)] cursor-pointer"
+                    className="p-1.5 rounded hover:bg-[var(--hover)] text-[var(--yellow)] cursor-pointer"
                   >
                     <Star className="w-4 h-4 fill-current" />
                   </button>

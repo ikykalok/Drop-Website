@@ -49,28 +49,28 @@ export function ToolsDirectoryClient() {
       }
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-        <div className="rounded-[var(--r-lg)] border border-[var(--edge-strong)] bg-[var(--surface)] shadow-[var(--sh)] p-6 sm:p-8 flex flex-wrap items-end justify-between gap-5">
+        <div className="rounded-[var(--r-lg)] border-2 border-[var(--edge-strong)] bg-[var(--yellow)] text-[#141414] p-6 sm:p-8 shadow-[var(--sh)] flex flex-wrap items-end justify-between gap-5">
           <div className="space-y-2.5">
-            <div className="eyebrow-rule">
-              {formatNumberLocale(ALL_TOOLS.length, locale)} {t.navigation.tools} · Browser-Local
+            <div className="text-[12px] font-bold uppercase tracking-wider">
+              {formatNumberLocale(ALL_TOOLS.length, locale)} {t.navigation.tools} · 100% Browser-Local
             </div>
-            <h1 className="display text-[36px] sm:text-[46px] text-[var(--ink)]">
+            <h1 className="display text-[36px] sm:text-[46px]">
               All Browser Tools
             </h1>
-            <p className="text-[14.5px] text-[var(--ink-2)] max-w-[600px]">
+            <p className="text-[14.5px] font-medium max-w-[600px]">
               Browse every image, PDF, CSV, JSON, developer, text, design, file, security, and media tool in DROP. Every tool runs locally in your browser with zero file uploads.
             </p>
           </div>
 
           <div className="w-full sm:w-[290px] relative">
-            <Search className="w-4 h-4 text-[var(--ink-3)] absolute start-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#141414] absolute start-3 top-1/2 -translate-y-1/2" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t.tools.filterTools}
               aria-label={t.tools.filterTools}
-              className="w-full h-10 ps-9 pe-3 rounded-full border border-[var(--edge-strong)] bg-[var(--field)] text-[var(--ink)] text-[13px] font-medium outline-none focus:border-[var(--sage-muted)]"
+              className="w-full h-10 ps-9 pe-3 rounded-[var(--r)] border-2 border-[#141414] bg-[var(--surface)] text-[var(--ink)] text-[13px] font-medium outline-none"
             />
           </div>
         </div>
@@ -81,7 +81,7 @@ export function ToolsDirectoryClient() {
             <a
               key={cat.id}
               href={`#cat-${cat.id}`}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[var(--edge-strong)] bg-[var(--surface)] hover:bg-[var(--paper-2)] text-[12.5px] font-medium transition-colors"
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border-2 border-[var(--edge-strong)] bg-[var(--surface)] hover:bg-[var(--paper-2)] text-[12.5px] font-bold"
             >
               <CategoryIcon category={cat.id} size="xs" />
               <span>{cat.shortName}</span>
@@ -104,7 +104,7 @@ export function ToolsDirectoryClient() {
               key={cat.id}
               id={`cat-${cat.id}`}
               data-cat={cat.id}
-              className="space-y-4 pt-6 border-t border-[var(--edge)]"
+              className="space-y-4 pt-6 border-t-2 border-[var(--edge)]"
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
@@ -115,7 +115,7 @@ export function ToolsDirectoryClient() {
                 </div>
                 <Link
                   href={lp(`/${cat.id}/`)}
-                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-[var(--edge-strong)] bg-[var(--cat-tint)] text-[12.5px] font-semibold hover:bg-[var(--cat-soft)] transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--r)] border-2 border-[var(--edge-strong)] bg-[var(--cat-tint)] text-[12.5px] font-bold hover:bg-[var(--cat-soft)]"
                 >
                   <span>Open {cat.shortName}</span>
                   <ArrowRight className="w-3.5 h-3.5 rtl-flip" />
@@ -127,11 +127,11 @@ export function ToolsDirectoryClient() {
                   <Link
                     key={tool.slug}
                     href={lp(`/tools/${tool.slug}/`)}
-                    className="flex items-start gap-3 p-3.5 rounded-[var(--r)] border border-[var(--edge)] bg-[var(--surface)] hover:bg-[var(--field)] press"
+                    className="flex items-start gap-3 p-3.5 rounded-[var(--r)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] hover:bg-[var(--paper-2)] press"
                   >
                     <CategoryIcon category={cat.id} size="md" />
                     <div className="min-w-0">
-                      <div className="text-[13.5px] font-semibold truncate">
+                      <div className="text-[13.5px] font-bold truncate">
                         {tool.name}
                       </div>
                       <p className="text-[12px] text-[var(--ink-3)] line-clamp-2 mt-0.5">

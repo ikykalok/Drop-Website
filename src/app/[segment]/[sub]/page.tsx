@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getCategoryById, getToolsByCategory } from "@/lib/catalog";
-import { isNonEnLocale, loadLocaleBundle, localizePath } from "@/lib/i18n";
-import { buildPageMetadata } from "@/lib/seo";
-import { JsonLd, buildCollectionPageSchema } from "@/components/seo/JsonLd";
+import { isNonEnLocale, loadLocaleBundle } from "@/lib/i18n";
+import { buildAlternates } from "@/lib/seo";
 import { CategoryPageClient } from "@/components/jellykit/CategoryPageClient";
 import ContactPage from "@/app/contact/page";
 import FavoritesPage from "@/app/favorites/page";
 import PrivacyPage from "@/app/privacy/page";
 import RecentPage from "@/app/recent/page";
 import SettingsPage from "@/app/settings/page";
+import DownloadPage from "@/app/download/page";
 
 export const dynamicParams = true;
 
 const STATIC_SUBPAGES = new Set([
   "contact",
+  "download",
   "favorites",
   "privacy",
   "recent",
@@ -28,7 +29,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { segment, sub } = await params;
   if (!isNonEnLocale(segment)) {
-    return { title: "Not found" };
+    return { title: "Not found — Drop" };
   }
 
   const bundle = await loadLocaleBundle(segment);
@@ -37,34 +38,33 @@ export async function generateMetadata({
     const cats = bundle.categories as Record<string, string>;
     const catName = cats[`${category.id}_name`] ?? category.name;
     const catDesc = cats[`${category.id}_desc`] ?? category.description;
-    return buildPageMetadata({
+    return {
       title: `${catName} — ${bundle.common.brand}`,
       description: catDesc,
-      basePath: `/${category.id}/`,
-      locale: segment,
-      scope: "hub",
-    });
+      alternates: buildAlternates(`/${category.id}/`, segment),
+    };
   }
 
   if (STATIC_SUBPAGES.has(sub)) {
     const titles: Record<string, string> = {
       contact: bundle.navigation.contact,
+      download: bundle.download.title,
       favorites: bundle.navigation.favorites,
       privacy: bundle.navigation.privacy,
       recent: bundle.navigation.recent,
       settings: bundle.navigation.settings,
     };
-    return buildPageMetadata({
+    const isPrivate =
+      sub === "favorites" || sub === "recent" || sub === "settings";
+    return {
       title: `${titles[sub] ?? sub} — ${bundle.common.brand}`,
       description: bundle.homepage.heroLeadDesc,
-      basePath: `/${sub}/`,
-      locale: segment,
-      scope: "tool",
-      noIndex: true,
-    });
+      alternates: buildAlternates(`/${sub}/`, segment),
+      ...(isPrivate ? { robots: { index: false, follow: true } } : {}),
+    };
   }
 
-  return { title: "Not found" };
+  return { title: "Not found — Drop" };
 }
 
 export default async function LocalizedSubPage({
@@ -80,33 +80,14 @@ export default async function LocalizedSubPage({
   const category = getCategoryById(sub);
   if (category) {
     const tools = getToolsByCategory(category.id);
-    const bundle = await loadLocaleBundle(segment);
-    const cats = bundle.categories as Record<string, string>;
-    const catName = cats[`${category.id}_name`] ?? category.name;
-    const catDesc = cats[`${category.id}_desc`] ?? category.description;
-    const path = localizePath(`/${category.id}/`, segment);
-    const schema = buildCollectionPageSchema({
-      name: catName,
-      description: catDesc,
-      path,
-      inLanguage: segment,
-      itemCount: tools.length,
-      breadcrumbs: [
-        { name: bundle.navigation.home, path: localizePath("/", segment) },
-        { name: catName, path },
-      ],
-    });
-    return (
-      <>
-        <JsonLd data={schema} />
-        <CategoryPageClient category={category} tools={tools} />
-      </>
-    );
+    return <CategoryPageClient category={category} tools={tools} />;
   }
 
   switch (sub) {
     case "contact":
       return <ContactPage />;
+    case "download":
+      return <DownloadPage />;
     case "favorites":
       return <FavoritesPage />;
     case "privacy":

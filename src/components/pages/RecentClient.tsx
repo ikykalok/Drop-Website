@@ -52,7 +52,7 @@ export default function RecentPage() {
               <button
                 type="button"
                 onClick={clearRecentFiles}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[var(--edge-strong)] bg-[var(--surface)] hover:bg-[var(--hover)] text-[12px] font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--r-sm)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] hover:bg-[var(--hover)] text-[12px] font-bold cursor-pointer"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 {t.common.clear}
@@ -61,8 +61,8 @@ export default function RecentPage() {
           </div>
 
           {recentFiles.length === 0 ? (
-            <div className="rounded-[var(--r-lg)] border border-dashed border-[var(--edge-strong)] bg-[var(--surface)] p-8 space-y-3">
-              <div className="w-10 h-10 rounded-full bg-[var(--sage-muted)]/18 text-[var(--sage-deep)] border border-[var(--sage-muted)]/40 flex items-center justify-center">
+            <div className="rounded-[var(--r-lg)] border-2 border-dashed border-[var(--edge-strong)] bg-[var(--surface)] stripes p-8 space-y-3">
+              <div className="w-10 h-10 rounded-[10px] bg-[var(--yellow)] text-[#141414] border-2 border-[var(--edge-strong)] flex items-center justify-center">
                 <Clock className="w-5 h-5" />
               </div>
               <div className="font-black text-[18px]">{t.errors.nothingYet}</div>
@@ -163,7 +163,7 @@ export default function RecentPage() {
                   <Link
                     key={entry.slug}
                     href={lp(`/tools/${tool.slug}/`)}
-                    className="flex items-center gap-3 p-3 rounded-[var(--r)] border border-[var(--edge)] bg-[var(--surface)] hover:bg-[var(--paper-2)] press"
+                    className="flex items-center gap-3 p-3 rounded-[var(--r)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] hover:bg-[var(--paper-2)] press"
                   >
                     <CategoryIcon category={tool.primaryCategory} size="md" />
                     <div className="min-w-0">
