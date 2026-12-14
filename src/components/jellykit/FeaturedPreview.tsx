@@ -11,8 +11,8 @@ export function FeaturedPreview({
   if (slug === "photo-editor") {
     return (
       <div className="flex items-center gap-4 w-full max-w-[240px]">
-        <div className="w-24 h-20 rounded-[6px] border-2 border-[var(--edge-strong)] bg-[var(--cat)] relative overflow-hidden shrink-0">
-          <div className="w-5 h-5 rounded-full bg-[var(--yellow)] border border-black/20 absolute top-2.5 left-3" />
+        <div className="w-24 h-20 rounded-xl border border-[var(--edge)] bg-[var(--cat-soft)] shadow-[var(--sh-sm)] relative overflow-hidden shrink-0">
+          <div className="w-5 h-5 rounded-full bg-[var(--accent-2)] border border-white/60 absolute top-2.5 left-3" />
           <svg
             viewBox="0 0 100 50"
             className="w-full h-10 absolute bottom-0 inset-x-0"
@@ -42,7 +42,7 @@ export function FeaturedPreview({
 
   if (slug === "screenshot-studio") {
     return (
-      <div className="h-24 w-44 rounded-[6px] border-2 border-[var(--edge-strong)] bg-[var(--cat)] p-3 flex items-center justify-center">
+      <div className="h-24 w-44 rounded-xl border border-[var(--edge)] bg-[var(--cat-soft)] shadow-[var(--sh-sm)] p-3 flex items-center justify-center">
         <div className="w-full h-full rounded-[4px] bg-[var(--surface)] shadow-[var(--sh)] p-2 flex flex-col justify-between">
           <div className="flex items-center gap-1">
             <span className="w-2 h-2 rounded-full bg-[#ff5f56]" />
@@ -62,11 +62,11 @@ export function FeaturedPreview({
   if (slug === "image-compress") {
     return (
       <div className="flex items-center gap-3 font-mono text-[10px] font-bold">
-        <div className="h-20 w-16 rounded-[5px] border-2 border-[var(--edge-strong)] bg-[var(--surface)] flex items-center justify-center">
+        <div className="h-20 w-16 rounded-xl border border-[var(--edge)] bg-[var(--surface-strong)] shadow-[var(--sh-sm)] flex items-center justify-center">
           4.2MB
         </div>
         <span className="text-[14px]">→</span>
-        <div className="h-11 w-11 rounded-[5px] border-2 border-[var(--edge-strong)] bg-[var(--cat)] text-[#161513] flex items-center justify-center">
+        <div className="h-11 w-11 rounded-xl border border-[var(--edge)] bg-[var(--cat-soft)] shadow-[var(--sh-sm)] text-[var(--ink)] flex items-center justify-center">
           980K
         </div>
       </div>
@@ -75,7 +75,7 @@ export function FeaturedPreview({
 
   if (slug === "pdf-editor") {
     return (
-      <div className="h-22 w-40 rounded-[6px] border-2 border-[var(--edge-strong)] bg-[var(--surface)] p-2.5 flex flex-col justify-between">
+      <div className="h-22 w-40 rounded-xl border border-[var(--edge)] bg-[var(--surface-strong)] shadow-[var(--sh-sm)] p-2.5 flex flex-col justify-between">
         <svg viewBox="0 0 120 36" className="w-full h-9">
           <path
             d="M6 26 Q 22 6, 36 22 T 68 18 T 108 24"
@@ -99,13 +99,13 @@ export function FeaturedPreview({
   if (slug === "pdf-studio") {
     return (
       <div className="flex items-center gap-2 font-mono text-[11px] font-bold">
-        <div className="h-14 w-10 rounded-[4px] border-2 border-[var(--edge-strong)] bg-[var(--surface)] flex items-center justify-center">
+        <div className="h-14 w-10 rounded-lg border border-[var(--edge)] bg-[var(--surface-strong)] shadow-[var(--sh-sm)] flex items-center justify-center">
           1
         </div>
-        <div className="h-14 w-10 rounded-[4px] border-2 border-[var(--edge-strong)] bg-[var(--surface)] flex items-center justify-center rotate-6">
+        <div className="h-14 w-10 rounded-lg border border-[var(--edge)] bg-[var(--surface-strong)] shadow-[var(--sh-sm)] flex items-center justify-center rotate-6">
           2
         </div>
-        <div className="h-14 w-10 rounded-[4px] border-2 border-[var(--edge-strong)] bg-[var(--cat)] text-[#161513] flex items-center justify-center">
+        <div className="h-14 w-10 rounded-lg border border-[var(--edge)] bg-[var(--cat-soft)] shadow-[var(--sh-sm)] text-[var(--ink)] flex items-center justify-center">
           3
         </div>
         <span className="text-[15px] ml-1">↻</span>
@@ -127,8 +127,8 @@ export function FeaturedPreview({
 
   if (slug === "csv-studio") {
     return (
-      <div className="w-48 rounded-[5px] border-2 border-[var(--edge-strong)] bg-[var(--surface)] overflow-hidden font-mono text-[9px] font-bold">
-        <div className="grid grid-cols-4 bg-[var(--cat)] text-[#161513] border-b border-[var(--edge-strong)] px-2 py-1">
+      <div className="w-48 rounded-xl border border-[var(--edge)] bg-[var(--surface-strong)] shadow-[var(--sh-sm)] overflow-hidden font-mono text-[9px] font-bold">
+        <div className="grid grid-cols-4 bg-[var(--cat-soft)] text-[var(--ink)] border-b border-[var(--edge)] px-2 py-1">
           <span>id</span>
           <span>name</span>
           <span>city</span>
@@ -154,7 +154,7 @@ export function FeaturedPreview({
 
   if (slug === "json-studio") {
     return (
-      <div className="rounded-[6px] border-2 border-[var(--edge-strong)] bg-[var(--surface)] px-3.5 py-2.5 font-mono text-[11px] leading-snug">
+      <div className="rounded-xl border border-[var(--edge)] bg-[var(--surface-strong)] shadow-[var(--sh-sm)] px-3.5 py-2.5 font-mono text-[11px] leading-snug">
         <div>{"{"}</div>
         <div className="pl-3">
           <span className="px-1 rounded bg-[var(--cat)] text-[#161513]">

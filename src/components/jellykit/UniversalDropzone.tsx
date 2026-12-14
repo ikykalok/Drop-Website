@@ -170,7 +170,7 @@ export function UniversalDropzone() {
       }}
       className={
         detected
-          ? "rounded-[var(--r-lg)] border border-[var(--edge-strong)] bg-[var(--surface)] shadow-[var(--sh)] overflow-hidden"
+          ? "rounded-[24px] glass-surface-strong overflow-hidden"
           : "dropzone p-6 sm:p-7"
       }
     >
@@ -188,11 +188,11 @@ export function UniversalDropzone() {
       {!detected ? (
         <>
           <div className="flex items-start justify-between gap-4">
-            <div className="dropzone-icon w-12 h-12 rounded-full bg-[var(--sage-muted)]/18 border border-[var(--sage-muted)]/40 flex items-center justify-center">
-              <ArrowDown className="w-5 h-5 text-[var(--sage-deep)] stroke-[1.75]" />
+            <div className="dropzone-icon w-12 h-12 rounded-2xl bg-gradient-to-br from-[#2785e8]/18 to-[#b7b9ff]/25 border border-[var(--edge)] flex items-center justify-center shadow-[var(--sh-sm)]">
+              <ArrowDown className="w-5 h-5 text-[var(--accent)] stroke-[2]" />
             </div>
 
-            <span className="px-3 py-1 rounded-full border border-[var(--edge-strong)] bg-[var(--paper-2)] text-[11px] font-semibold tracking-wide text-[var(--ink-2)]">
+            <span className="px-3 py-1 rounded-full glass-pill text-[11.5px] font-semibold tracking-wide text-[var(--ink-2)]">
               {t.tools.universalDrop}
             </span>
           </div>
@@ -215,7 +215,7 @@ export function UniversalDropzone() {
               <span
                 key={chip}
                 role="listitem"
-                className="px-2.5 py-0.5 rounded-full border border-[var(--edge)] bg-[var(--field)] text-[11px] font-medium text-[var(--ink-2)]"
+                className="px-2.5 py-0.5 rounded-full border border-[var(--edge)] bg-[var(--field)] text-[11px] font-medium text-[var(--ink-2)] shadow-[0_1px_2px_rgba(23,43,69,0.04)]"
               >
                 {chip}
               </span>
@@ -232,7 +232,7 @@ export function UniversalDropzone() {
             <button
               type="button"
               onClick={handlePasteAction}
-              className="h-10 px-4 rounded-full border border-[var(--edge-strong)] bg-[var(--field)] hover:bg-[var(--paper-2)] text-[var(--ink)] font-medium text-[13px] inline-flex items-center gap-2 cursor-pointer transition-colors"
+              className="h-10 px-4 rounded-full glass-pill hover:bg-[var(--surface-strong)] text-[var(--ink)] font-semibold text-[13px] inline-flex items-center gap-2 cursor-pointer transition-all"
             >
               <ClipboardPaste className="w-3.5 h-3.5" />
               <span>{t.homepage.paste}</span>
@@ -247,16 +247,16 @@ export function UniversalDropzone() {
       ) : (
         <div className="grid grid-cols-1 h-full md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] animate-pop-in">
           {/* Left Column: Detected File Info */}
-          <div className="flex flex-col gap-3 border-b border-[var(--edge)] p-5 md:border-e md:border-b-0 bg-[var(--paper-2)]">
+          <div className="flex flex-col gap-3 border-b border-[var(--line-soft)] p-5 md:border-e md:border-b-0 bg-[var(--surface-2)]">
             <div className="flex items-center gap-2">
-              <span className="rounded-full border border-[var(--sage-muted)]/40 bg-[var(--sage-muted)]/18 px-3 py-0.5 text-[11px] font-semibold text-[var(--sage-deep)]">
+              <span className="rounded-full border border-[var(--edge)] bg-[var(--accent)]/12 px-3 py-0.5 text-[11px] font-semibold text-[var(--accent)]">
                 {detected.result.badge}
               </span>
               <button
                 type="button"
                 onClick={clearDetected}
                 aria-label="Clear and drop something else"
-                className="ms-auto rounded-full border border-[var(--edge-strong)] bg-[var(--surface)] p-1.5 hover:bg-[var(--danger-soft)] hover:text-[var(--danger)] cursor-pointer transition-colors"
+                className="ms-auto rounded-full glass-pill p-1.5 hover:bg-[var(--danger-soft)] hover:text-[var(--danger)] cursor-pointer transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -266,14 +266,14 @@ export function UniversalDropzone() {
               <img
                 src={detected.previewUrl}
                 alt=""
-                className="checker h-40 w-full rounded-[10px] border border-[var(--edge)] object-cover"
+                className="checker h-40 w-full rounded-[14px] border border-[var(--edge)] object-cover"
               />
             )}
 
-            <p className="truncate text-[19px] leading-tight font-black">
+            <p className="truncate text-[19px] leading-tight font-bold">
               {detected.file.name}
             </p>
-            <p className="font-mono text-xs font-bold text-[var(--ink-2)]">
+            <p className="font-mono text-xs font-semibold text-[var(--ink-2)]">
               {detected.pdfVersion ?? detected.result.formatLabel} ·{" "}
               {formatBytes(detected.file.size)}
             </p>
@@ -285,7 +285,7 @@ export function UniversalDropzone() {
 
           {/* Right Column: Open With Recommendations */}
           <div
-            className="flex flex-col gap-2 p-4 bg-[var(--surface)]"
+            className="flex flex-col gap-2 p-4 bg-transparent"
             role="list"
             aria-label={t.tools.openWith}
           >
@@ -302,8 +302,8 @@ export function UniversalDropzone() {
                   onClick={() => openTool(rec.tool.slug)}
                   className={
                     isPrimary
-                      ? "flex items-center gap-3 w-full px-3.5 py-2.5 rounded-[var(--r)] bg-[var(--sage-deep)] text-[#f4f5e6] shadow-[var(--sh-sm)] text-left transition-transform hover:-translate-y-px cursor-pointer"
-                      : "flex items-center gap-3 w-full px-3.5 py-2 rounded-[var(--r)] border border-[var(--edge)] bg-[var(--field)] text-[var(--ink)] text-left transition-all hover:bg-[var(--paper-2)] hover:border-[var(--edge-strong)] cursor-pointer"
+                      ? "flex items-center gap-3 w-full px-3.5 py-2.5 rounded-[14px] bg-gradient-to-r from-[#2785e8] to-[#56aef5] text-white tactile-primary text-left cursor-pointer"
+                      : "flex items-center gap-3 w-full px-3.5 py-2 rounded-[14px] border border-[var(--edge)] bg-[var(--field)] text-[var(--ink)] text-left transition-all hover:bg-[var(--surface-strong)] cursor-pointer"
                   }
                 >
                   <CategoryIcon category={rec.tool.primaryCategory} size="sm" />
@@ -314,7 +314,7 @@ export function UniversalDropzone() {
                     <div
                       className={
                         isPrimary
-                          ? "text-xs text-[#f4f5e6]/80 font-normal truncate"
+                          ? "text-xs text-white/85 font-normal truncate"
                           : "text-xs text-[var(--ink-3)] truncate"
                       }
                     >
@@ -324,7 +324,7 @@ export function UniversalDropzone() {
                   {isPrimary ? (
                     <span
                       aria-label="Enter"
-                      className="max-md:hidden shrink-0 px-2 py-0.5 rounded-[6px] bg-[#f4f5e6]/15 text-[#f4f5e6] border border-[#f4f5e6]/25 font-mono text-[11px] font-medium"
+                      className="max-md:hidden shrink-0 px-2 py-0.5 rounded-[6px] bg-white/20 text-white border border-white/30 font-mono text-[11px] font-medium"
                     >
                       Enter
                     </span>

@@ -132,9 +132,9 @@ export function LanguageSelector({ compact = false }: { compact?: boolean }) {
                     className={cn(
                       "w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-[var(--r-sm)] text-[12.5px] cursor-pointer text-start",
                       isSelected
-                        ? "bg-[var(--yellow)] font-bold text-[#141414] border border-[var(--edge-strong)]"
+                        ? "bg-[var(--accent)]/14 font-semibold text-[var(--accent)]"
                         : isHighlighted
-                        ? "bg-[var(--paper-2)] font-semibold text-[var(--ink)]"
+                        ? "bg-[var(--hover)] font-semibold text-[var(--ink)]"
                         : "text-[var(--ink-2)] hover:bg-[var(--hover)]"
                     )}
                   >
