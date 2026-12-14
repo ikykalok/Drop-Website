@@ -27,22 +27,22 @@ export default function FavoritesPage() {
       }
     >
       <div className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-        <div className="space-y-2 border-b-2 border-[var(--edge)] pb-6">
-          <h1 className="text-[44px] sm:text-[64px] leading-[0.88] font-extrabold tracking-[-0.05em]">
+        <div className="space-y-2 border-b border-[var(--line-soft)] pb-6">
+          <h1 className="display text-[38px] sm:text-[52px]">
             {t.homepage.yourTools}
           </h1>
-          <p className="text-[14px] text-[var(--ink-3)]">
+          <p className="text-[14px] text-[var(--ink-2)]">
             {t.homepage.pinFavoritesDesc}
           </p>
         </div>
 
         {favoriteTools.length === 0 ? (
-          <div className="rounded-[var(--r-lg)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] stripes p-6 sm:p-8 space-y-6">
+          <div className="rounded-[24px] glass-surface p-6 sm:p-8 space-y-6">
             <div className="space-y-2">
-              <div className="w-10 h-10 rounded-[10px] bg-[var(--yellow)] text-[#141414] border-2 border-[var(--edge-strong)] flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl border border-[var(--edge)] bg-gradient-to-br from-[#2785e8]/18 to-[#b7b9ff]/28 text-[var(--accent)] flex items-center justify-center shadow-[var(--sh-sm)]">
                 <Star className="w-5 h-5" />
               </div>
-              <div className="font-black text-[18px]">{t.errors.noFavoritesYet}</div>
+              <div className="font-bold text-[18px]">{t.errors.noFavoritesYet}</div>
               <p className="text-[13.5px] text-[var(--ink-2)]">
                 {t.homepage.pinFavoritesDesc}
               </p>
@@ -53,7 +53,7 @@ export default function FavoritesPage() {
                 tool ? (
                   <div
                     key={tool.slug}
-                    className="flex items-start justify-between gap-3 p-3.5 rounded-[var(--r)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] press"
+                    className="flex items-start justify-between gap-3 p-3.5 rounded-[18px] glass-surface hover:bg-[var(--surface-strong)] press"
                   >
                     <Link
                       href={lp(`/tools/${tool.slug}/`)}
@@ -73,7 +73,7 @@ export default function FavoritesPage() {
                       type="button"
                       onClick={() => toggleFavoriteTool(tool.slug)}
                       title="Pin to favorites"
-                      className="p-1.5 rounded hover:bg-[var(--hover)] text-[var(--ink-3)] hover:text-[var(--yellow)] cursor-pointer shrink-0"
+                      className="p-1.5 rounded-lg hover:bg-[var(--hover)] text-[var(--ink-3)] hover:text-[var(--accent)] cursor-pointer shrink-0 transition-colors"
                     >
                       <Star className="w-4 h-4" />
                     </button>
@@ -88,7 +88,7 @@ export default function FavoritesPage() {
               tool ? (
                 <div
                   key={tool.slug}
-                  className="flex items-center justify-between gap-3 p-3.5 rounded-[var(--r)] border border-[var(--edge)] bg-[var(--surface)] hover:border-[var(--edge-strong)]"
+                  className="flex items-center justify-between gap-3 p-3.5 rounded-[16px] glass-surface hover:bg-[var(--surface-strong)] transition-all"
                 >
                   <Link
                     href={lp(`/tools/${tool.slug}/`)}
@@ -108,7 +108,7 @@ export default function FavoritesPage() {
                     type="button"
                     onClick={() => toggleFavoriteTool(tool.slug)}
                     title="Remove from favorites"
-                    className="p-1.5 rounded hover:bg-[var(--hover)] text-[var(--yellow)] cursor-pointer"
+                    className="p-1.5 rounded-lg hover:bg-[var(--hover)] text-[var(--accent)] cursor-pointer transition-colors"
                   >
                     <Star className="w-4 h-4 fill-current" />
                   </button>

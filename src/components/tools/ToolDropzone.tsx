@@ -88,8 +88,8 @@ export function ToolDropzone({
         }}
       />
 
-      <div className="dropzone-icon w-14 h-14 rounded-[14px] bg-[var(--cat)] border-2 border-[var(--edge-strong)] flex items-center justify-center shadow-[var(--sh-sm)] mb-5">
-        <Upload className="w-6 h-6 text-[#141414]" />
+      <div className="dropzone-icon w-14 h-14 rounded-2xl bg-gradient-to-br from-[#2785e8]/18 to-[#b7b9ff]/28 border border-[var(--edge)] flex items-center justify-center shadow-[var(--sh-sm)] mb-5">
+        <Upload className="w-6 h-6 text-[var(--accent)]" />
       </div>
 
       <h2 className="headline text-[24px] sm:text-[28px]">{title}</h2>
@@ -101,7 +101,7 @@ export function ToolDropzone({
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="h-10 px-5 rounded-[var(--r)] bg-[var(--yellow)] text-[#141414] font-bold text-[13.5px] tactile cursor-pointer"
+          className="h-10 px-5 rounded-full bg-gradient-to-r from-[#2785e8] to-[#56aef5] text-white font-semibold text-[13.5px] tactile-primary cursor-pointer"
         >
           {buttonLabel === "Choose files" ? t.tools.chooseFiles : buttonLabel}
         </button>
