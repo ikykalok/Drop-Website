@@ -12,20 +12,20 @@ export default function NotFoundPage() {
   return (
     <AppShell>
       <div className="max-w-[600px] mx-auto px-6 py-24 text-center space-y-5">
-        <div className="font-mono text-[13px] font-bold px-3.5 py-1 rounded-full glass-pill text-[var(--accent)] inline-block">
+        <div className="font-mono text-[12.5px] font-bold px-3 py-1 rounded-full border border-[var(--edge)] bg-[var(--surface)] text-[var(--primary)] inline-block">
           404
         </div>
-        <h1 className="display text-[36px] sm:text-[42px]">
+        <h1 className="headline-editorial text-[36px] sm:text-[44px]">
           This page doesn&apos;t exist
         </h1>
-        <p className="text-[14px] text-[var(--ink-3)]">
+        <p className="text-[14.5px] text-[var(--ink-2)]">
           Try searching across all 548 local tools with{" "}
-          <span className="kbd">⌘K</span> or return to the dashboard.
+          <span className="kbd">Ctrl</span> <span className="kbd">K</span> or return to the dashboard.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <Link
             href="/"
-            className="h-10 px-5 rounded-full bg-gradient-to-r from-[#2785e8] to-[#56aef5] text-white font-semibold text-[13.5px] inline-flex items-center gap-2 tactile-primary"
+            className="h-11 px-5 rounded-full btn-editorial-primary text-[13.5px] inline-flex items-center gap-2"
           >
             <ArrowLeft className="w-4 h-4" />
             Go to dashboard
@@ -33,9 +33,9 @@ export default function NotFoundPage() {
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
-            className="h-10 px-5 rounded-full glass-pill hover:bg-[var(--surface-strong)] font-semibold text-[13.5px] inline-flex items-center gap-2 cursor-pointer transition-colors"
+            className="h-11 px-5 rounded-full btn-editorial-secondary text-[13.5px] inline-flex items-center gap-2 cursor-pointer"
           >
-            <Search className="w-4 h-4 text-[var(--accent)]" />
+            <Search className="w-4 h-4" />
             Search tools
           </button>
         </div>

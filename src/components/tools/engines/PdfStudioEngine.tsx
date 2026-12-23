@@ -499,7 +499,7 @@ export function PdfStudioEngine({ tool }: { tool: ToolItem }) {
           type="button"
           onClick={handleExportPdf}
           disabled={busy}
-          className="w-full h-10 rounded-[var(--r)] bg-[var(--cat)] text-[#161513] font-bold text-[13.5px] inline-flex items-center justify-center gap-2 tactile cursor-pointer"
+          className="w-full h-10 rounded-[var(--r)] bg-[var(--cat)] text-[var(--ink)] font-bold text-[13.5px] inline-flex items-center justify-center gap-2 tactile cursor-pointer"
         >
           <Download className="w-4 h-4" />
           {busy ? "Processing…" : "Export PDF"}

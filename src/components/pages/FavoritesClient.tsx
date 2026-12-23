@@ -9,7 +9,7 @@ import { useApp } from "@/components/jellykit/AppContext";
 import { AppShell } from "@/components/jellykit/AppShell";
 import { CategoryIcon } from "@/components/jellykit/CategoryIcon";
 
-export default function FavoritesPage() {
+export default function FavoritesClient() {
   const { locale, t, favorites, toggleFavoriteTool } = useApp();
   const lp = (path: string) => localizePath(path, locale);
 
@@ -27,8 +27,8 @@ export default function FavoritesPage() {
       }
     >
       <div className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-        <div className="space-y-2 border-b border-[var(--line-soft)] pb-6">
-          <h1 className="display text-[38px] sm:text-[52px]">
+        <div className="space-y-2 border-b border-[var(--edge)] pb-6">
+          <h1 className="headline-editorial text-[36px] sm:text-[46px]">
             {t.homepage.yourTools}
           </h1>
           <p className="text-[14px] text-[var(--ink-2)]">
@@ -37,9 +37,9 @@ export default function FavoritesPage() {
         </div>
 
         {favoriteTools.length === 0 ? (
-          <div className="rounded-[24px] glass-surface p-6 sm:p-8 space-y-6">
+          <div className="nb-card p-6 sm:p-8 space-y-6">
             <div className="space-y-2">
-              <div className="w-10 h-10 rounded-xl border border-[var(--edge)] bg-gradient-to-br from-[#2785e8]/18 to-[#b7b9ff]/28 text-[var(--accent)] flex items-center justify-center shadow-[var(--sh-sm)]">
+              <div className="w-10 h-10 rounded-[10px] border border-[var(--edge)] bg-[var(--paper-2)] text-[var(--primary)] flex items-center justify-center">
                 <Star className="w-5 h-5" />
               </div>
               <div className="font-bold text-[18px]">{t.errors.noFavoritesYet}</div>
@@ -53,7 +53,7 @@ export default function FavoritesPage() {
                 tool ? (
                   <div
                     key={tool.slug}
-                    className="flex items-start justify-between gap-3 p-3.5 rounded-[18px] glass-surface hover:bg-[var(--surface-strong)] press"
+                    className="flex items-start justify-between gap-3 p-3.5 nb-card nb-card-hover"
                   >
                     <Link
                       href={lp(`/tools/${tool.slug}/`)}
@@ -73,7 +73,7 @@ export default function FavoritesPage() {
                       type="button"
                       onClick={() => toggleFavoriteTool(tool.slug)}
                       title="Pin to favorites"
-                      className="p-1.5 rounded-lg hover:bg-[var(--hover)] text-[var(--ink-3)] hover:text-[var(--accent)] cursor-pointer shrink-0 transition-colors"
+                      className="p-1.5 rounded hover:bg-[var(--hover)] text-[var(--ink-3)] hover:text-[var(--primary)] cursor-pointer shrink-0"
                     >
                       <Star className="w-4 h-4" />
                     </button>
@@ -88,7 +88,7 @@ export default function FavoritesPage() {
               tool ? (
                 <div
                   key={tool.slug}
-                  className="flex items-center justify-between gap-3 p-3.5 rounded-[16px] glass-surface hover:bg-[var(--surface-strong)] transition-all"
+                  className="flex items-center justify-between gap-3 p-3.5 nb-card nb-card-hover"
                 >
                   <Link
                     href={lp(`/tools/${tool.slug}/`)}
@@ -96,7 +96,7 @@ export default function FavoritesPage() {
                   >
                     <CategoryIcon category={tool.primaryCategory} size="md" />
                     <div className="min-w-0">
-                      <div className="font-semibold text-[13.5px] truncate">
+                      <div className="font-bold text-[13.5px] truncate">
                         {tool.name}
                       </div>
                       <div className="text-[11.5px] text-[var(--ink-3)] truncate">
@@ -108,7 +108,7 @@ export default function FavoritesPage() {
                     type="button"
                     onClick={() => toggleFavoriteTool(tool.slug)}
                     title="Remove from favorites"
-                    className="p-1.5 rounded-lg hover:bg-[var(--hover)] text-[var(--accent)] cursor-pointer transition-colors"
+                    className="p-1.5 rounded hover:bg-[var(--hover)] text-[var(--primary)] cursor-pointer"
                   >
                     <Star className="w-4 h-4 fill-current" />
                   </button>

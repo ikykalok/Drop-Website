@@ -87,7 +87,7 @@ export function DesignStudioEngine({ tool }: { tool: ToolItem }) {
             <button
               type="button"
               onClick={() => setSvgCode(optimized)}
-              className="px-3 py-1.5 rounded-[var(--r-sm)] bg-[var(--cat)] text-[#161513] font-semibold cursor-pointer"
+              className="px-3 py-1.5 rounded-[var(--r-sm)] bg-[var(--cat)] text-[var(--ink)] font-semibold cursor-pointer"
             >
               Optimize SVG
             </button>

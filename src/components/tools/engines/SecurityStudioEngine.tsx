@@ -243,7 +243,7 @@ function AesCryptoWorkspace({ isDecrypt }: { isDecrypt: boolean }) {
       <button
         type="button"
         onClick={isDecrypt ? runDecrypt : runEncrypt}
-        className="h-10 px-5 rounded-[var(--r)] bg-[var(--cat)] text-[#161513] font-bold text-[13px] inline-flex items-center gap-2 tactile cursor-pointer"
+        className="h-10 px-5 rounded-[var(--r)] bg-[var(--cat)] text-[var(--ink)] font-bold text-[13px] inline-flex items-center gap-2 tactile cursor-pointer"
       >
         {isDecrypt ? <Unlock className="w-4 h-4" /> : <Lock className="w-4 h-4" />}
         {isDecrypt ? "Decrypt locally (AES-256-GCM)" : "Encrypt locally (AES-256-GCM)"}
@@ -295,7 +295,7 @@ function KeyPairWorkspace() {
       <button
         type="button"
         onClick={generateKeys}
-        className="h-9 px-4 rounded-[var(--r)] bg-[var(--cat)] text-[#161513] font-bold text-[13px] inline-flex items-center gap-2 tactile cursor-pointer"
+        className="h-9 px-4 rounded-[var(--r)] bg-[var(--cat)] text-[var(--ink)] font-bold text-[13px] inline-flex items-center gap-2 tactile cursor-pointer"
       >
         <KeyRound className="w-4 h-4" /> Generate 2048-bit RSA Key Pair
       </button>

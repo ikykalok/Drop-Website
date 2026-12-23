@@ -254,7 +254,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-20 lg:bottom-6 end-6 z-50 px-4 py-2.5 rounded-full glass-surface-strong text-[var(--ink)] font-semibold text-[13px] animate-pop-in"
+          className="fixed bottom-20 lg:bottom-6 end-6 z-50 px-4 py-2.5 rounded-full border border-[var(--edge-strong)] bg-[var(--ink)] text-[var(--surface)] font-semibold text-[13px] shadow-[var(--sh-lg)] animate-pop-in"
         >
           {toastMessage}
         </div>

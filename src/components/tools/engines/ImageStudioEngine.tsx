@@ -465,7 +465,7 @@ export function ImageStudioEngine({ tool }: { tool: ToolItem }) {
                 type="button"
                 onClick={handleDownloadAllZip}
                 disabled={processing}
-                className="h-7 px-3 rounded-[var(--r-sm)] bg-[var(--cat)] text-[#161513] text-[12px] font-semibold cursor-pointer"
+                className="h-7 px-3 rounded-[var(--r-sm)] bg-[var(--cat)] text-[var(--ink)] text-[12px] font-semibold cursor-pointer"
               >
                 ZIP ({images.length})
               </button>

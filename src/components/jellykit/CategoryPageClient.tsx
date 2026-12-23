@@ -90,23 +90,23 @@ export function CategoryPageClient({
         data-cat={category.id}
         className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8"
       >
-        {/* Pastel Category Header */}
-        <div className="rounded-[var(--r-lg)] border-2 border-[var(--edge-strong)] bg-[var(--cat-tint)] p-6 sm:p-8 shadow-[var(--sh-lg)] flex flex-wrap items-end justify-between gap-5">
+        {/* Editorial Category Header */}
+        <div className="nb-card bg-[var(--surface-2)] p-6 sm:p-8 flex flex-wrap items-end justify-between gap-5">
           <div className="space-y-2.5">
             <div className="flex items-center gap-2 text-[12px] font-bold">
-              <span className="px-2 py-0.5 rounded-[6px] border-2 border-[var(--edge-strong)] bg-[var(--cat)] text-[#141414] font-mono">
+              <span className="px-2 py-0.5 rounded-[4px] border border-[var(--edge)] bg-[var(--surface)] text-[var(--primary)] font-mono">
                 {category.num}
               </span>
-              <span className="text-[var(--ink)]">{catShort}</span>
+              <span className="text-[var(--ink-2)]">{catShort}</span>
               <span className="text-[var(--ink-3)]">·</span>
-              <span className="font-mono text-[var(--ink)] tabular-nums">
+              <span className="font-mono text-[var(--primary)] tabular-nums">
                 {formatTemplate(t.common.toolsCount, {
                   count: formatNumberLocale(displayCount, locale),
                 })}
               </span>
             </div>
-            <h1 className="display text-[36px] sm:text-[46px]">{catName}</h1>
-            <p className="text-[14.5px] text-[var(--ink-2)] max-w-[560px] font-medium">
+            <h1 className="headline-editorial text-[36px] sm:text-[46px]">{catName}</h1>
+            <p className="text-[14.5px] text-[var(--ink-2)] max-w-[560px]">
               {catDesc}
             </p>
           </div>
@@ -114,20 +114,20 @@ export function CategoryPageClient({
           {category.id !== "career" && (
             <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
               <div className="w-full sm:w-[250px] relative">
-                <Search className="w-4 h-4 text-[var(--ink)] absolute start-3 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-[var(--ink-3)] absolute start-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={filter}
                   onChange={(e) => setFilter(e.target.value)}
                   placeholder={t.tools.filterTools}
-                  className="w-full h-10 ps-9 pe-3 rounded-[var(--r)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] text-[13px] font-medium shadow-[var(--sh-sm)] outline-none"
+                  className="w-full h-10 ps-9 pe-3 rounded-[var(--r)] border border-[var(--edge-strong)] bg-[var(--surface)] text-[13px] outline-none focus:border-[var(--primary)]"
                 />
               </div>
               <select
                 aria-label={t.tools.sortPopular}
                 value={sort}
                 onChange={(e) => setSort(e.target.value as SortMode)}
-                className="h-10 px-3 rounded-[var(--r)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] text-[12.5px] font-bold shadow-[var(--sh-sm)] outline-none cursor-pointer"
+                className="h-10 px-3 rounded-[var(--r)] border border-[var(--edge-strong)] bg-[var(--surface)] text-[12.5px] font-semibold outline-none focus:border-[var(--primary)] cursor-pointer"
               >
                 <option value="default">{t.tools.sortPopular}</option>
                 <option value="az">{t.tools.sortAZ}</option>
@@ -150,7 +150,7 @@ export function CategoryPageClient({
                 <Link
                   key={tool.slug}
                   href={lp(`/tools/${tool.slug}/`)}
-                  className="flex items-center justify-between gap-3 p-4 rounded-[var(--r)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] hover:bg-[var(--paper-2)] press"
+                  className="flex items-center justify-between gap-3 p-4 nb-card nb-card-hover"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <CategoryIcon category={tool.primaryCategory} size="md" />
@@ -180,13 +180,13 @@ export function CategoryPageClient({
                       href={lp(`/tools/${tool.slug}/`)}
                       className="nb-card nb-card-hover overflow-hidden flex flex-col justify-between"
                     >
-                      <div className="min-h-[130px] bg-[var(--cat-soft)] border-b-2 border-[var(--edge)] p-4 flex items-center justify-center stripes">
+                      <div className="min-h-[130px] bg-[var(--surface-2)] border-b border-[var(--edge)] p-4 flex items-center justify-center stripes">
                         <FeaturedPreview slug={tool.slug} category={category.id} />
                       </div>
                       <div className="p-4 space-y-1.5">
                         <div className="flex items-center gap-2">
                           <CategoryIcon category={category.id} size="sm" />
-                          <span className="font-black text-[15px]">
+                          <span className="font-bold text-[15px]">
                             {tool.name}
                           </span>
                         </div>
@@ -209,7 +209,7 @@ export function CategoryPageClient({
                 </h2>
               </div>
               {filtered.length === 0 ? (
-                <div className="p-8 text-center rounded-[var(--r-lg)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] text-sm font-medium text-[var(--ink-3)]">
+                <div className="p-8 text-center nb-card text-sm text-[var(--ink-3)]">
                   {t.errors.noMatches}
                 </div>
               ) : (
@@ -218,7 +218,7 @@ export function CategoryPageClient({
                     <Link
                       key={tool.slug}
                       href={lp(`/tools/${tool.slug}/`)}
-                      className="flex items-center justify-between gap-3 p-3.5 rounded-[var(--r)] border-2 border-[var(--edge-strong)] bg-[var(--surface)] hover:bg-[var(--paper-2)] press"
+                      className="flex items-center justify-between gap-3 p-3.5 nb-card nb-card-hover"
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <CategoryIcon category={category.id} size="md" />
@@ -231,7 +231,7 @@ export function CategoryPageClient({
                           </div>
                         </div>
                       </div>
-                      <ArrowRight className="w-4 h-4 text-[var(--ink)] shrink-0 rtl-flip" />
+                      <ArrowRight className="w-4 h-4 text-[var(--ink-3)] shrink-0 rtl-flip" />
                     </Link>
                   ))}
                 </div>

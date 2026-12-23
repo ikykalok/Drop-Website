@@ -7,14 +7,12 @@ import { cn } from "@/lib/utils";
 export function GlassPanel({
   children,
   className,
-  strong = false,
   ...props
 }: React.HTMLAttributes<HTMLDivElement> & { strong?: boolean }) {
   return (
     <div
       className={cn(
-        "rounded-[20px] border border-[var(--edge)]",
-        strong ? "glass-surface-strong" : "glass-surface",
+        "rounded-[20px] border border-[var(--edge)] bg-[var(--surface)] shadow-[var(--sh-sm)]",
         className
       )}
       {...props}
@@ -33,9 +31,8 @@ export function GlassCard({
   return (
     <div
       className={cn(
-        "rounded-[18px] glass-surface p-5",
-        interactive &&
-          "press hover:bg-[var(--surface-strong)] hover:border-[var(--edge)]",
+        "rounded-[20px] border border-[var(--edge)] bg-[var(--surface)] p-5 shadow-[var(--sh-sm)]",
+        interactive && "press",
         className
       )}
       {...props}
@@ -48,24 +45,15 @@ export function GlassCard({
 export function GlassBadge({
   children,
   className,
-  tone = "neutral",
 }: {
   children: React.ReactNode;
   className?: string;
   tone?: "neutral" | "blue" | "lavender" | "mint";
 }) {
-  const toneClasses = {
-    neutral: "bg-[var(--surface-strong)] text-[var(--ink-2)]",
-    blue: "bg-gradient-to-r from-[#2785e8]/15 to-[#65b9f2]/20 text-[#1759a6] dark:text-[#93c5fd]",
-    lavender: "bg-gradient-to-r from-[#b7b9ff]/28 to-[#d8d5ff]/32 text-[#3b388c] dark:text-[#c4b5fd]",
-    mint: "bg-emerald-500/12 text-[#0f7650] dark:text-[#6ee7b7]",
-  }[tone];
-
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border border-[var(--edge)] px-3 py-1 text-[12px] font-semibold backdrop-blur-md shadow-[var(--sh-sm)]",
-        toneClasses,
+        "inline-flex items-center gap-1.5 rounded-full border border-[var(--edge)] bg-[var(--surface-2)] text-[var(--ink-2)] px-3 py-1 text-[12px] font-semibold",
         className
       )}
     >
@@ -117,14 +105,11 @@ export function GlassNavbar({
   }, []);
 
   useEffect(() => {
-    const id = requestAnimationFrame(() => {
-      if (activeIndex >= 0) {
-        moveToIndex(activeIndex);
-      } else {
-        setIndicator((prev) => ({ ...prev, opacity: 0 }));
-      }
-    });
-    return () => cancelAnimationFrame(id);
+    if (activeIndex >= 0) {
+      moveToIndex(activeIndex);
+    } else {
+      setIndicator((prev) => ({ ...prev, opacity: 0 }));
+    }
   }, [activeIndex, items, moveToIndex]);
 
   useEffect(() => {

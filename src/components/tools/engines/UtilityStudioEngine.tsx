@@ -92,7 +92,7 @@ function QrGeneratorWorkspace({ mode }: { mode: string }) {
               onClick={() => setTab(t)}
               className={`px-3 py-1 rounded-[var(--r-sm)] text-[12px] font-semibold cursor-pointer ${
                 tab === t
-                  ? "bg-[var(--cat)] text-[#161513]"
+                  ? "bg-[var(--cat)] text-[var(--ink)]"
                   : "bg-[var(--paper-2)] text-[var(--ink-2)]"
               }`}
             >
@@ -334,7 +334,7 @@ function TimerWorkspace({ mode }: { mode: string }) {
         <button
           type="button"
           onClick={() => setRunning((r) => !r)}
-          className="h-10 px-5 rounded-[var(--r)] bg-[var(--cat)] text-[#161513] font-bold inline-flex items-center gap-2 tactile cursor-pointer"
+          className="h-10 px-5 rounded-[var(--r)] bg-[var(--cat)] text-[var(--ink)] font-bold inline-flex items-center gap-2 tactile cursor-pointer"
         >
           {running ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
           {running ? "Pause" : "Start"}

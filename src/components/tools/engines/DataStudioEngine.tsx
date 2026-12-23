@@ -419,7 +419,7 @@ export function DataStudioEngine({ tool }: { tool: ToolItem }) {
           <button
             type="button"
             onClick={beautify}
-            className="h-9 rounded-[var(--r-sm)] bg-[var(--cat)] text-[#161513] font-semibold text-[12.5px] cursor-pointer"
+            className="h-9 rounded-[var(--r-sm)] bg-[var(--cat)] text-[var(--ink)] font-semibold text-[12.5px] cursor-pointer"
           >
             Beautify
           </button>

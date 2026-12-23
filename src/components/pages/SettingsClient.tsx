@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { useApp } from "@/components/jellykit/AppContext";
 import { AppShell, SOCIAL_LINKS } from "@/components/jellykit/AppShell";
 
-export default function SettingsPage() {
+export default function SettingsClient() {
   const {
     t,
     settings,
@@ -46,20 +46,20 @@ export default function SettingsPage() {
       }
     >
       <div className="max-w-[780px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-        <div className="space-y-1">
-          <h1 className="display text-[34px]">{t.settings.title}</h1>
-          <p className="text-[14px] text-[var(--ink-2)] font-medium">
+        <div className="space-y-1.5 border-b border-[var(--edge)] pb-5">
+          <h1 className="headline-editorial text-[34px] sm:text-[42px]">{t.settings.title}</h1>
+          <p className="text-[14px] text-[var(--ink-2)]">
             {t.settings.subtitle}
           </p>
         </div>
 
         {statusMsg && (
-          <div className="px-4 py-2.5 rounded-full glass-pill text-[var(--success)] text-[13px] font-semibold">
+          <div className="px-4 py-2.5 rounded-[12px] border border-[var(--primary)]/35 bg-[var(--success-soft)] text-[var(--primary)] text-[13px] font-bold">
             {statusMsg}
           </div>
         )}
 
-        <div className="rounded-[22px] glass-surface-strong divide-y divide-[var(--line-soft)] overflow-hidden">
+        <div className="nb-card divide-y divide-[var(--edge)] overflow-hidden">
           {/* Theme */}
           <div className="p-5 flex flex-wrap items-center justify-between gap-4">
             <div>
@@ -68,21 +68,21 @@ export default function SettingsPage() {
                 {t.settings.themeDesc}
               </div>
             </div>
-            <div className="inline-flex rounded-full glass-pill p-1 gap-1">
-              {themes.map((t) => (
+            <div className="inline-flex rounded-full border border-[var(--edge-strong)] bg-[var(--paper-2)] p-1 gap-1">
+              {themes.map((item) => (
                 <button
-                  key={t.id}
+                  key={item.id}
                   type="button"
-                  onClick={() => updateSettings({ theme: t.id })}
+                  onClick={() => updateSettings({ theme: item.id })}
                   className={cn(
-                    "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold cursor-pointer transition-all",
-                    settings.theme === t.id
-                      ? "bg-[var(--accent)] text-white shadow-sm"
-                      : "text-[var(--ink-2)] hover:text-[var(--ink)]"
+                    "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12.5px] font-semibold cursor-pointer transition-colors",
+                    settings.theme === item.id
+                      ? "bg-[var(--primary)] text-[#ffffff]"
+                      : "text-[var(--ink-3)] hover:text-[var(--ink)]"
                   )}
                 >
-                  {t.icon}
-                  <span>{t.label}</span>
+                  {item.icon}
+                  <span>{item.label}</span>
                 </button>
               ))}
             </div>
@@ -99,9 +99,9 @@ export default function SettingsPage() {
             <button
               type="button"
               onClick={() =>
-                updateSettings({ sidebarExpanded: !settings.sidebarExpanded })
+                updateSettings({ sidebarExpanded: !sidebarExpandedValue(settings.sidebarExpanded) })
               }
-              className="px-4 py-1.5 rounded-full glass-pill hover:bg-[var(--surface-strong)] text-[12.5px] font-semibold cursor-pointer transition-colors"
+              className="px-4 py-1.5 rounded-full btn-editorial-secondary text-[12.5px] cursor-pointer"
             >
               {settings.sidebarExpanded ? t.settings.expanded : t.settings.collapsed}
             </button>
@@ -122,10 +122,10 @@ export default function SettingsPage() {
                   updateSettings({ saveRecentFiles: !settings.saveRecentFiles })
                 }
                 className={cn(
-                  "px-3.5 py-1.5 rounded-full border text-[12.5px] font-semibold cursor-pointer transition-colors",
+                  "px-3.5 py-1.5 rounded-full border text-[12.5px] font-bold cursor-pointer transition-colors",
                   settings.saveRecentFiles
-                    ? "bg-[var(--accent)] text-white border-transparent"
-                    : "glass-pill text-[var(--ink-3)]"
+                    ? "bg-[var(--primary)] text-[#ffffff] border-[var(--primary)]"
+                    : "bg-[var(--paper-2)] text-[var(--ink-3)] border-[var(--edge)]"
                 )}
               >
                 {settings.saveRecentFiles ? t.common.on : t.common.off}
@@ -138,7 +138,7 @@ export default function SettingsPage() {
                   setStatusMsg(t.errors.completed);
                   showToast(t.errors.completed);
                 }}
-                className="px-3.5 py-1.5 rounded-full glass-pill hover:bg-[var(--surface-strong)] text-[12.5px] font-semibold cursor-pointer transition-colors"
+                className="px-3.5 py-1.5 rounded-full btn-editorial-secondary text-[12.5px] cursor-pointer"
               >
                 {t.common.clear}
               </button>
@@ -161,10 +161,10 @@ export default function SettingsPage() {
                 updateSettings({ keepFileCopies: !settings.keepFileCopies })
               }
               className={cn(
-                "px-3.5 py-1.5 rounded-full border text-[12.5px] font-semibold cursor-pointer transition-colors",
+                "px-3.5 py-1.5 rounded-full border text-[12.5px] font-bold cursor-pointer transition-colors",
                 settings.keepFileCopies
-                  ? "bg-[var(--accent)] text-white border-transparent"
-                  : "glass-pill text-[var(--ink-3)]"
+                  ? "bg-[var(--primary)] text-[#ffffff] border-[var(--primary)]"
+                  : "bg-[var(--paper-2)] text-[var(--ink-3)] border-[var(--edge)]"
               )}
             >
               {settings.keepFileCopies ? t.common.on : t.common.off}
@@ -187,7 +187,7 @@ export default function SettingsPage() {
                 setStatusMsg(t.errors.completed);
                 showToast(t.errors.completed);
               }}
-              className="px-3.5 py-1.5 rounded-full glass-pill hover:bg-[var(--surface-strong)] text-[12.5px] font-semibold cursor-pointer transition-colors"
+              className="px-3.5 py-1.5 rounded-full btn-editorial-secondary text-[12.5px] cursor-pointer"
             >
               {t.settings.clearToolHistory}
             </button>
@@ -209,7 +209,7 @@ export default function SettingsPage() {
                 setStatusMsg(t.errors.completed);
                 showToast(t.errors.completed);
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-[var(--danger)]/30 bg-[var(--danger-soft)] text-[var(--danger)] text-[12.5px] font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-[var(--danger)]/40 bg-[var(--danger-soft)] text-[var(--danger)] text-[12.5px] font-bold cursor-pointer hover:bg-[var(--danger)] hover:text-white transition-colors"
             >
               <Trash2 className="w-3.5 h-3.5" />
               {t.settings.eraseAll}
@@ -217,7 +217,7 @@ export default function SettingsPage() {
           </div>
         </div>
 
-        <div className="rounded-[22px] glass-surface p-5 flex flex-wrap items-center justify-between gap-4">
+        <div className="nb-card p-5 flex flex-wrap items-center justify-between gap-4">
           <div>
             <div className="font-bold text-[14px]">{t.settings.supportDrop}</div>
             <div className="text-[12.5px] text-[var(--ink-3)]">
@@ -228,13 +228,17 @@ export default function SettingsPage() {
             href={SOCIAL_LINKS.coffee}
             target="_blank"
             rel="noopener noreferrer"
-            className="h-10 px-4 rounded-full glass-pill text-[var(--ink)] font-semibold text-[13px] inline-flex items-center gap-2 tactile"
+            className="h-10 px-5 rounded-full btn-editorial-primary text-[13px] inline-flex items-center gap-2"
           >
-            <Coffee className="w-4 h-4 text-[var(--accent)]" />
+            <Coffee className="w-4 h-4" />
             {t.navigation.buyMeCoffee}
           </a>
         </div>
       </div>
     </AppShell>
   );
+}
+
+function sidebarExpandedValue(val: boolean) {
+  return val;
 }

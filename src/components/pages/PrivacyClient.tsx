@@ -12,7 +12,7 @@ interface CapabilityCheck {
   detail: string;
 }
 
-export default function PrivacyPage() {
+export default function PrivacyClient() {
   const { t, eraseAllLocalData } = useApp();
   const [usage, setUsage] = useState({ usedBytes: 0, quotaBytes: 0 });
   const [caps, setCaps] = useState<CapabilityCheck[]>([]);
@@ -36,38 +36,40 @@ export default function PrivacyPage() {
       }
     };
 
-    setCaps([
-      {
-        name: "Web Workers",
-        supported: typeof Worker !== "undefined",
-        detail: "Background threads keep UI responsive",
-      },
-      {
-        name: "OffscreenCanvas",
-        supported: typeof OffscreenCanvas !== "undefined",
-        detail: "Worker-capable image rendering",
-      },
-      {
-        name: "Web Crypto",
-        supported: typeof crypto !== "undefined" && Boolean(crypto.subtle),
-        detail: "Hardware-accelerated AES-GCM, SHA, RSA & HMAC",
-      },
-      {
-        name: "WebP encoding",
-        supported: checkFormat("image/webp"),
-        detail: "Client-side WebP compression",
-      },
-      {
-        name: "AVIF encoding",
-        supported: checkFormat("image/avif"),
-        detail: "Browser native AVIF export",
-      },
-      {
-        name: "File System Access",
-        supported: "showOpenFilePicker" in window,
-        detail: "Direct local file picker API",
-      },
-    ]);
+    queueMicrotask(() => {
+      setCaps([
+        {
+          name: "Web Workers",
+          supported: typeof Worker !== "undefined",
+          detail: "Background threads keep UI responsive",
+        },
+        {
+          name: "OffscreenCanvas",
+          supported: typeof OffscreenCanvas !== "undefined",
+          detail: "Worker-capable image rendering",
+        },
+        {
+          name: "Web Crypto",
+          supported: typeof crypto !== "undefined" && Boolean(crypto.subtle),
+          detail: "Hardware-accelerated AES-GCM, SHA, RSA & HMAC",
+        },
+        {
+          name: "WebP encoding",
+          supported: checkFormat("image/webp"),
+          detail: "Client-side WebP compression",
+        },
+        {
+          name: "AVIF encoding",
+          supported: checkFormat("image/avif"),
+          detail: "Browser native AVIF export",
+        },
+        {
+          name: "File System Access",
+          supported: "showOpenFilePicker" in window,
+          detail: "Direct local file picker API",
+        },
+      ]);
+    });
   }, []);
 
   return (
@@ -78,29 +80,27 @@ export default function PrivacyPage() {
         </div>
       }
     >
-      <div className="max-w-[920px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+      <div className="max-w-[920px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-10">
         {/* Hero */}
-        <section className="rounded-[24px] glass-surface-strong p-8 sm:p-10 space-y-4">
-          <div className="local-note font-semibold">
+        <section className="nb-card bg-[var(--primary)] text-[#efeadf] p-8 sm:p-10 space-y-4">
+          <div className="text-[12px] font-bold uppercase tracking-wider text-[#efeadf]/80">
             {t.common.brand} · {t.settings.privacyTitle}
           </div>
-          <h1 className="display text-[38px] sm:text-[52px] leading-[1.04]">
-            {t.settings.privacyHero1}
-            <br />
-            {t.settings.privacyHero2}{" "}
-            <span className="inline-block px-3 py-0.5 rounded-[14px] glass-pill text-[var(--accent)]">
+          <h1 className="headline-editorial text-[36px] sm:text-[48px] leading-[1.12] text-[#ffffff]">
+            {t.settings.privacyHero1} {t.settings.privacyHero2}{" "}
+            <span className="underline decoration-[#efeadf]/60 underline-offset-4">
               {t.settings.privacyHeroMark}
             </span>
           </h1>
-          <p className="text-[15px] text-[var(--ink-2)] font-medium max-w-[600px] leading-relaxed">
+          <p className="text-[15px] text-[#efeadf]/85 max-w-[600px] leading-relaxed">
             Your files are processed inside this browser. Nothing is uploaded for processing. No account is required. What is stored, is stored in this browser, and you can erase it at any time.
           </p>
         </section>
 
         {/* Details grid */}
-        <section className="divide-y divide-[var(--line-soft)] border-y border-[var(--line-soft)]">
+        <section className="divide-y divide-[var(--edge)] border-y border-[var(--edge)]">
           <div className="py-6 grid grid-cols-1 md:grid-cols-[240px_1fr] gap-4">
-            <h2 className="font-black text-[13px] uppercase tracking-wider text-[var(--ink)]">
+            <h2 className="font-bold text-[13px] uppercase tracking-wider text-[var(--primary)]">
               What happens to your files
             </h2>
             <div className="space-y-3 text-[14px] text-[var(--ink-2)] leading-relaxed">
@@ -122,7 +122,7 @@ export default function PrivacyPage() {
           </div>
 
           <div className="py-6 grid grid-cols-1 md:grid-cols-[240px_1fr] gap-4">
-            <h2 className="font-black text-[13px] uppercase tracking-wider text-[var(--ink)]">
+            <h2 className="font-bold text-[13px] uppercase tracking-wider text-[var(--primary)]">
               What the network is used for
             </h2>
             <div className="space-y-3 text-[14px] text-[var(--ink-2)] leading-relaxed">
@@ -136,11 +136,11 @@ export default function PrivacyPage() {
           </div>
 
           <div className="py-6 grid grid-cols-1 md:grid-cols-[240px_1fr] gap-4">
-            <h2 className="font-black text-[13px] uppercase tracking-wider text-[var(--ink)]">
+            <h2 className="font-bold text-[13px] uppercase tracking-wider text-[var(--primary)]">
               Local browser storage
             </h2>
             <div className="space-y-4">
-              <div className="p-4 rounded-[18px] glass-surface flex flex-wrap items-center justify-between gap-4">
+              <div className="p-4 nb-card flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <div className="font-bold text-[14px]">
                     {formatBytes(usage.usedBytes)} used{" "}
@@ -158,7 +158,7 @@ export default function PrivacyPage() {
                     refresh();
                     setErased(true);
                   }}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[var(--danger)]/30 bg-[var(--danger-soft)] text-[var(--danger)] text-[12.5px] font-semibold cursor-pointer hover:opacity-90 transition-opacity"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[var(--danger)]/40 bg-[var(--danger-soft)] text-[var(--danger)] text-[12.5px] font-bold cursor-pointer hover:bg-[var(--danger)] hover:text-white transition-colors"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   Erase local data
@@ -173,14 +173,14 @@ export default function PrivacyPage() {
           </div>
 
           <div className="py-6 grid grid-cols-1 md:grid-cols-[240px_1fr] gap-4">
-            <h2 className="font-black text-[13px] uppercase tracking-wider text-[var(--ink)]">
+            <h2 className="font-bold text-[13px] uppercase tracking-wider text-[var(--primary)]">
               Browser capabilities
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {caps.map((cap) => (
                 <div
                   key={cap.name}
-                  className="p-3.5 rounded-[16px] glass-surface flex items-start gap-2.5"
+                  className="p-3.5 nb-card flex items-start gap-2.5"
                 >
                   {cap.supported ? (
                     <CheckCircle2 className="w-4 h-4 text-[var(--success)] shrink-0 mt-0.5" />

@@ -157,7 +157,7 @@ export function FileStudioEngine({ tool }: { tool: ToolItem }) {
           <button
             type="button"
             onClick={handleCreateZip}
-            className="h-9 px-4 rounded-[var(--r)] bg-[var(--cat)] text-[#161513] font-bold text-[13px] inline-flex items-center gap-2 tactile cursor-pointer"
+            className="h-9 px-4 rounded-[var(--r)] bg-[var(--cat)] text-[var(--ink)] font-bold text-[13px] inline-flex items-center gap-2 tactile cursor-pointer"
           >
             <Download className="w-4 h-4" />
             Download ZIP ({files.length} files)

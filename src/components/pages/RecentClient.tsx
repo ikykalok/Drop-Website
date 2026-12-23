@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Clock, Download, FileIcon, Trash2 } from "lucide-react";
+import { Clock, Download, Trash2 } from "lucide-react";
 import { getToolBySlug } from "@/lib/catalog";
 import { localizePath } from "@/lib/i18n";
 import { formatBytes } from "@/lib/storage";
@@ -10,7 +10,7 @@ import { useApp } from "@/components/jellykit/AppContext";
 import { AppShell } from "@/components/jellykit/AppShell";
 import { CategoryIcon } from "@/components/jellykit/CategoryIcon";
 
-export default function RecentPage() {
+export default function RecentClient() {
   const { locale, t, recentFiles, recentTools, clearRecentFiles, clearToolHistory } = useApp();
   const lp = (path: string) => localizePath(path, locale);
 
@@ -35,9 +35,9 @@ export default function RecentPage() {
       }
     >
       <div className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
-        <div className="space-y-1">
-          <h1 className="display text-[32px]">{t.navigation.recent}</h1>
-          <p className="text-[14px] text-[var(--ink-3)]">
+        <div className="space-y-1.5 border-b border-[var(--edge)] pb-6">
+          <h1 className="headline-editorial text-[34px] sm:text-[42px]">{t.navigation.recent}</h1>
+          <p className="text-[14px] text-[var(--ink-2)]">
             {t.homepage.recentFilesDesc}
           </p>
         </div>
@@ -45,14 +45,14 @@ export default function RecentPage() {
         {/* Recent Files */}
         <section className="space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="headline text-[18px]">
+            <h2 className="headline-editorial text-[22px]">
               {t.homepage.recentFiles} ({recentFiles.length})
             </h2>
             {recentFiles.length > 0 && (
               <button
                 type="button"
                 onClick={clearRecentFiles}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full glass-pill hover:bg-[var(--surface-strong)] text-[12px] font-semibold cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full btn-editorial-secondary text-[12px] cursor-pointer"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 {t.common.clear}
@@ -61,8 +61,8 @@ export default function RecentPage() {
           </div>
 
           {recentFiles.length === 0 ? (
-            <div className="rounded-[24px] border border-dashed border-[var(--edge-strong)] glass-surface p-8 space-y-3">
-              <div className="w-10 h-10 rounded-xl border border-[var(--edge)] bg-gradient-to-br from-[#2785e8]/18 to-[#b7b9ff]/28 text-[var(--accent)] flex items-center justify-center shadow-[var(--sh-sm)]">
+            <div className="rounded-[20px] border border-dashed border-[var(--edge-strong)] bg-[var(--surface)] stripes p-8 space-y-3">
+              <div className="w-10 h-10 rounded-[10px] border border-[var(--edge)] bg-[var(--paper-2)] text-[var(--primary)] flex items-center justify-center">
                 <Clock className="w-5 h-5" />
               </div>
               <div className="font-bold text-[18px]">{t.errors.nothingYet}</div>
@@ -71,7 +71,7 @@ export default function RecentPage() {
               </p>
               <Link
                 href={lp("/")}
-                className="inline-block text-[13px] font-bold underline hover:text-[var(--ink)]"
+                className="inline-block btn-editorial-tertiary text-[13px]"
               >
                 {t.errors.dropSomethingDashboard} →
               </Link>
@@ -81,20 +81,20 @@ export default function RecentPage() {
               {recentFiles.map((f) => (
                 <div
                   key={f.id}
-                  className="flex items-center justify-between gap-3 p-3.5 rounded-[var(--r)] border border-[var(--edge)] bg-[var(--surface)]"
+                  className="flex items-center justify-between gap-3 p-3.5 nb-card"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     {f.thumbnailDataUrl ? (
                       <img
                         src={f.thumbnailDataUrl}
                         alt={f.name}
-                        className="w-11 h-11 rounded-[6px] object-cover border border-[var(--edge)] shrink-0"
+                        className="w-11 h-11 rounded-[8px] object-cover border border-[var(--edge)] shrink-0"
                       />
                     ) : (
                       <CategoryIcon category="files" size="md" />
                     )}
                     <div className="min-w-0">
-                      <div className="font-semibold text-[13.5px] truncate">
+                      <div className="font-bold text-[13.5px] truncate">
                         {f.name}
                       </div>
                       <div className="text-[11.5px] text-[var(--ink-3)]">
@@ -108,7 +108,7 @@ export default function RecentPage() {
                         type="button"
                         onClick={() => downloadBlob(f.name, f.blob)}
                         title="Download saved copy"
-                        className="p-2 rounded-[var(--r-sm)] border border-[var(--edge)] hover:bg-[var(--hover)] cursor-pointer"
+                        className="p-2 rounded-full border border-[var(--edge)] hover:border-[var(--primary)] cursor-pointer transition-colors"
                       >
                         <Download className="w-3.5 h-3.5" />
                       </button>
@@ -116,7 +116,7 @@ export default function RecentPage() {
                     {f.toolSlug && (
                       <Link
                         href={lp(`/tools/${f.toolSlug}/`)}
-                        className="px-2.5 py-1.5 rounded-[var(--r-sm)] bg-[var(--surface-2)] hover:bg-[var(--active)] text-[12px] font-bold"
+                        className="px-3 py-1.5 rounded-full btn-editorial-secondary text-[12px]"
                       >
                         {t.common.openAction}
                       </Link>
@@ -131,14 +131,14 @@ export default function RecentPage() {
         {/* Recently Used Tools */}
         <section className="space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="headline text-[18px]">
+            <h2 className="headline-editorial text-[22px]">
               Recently used tools ({recentTools.length})
             </h2>
             {recentTools.length > 0 && (
               <button
                 type="button"
                 onClick={clearToolHistory}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--r-sm)] border border-[var(--edge-strong)] bg-[var(--surface)] hover:bg-[var(--hover)] text-[12px] font-medium cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full btn-editorial-secondary text-[12px] cursor-pointer"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 Clear history
@@ -147,9 +147,9 @@ export default function RecentPage() {
           </div>
 
           {recentTools.length === 0 ? (
-            <div className="rounded-[var(--r-lg)] border border-[var(--edge)] bg-[var(--surface)] p-8 text-center space-y-2">
+            <div className="nb-card p-8 text-center space-y-2">
               <Clock className="w-6 h-6 text-[var(--ink-3)] mx-auto" />
-              <div className="font-semibold text-[14px]">No tool history yet</div>
+              <div className="font-bold text-[14px]">No tool history yet</div>
               <p className="text-[13px] text-[var(--ink-3)]">
                 Tools you visit will appear here for quick access.
               </p>
@@ -163,11 +163,11 @@ export default function RecentPage() {
                   <Link
                     key={entry.slug}
                     href={lp(`/tools/${tool.slug}/`)}
-                    className="flex items-center gap-3 p-3.5 rounded-[16px] glass-surface hover:bg-[var(--surface-strong)] press"
+                    className="flex items-center gap-3 p-3 nb-card nb-card-hover"
                   >
                     <CategoryIcon category={tool.primaryCategory} size="md" />
                     <div className="min-w-0">
-                      <div className="font-semibold text-[13.5px] truncate">
+                      <div className="font-bold text-[13.5px] truncate">
                         {tool.name}
                       </div>
                       <div className="text-[11.5px] text-[var(--ink-3)] truncate">

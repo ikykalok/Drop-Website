@@ -1,26 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Courier_Prime, Special_Elite } from "next/font/google";
 import { Providers } from "@/components/jellykit/Providers";
 import { buildAlternates } from "@/lib/seo";
 import "./globals.css";
 
-const fontSans = Inter({
+const courierPrime = Courier_Prime({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["400", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-courier-prime",
   display: "swap",
 });
 
-const fontDisplay = Plus_Jakarta_Sans({
+const specialElite = Special_Elite({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  variable: "--font-jakarta",
-  display: "swap",
-});
-
-const fontMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-jetbrains",
+  weight: ["400"],
+  variable: "--font-special-elite",
   display: "swap",
 });
 
@@ -64,7 +59,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#EAF6FF",
+  themeColor: "#efeadf",
 };
 
 export default function RootLayout({
@@ -77,7 +72,7 @@ export default function RootLayout({
       lang="en"
       data-theme="light"
       suppressHydrationWarning
-      className={`h-full ${fontSans.variable} ${fontDisplay.variable} ${fontMono.variable}`}
+      className={`h-full ${courierPrime.variable} ${specialElite.variable}`}
     >
       <body className="min-h-full flex flex-col bg-[var(--paper)] text-[var(--ink)] antialiased">
         <Providers>{children}</Providers>

@@ -109,26 +109,26 @@ export function CommandPalette() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-[#0b1424]/35 backdrop-blur-sm pt-[12vh] px-4 animate-fade-in"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-[#161918]/45 pt-[12vh] px-4 animate-fade-in"
       onClick={() => setSearchOpen(false)}
     >
       <div
-        className="w-full max-w-[640px] rounded-[24px] glass-surface-strong overflow-hidden animate-pop-in"
+        className="w-full max-w-[640px] rounded-[20px] border border-[var(--edge-strong)] bg-[var(--surface)] shadow-[var(--sh-xl)] overflow-hidden animate-pop-in"
         onClick={(e) => e.stopPropagation()}
         onKeyDown={handleKeyDown}
         role="dialog"
         aria-modal="true"
         aria-label={t.navigation.search}
       >
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[var(--line-soft)] bg-[var(--surface-2)]">
-          <Search className="w-4 h-4 text-[var(--accent)] shrink-0" />
+        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[var(--edge)] bg-[var(--surface-2)]">
+          <Search className="w-4 h-4 text-[var(--primary)] shrink-0" />
           <input
             ref={inputRef}
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t.navigation.searchPlaceholder}
-            className="flex-1 bg-transparent text-[15px] font-medium text-[var(--ink)] placeholder:text-[var(--ink-4)] outline-none"
+            className="flex-1 bg-transparent text-[15px] text-[var(--ink)] placeholder:text-[var(--ink-4)] outline-none"
           />
           <button
             type="button"
@@ -154,22 +154,22 @@ export function CommandPalette() {
                   onMouseEnter={() => setActiveIndex(idx)}
                   onClick={() => handleSelect(item.href)}
                   className={cn(
-                    "w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-[14px] text-start transition-colors cursor-pointer border",
+                    "w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-[12px] text-start transition-colors cursor-pointer border",
                     isActive
-                      ? "bg-[var(--accent)] text-white border-transparent shadow-[var(--sh-sm)]"
+                      ? "bg-[var(--primary)] text-[#ffffff] border-[var(--primary)]"
                       : "border-transparent text-[var(--ink)] hover:bg-[var(--hover)]"
                   )}
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <CategoryIcon category={item.category} size="sm" />
                     <div className="min-w-0 truncate">
-                      <span className="font-semibold text-[13.5px] me-2">
+                      <span className="font-bold text-[13.5px] me-2">
                         {item.title}
                       </span>
                       <span
                         className={cn(
                           "text-[12.5px] truncate",
-                          isActive ? "text-white/80" : "text-[var(--ink-3)]"
+                          isActive ? "text-[#ffffff]/80" : "text-[var(--ink-3)]"
                         )}
                       >
                         {item.subtitle}
@@ -185,7 +185,7 @@ export function CommandPalette() {
           )}
         </div>
 
-        <div className="flex items-center justify-between px-4 py-2.5 border-t border-[var(--line-soft)] bg-[var(--surface-2)] text-[11.5px] text-[var(--ink-2)] font-medium">
+        <div className="flex items-center justify-between px-4 py-2.5 border-t border-[var(--edge)] bg-[var(--surface-2)] text-[11.5px] text-[var(--ink-3)]">
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1">
               <span className="kbd">↑</span>

@@ -299,7 +299,7 @@ export function TextStudioEngine({ tool }: { tool: ToolItem }) {
               onClick={() => setCaseMode(m)}
               className={`px-2.5 py-1 rounded-[var(--r-sm)] text-[12px] font-medium border cursor-pointer ${
                 caseMode === m
-                  ? "bg-[var(--cat)] text-[#161513] border-black/15 font-semibold"
+                  ? "bg-[var(--cat)] text-[var(--ink)] border-black/15 font-semibold"
                   : "bg-[var(--surface)] border-[var(--edge)] text-[var(--ink-2)]"
               }`}
             >

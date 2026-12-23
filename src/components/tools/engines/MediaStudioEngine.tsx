@@ -141,7 +141,7 @@ function SynthWorkspace({ mode }: { mode: string }) {
       <button
         type="button"
         onClick={togglePlay}
-        className="h-10 px-5 rounded-[var(--r)] bg-[var(--cat)] text-[#161513] font-bold text-[13.5px] tactile cursor-pointer"
+        className="h-10 px-5 rounded-[var(--r)] bg-[var(--cat)] text-[var(--ink)] font-bold text-[13.5px] tactile cursor-pointer"
       >
         {playing ? "Stop Audio" : "Play Audio"}
       </button>
@@ -192,7 +192,7 @@ function RecorderWorkspace({ mode }: { mode: string }) {
       <button
         type="button"
         onClick={recording ? stop : start}
-        className="h-10 px-5 rounded-[var(--r)] bg-[var(--cat)] text-[#161513] font-bold text-[13.5px] inline-flex items-center gap-2 tactile cursor-pointer"
+        className="h-10 px-5 rounded-[var(--r)] bg-[var(--cat)] text-[var(--ink)] font-bold text-[13.5px] inline-flex items-center gap-2 tactile cursor-pointer"
       >
         {recording ? <Square className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
         {recording ? "Stop Recording" : "Start Recording"}
@@ -312,7 +312,7 @@ function MediaFileWorkspace({ tool }: { tool: ToolItem }) {
           <button
             type="button"
             onClick={captureVideoFrame}
-            className="h-9 px-4 rounded-[var(--r)] bg-[var(--cat)] text-[#161513] font-semibold text-[13px] cursor-pointer"
+            className="h-9 px-4 rounded-[var(--r)] bg-[var(--cat)] text-[var(--ink)] font-semibold text-[13px] cursor-pointer"
           >
             Capture Current Frame (PNG)
           </button>

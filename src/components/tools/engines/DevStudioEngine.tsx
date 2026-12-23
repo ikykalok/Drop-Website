@@ -246,7 +246,7 @@ function IdGeneratorWorkspace({ isNano }: { isNano: boolean }) {
         <button
           type="button"
           onClick={generate}
-          className="h-9 px-4 rounded-[var(--r)] bg-[var(--cat)] text-[#161513] font-semibold text-[13px] inline-flex items-center gap-2 tactile cursor-pointer"
+          className="h-9 px-4 rounded-[var(--r)] bg-[var(--cat)] text-[var(--ink)] font-semibold text-[13px] inline-flex items-center gap-2 tactile cursor-pointer"
         >
           <RefreshCw className="w-3.5 h-3.5" />
           Regenerate
@@ -383,7 +383,7 @@ function PlaygroundWorkspace() {
       <button
         type="button"
         onClick={() => setSrcDoc(code)}
-        className="h-9 px-4 rounded-[var(--r)] bg-[var(--cat)] text-[#161513] font-semibold text-[13px] inline-flex items-center gap-2 cursor-pointer"
+        className="h-9 px-4 rounded-[var(--r)] bg-[var(--cat)] text-[var(--ink)] font-semibold text-[13px] inline-flex items-center gap-2 cursor-pointer"
       >
         <Play className="w-3.5 h-3.5" />
         Run Preview

@@ -68,7 +68,7 @@ export function ToolWorkspace({ tool }: { tool: ToolItem }) {
 
         {relatedOpen && (
           <div
-            className="absolute start-0 mt-1.5 w-[240px] rounded-[18px] glass-surface-strong p-1.5 z-40 animate-pop-in"
+            className="absolute start-0 mt-1.5 w-[240px] rounded-[16px] border border-[var(--edge-strong)] bg-[var(--surface)] shadow-[var(--sh-lg)] p-1.5 z-40 animate-pop-in"
             onMouseLeave={() => setRelatedOpen(false)}
           >
             {related.map((r) => (
@@ -76,7 +76,7 @@ export function ToolWorkspace({ tool }: { tool: ToolItem }) {
                 key={r.slug}
                 href={lp(`/tools/${r.slug}/`)}
                 onClick={() => setRelatedOpen(false)}
-                className="flex items-center gap-2 px-2.5 py-1.5 rounded-[10px] text-[12.5px] font-medium hover:bg-[var(--hover)]"
+                className="flex items-center gap-2 px-2.5 py-1.5 rounded-[var(--r)] text-[12.5px] font-medium hover:bg-[var(--hover)]"
               >
                 <CategoryIcon category={r.primaryCategory} size="xs" />
                 <span className="truncate">{r.name}</span>
@@ -95,7 +95,7 @@ export function ToolWorkspace({ tool }: { tool: ToolItem }) {
         className="flex flex-col min-h-[calc(100vh-60px)]"
       >
         {/* Mobile Tool Title */}
-        <div className="lg:hidden px-4 py-3 border-b border-[var(--line-soft)] flex items-center justify-between gap-2 bg-[var(--surface)] backdrop-blur-md">
+        <div className="lg:hidden px-4 py-3 border-b border-[var(--edge)] flex items-center justify-between gap-2 bg-[var(--paper-2)]">
           <div className="flex items-center gap-2.5 min-w-0">
             <CategoryIcon category={tool.primaryCategory} size="sm" />
             <div className="min-w-0">
@@ -107,8 +107,8 @@ export function ToolWorkspace({ tool }: { tool: ToolItem }) {
             type="button"
             onClick={() => toggleFavoriteTool(tool.slug)}
             className={cn(
-              "p-2 rounded-full glass-pill cursor-pointer",
-              isFav ? "text-[var(--accent)]" : "text-[var(--ink-3)]"
+              "p-1.5 rounded-full border border-[var(--edge)]",
+              isFav ? "bg-[var(--primary)] text-[#ffffff] border-[var(--primary)]" : "text-[var(--ink-3)] bg-[var(--surface)]"
             )}
           >
             <Star className={cn("w-4 h-4", isFav && "fill-current")} />
@@ -121,15 +121,15 @@ export function ToolWorkspace({ tool }: { tool: ToolItem }) {
         </div>
 
         {/* Status Footer */}
-        <div className="px-6 py-2.5 border-t border-[var(--line-soft)] bg-[var(--surface)] backdrop-blur-md flex flex-wrap items-center justify-between gap-2 text-[12px] font-medium text-[var(--ink-2)]">
+        <div className="px-6 py-2.5 border-t border-[var(--edge)] bg-[var(--paper-2)] flex flex-wrap items-center justify-between gap-2 text-[12px] text-[var(--ink-2)]">
           <span className="local-note">{tool.description}</span>
           <span>{t.tools.runsInBrowser}</span>
         </div>
 
         {/* Below-the-fold How-To & Local-First Info */}
-        <section className="max-w-[960px] w-full mx-auto px-4 sm:px-6 py-10 space-y-6 border-t border-[var(--line-soft)]">
+        <section className="max-w-[960px] w-full mx-auto px-4 sm:px-6 py-10 space-y-6 border-t border-[var(--edge)]">
           <div className="space-y-1">
-            <h2 className="headline text-[20px]">
+            <h2 className="headline-editorial text-[24px]">
               {formatTemplate(t.tools.howToolWorks, { tool: tool.name })}
             </h2>
             <p className="text-[13.5px] text-[var(--ink-2)]">
@@ -137,18 +137,18 @@ export function ToolWorkspace({ tool }: { tool: ToolItem }) {
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="p-4 rounded-[18px] glass-surface space-y-1">
-              <div className="font-mono text-[11px] font-bold text-[var(--accent)]">01</div>
+            <div className="p-4 nb-card space-y-1">
+              <div className="font-mono text-[11px] font-bold text-[var(--primary)]">01</div>
               <div className="font-bold text-[13.5px]">{t.tools.step1Title}</div>
               <p className="text-[12.5px] text-[var(--ink-2)]">{t.tools.step1Desc}</p>
             </div>
-            <div className="p-4 rounded-[18px] glass-surface space-y-1">
-              <div className="font-mono text-[11px] font-bold text-[var(--accent)]">02</div>
+            <div className="p-4 nb-card space-y-1">
+              <div className="font-mono text-[11px] font-bold text-[var(--primary)]">02</div>
               <div className="font-bold text-[13.5px]">{t.tools.step2Title}</div>
               <p className="text-[12.5px] text-[var(--ink-2)]">{t.tools.step2Desc}</p>
             </div>
-            <div className="p-4 rounded-[18px] glass-surface space-y-1">
-              <div className="font-mono text-[11px] font-bold text-[var(--accent)]">03</div>
+            <div className="p-4 nb-card space-y-1">
+              <div className="font-mono text-[11px] font-bold text-[var(--primary)]">03</div>
               <div className="font-bold text-[13.5px]">{t.tools.step3Title}</div>
               <p className="text-[12.5px] text-[var(--ink-2)]">{t.tools.step3Desc}</p>
             </div>

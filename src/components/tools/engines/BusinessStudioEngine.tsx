@@ -222,7 +222,7 @@ export function BusinessStudioEngine({ tool }: { tool: ToolItem }) {
         <button
           type="button"
           onClick={() => window.print()}
-          className="w-full h-10 rounded-[var(--r)] bg-[var(--cat)] text-[#161513] font-bold text-[13px] inline-flex items-center justify-center gap-2 tactile cursor-pointer"
+          className="w-full h-10 rounded-[var(--r)] bg-[var(--cat)] text-[var(--ink)] font-bold text-[13px] inline-flex items-center justify-center gap-2 tactile cursor-pointer"
         >
           <Printer className="w-4 h-4" />
           Print / Save as PDF
