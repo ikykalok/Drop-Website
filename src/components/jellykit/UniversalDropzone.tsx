@@ -171,7 +171,7 @@ export function UniversalDropzone() {
       className={
         detected
           ? "nb-card shadow-[var(--sh)] overflow-hidden"
-          : "dropzone p-6 sm:p-8 overflow-visible"
+          : "dropzone p-5 sm:p-6 overflow-visible"
       }
     >
       <input
@@ -187,21 +187,21 @@ export function UniversalDropzone() {
 
       {!detected ? (
         <>
-          <div className="flex items-start justify-between gap-4">
-            <div className="dropzone-icon w-11 h-11 rounded-full bg-[var(--paper-2)] border border-[var(--edge-strong)] flex items-center justify-center text-[var(--primary)]">
-              <ArrowDown className="w-5 h-5 stroke-[1.75]" />
+          <div className="flex items-center justify-between gap-3">
+            <div className="dropzone-icon w-10 h-10 rounded-full bg-[var(--paper-2)] border border-[var(--edge-strong)] flex items-center justify-center text-[var(--primary)]">
+              <ArrowDown className="w-4 h-4 stroke-[1.85]" />
             </div>
 
-            <span className="px-3 py-1 rounded-full border border-[var(--edge)] bg-[var(--surface-2)] text-[var(--primary)] text-[11px] font-bold tracking-wide">
+            <span className="px-2.5 py-0.5 rounded-full border border-[var(--edge)] bg-[var(--surface-2)] text-[var(--primary)] text-[11px] font-bold tracking-wide">
               {t.tools.universalDrop}
             </span>
           </div>
 
-          <div className="mt-5">
-            <h2 className="headline-editorial text-[26px] sm:text-[32px] text-[var(--ink)]">
+          <div className="mt-4">
+            <h2 className="headline-editorial text-[24px] sm:text-[27px] text-[var(--ink)] leading-tight">
               {t.homepage.dropAnything}
             </h2>
-            <p className="mt-1 text-[14px] text-[var(--ink-2)]">
+            <p className="mt-1 text-[13.5px] text-[var(--ink-2)]">
               {t.homepage.dropSubtitle}
             </p>
           </div>
@@ -209,20 +209,20 @@ export function UniversalDropzone() {
           <div
             role="list"
             aria-label="Supported kinds"
-            className="mt-4 flex flex-wrap gap-1.5"
+            className="mt-3.5 flex flex-wrap gap-1.5"
           >
             {FORMAT_CHIPS.map((chip) => (
               <span
                 key={chip}
                 role="listitem"
-                className="px-2.5 py-0.5 rounded-full border border-[var(--edge)] bg-[var(--surface-2)] text-[11.5px] font-semibold text-[var(--ink-2)]"
+                className="px-2 py-0.5 rounded-full border border-[var(--edge)] bg-[var(--surface-2)] text-[11px] font-semibold text-[var(--ink-2)]"
               >
                 {chip}
               </span>
             ))}
           </div>
 
-          <div className="mt-7 flex flex-wrap items-center gap-4 overflow-visible">
+          <div className="mt-5 flex flex-wrap items-center gap-3 overflow-visible">
             <VenomButton
               label={t.homepage.chooseFile}
               onClick={() => inputRef.current?.click()}
@@ -232,7 +232,7 @@ export function UniversalDropzone() {
             <button
               type="button"
               onClick={handlePasteAction}
-              className="h-11 px-5 rounded-full btn-editorial-secondary text-[13.5px] inline-flex items-center gap-2 cursor-pointer"
+              className="h-10 px-3.5 rounded-full btn-editorial-secondary text-[12.5px] inline-flex items-center gap-1.5 cursor-pointer shrink-0"
             >
               <ClipboardPaste className="w-3.5 h-3.5" />
               <span>{t.homepage.paste}</span>
@@ -241,7 +241,10 @@ export function UniversalDropzone() {
                 <span className="kbd">V</span>
               </span>
             </button>
-            <span className="local-note ms-auto">{t.homepage.nothingLeaves}</span>
+          </div>
+
+          <div className="mt-4 pt-3 border-t border-[var(--line-soft)] flex items-center justify-between">
+            <span className="local-note">{t.homepage.nothingLeaves}</span>
           </div>
         </>
       ) : (

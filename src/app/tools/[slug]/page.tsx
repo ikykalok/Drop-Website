@@ -15,9 +15,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const tool = getToolBySlug(slug);
-  if (!tool) return { title: "Tool not found — Drop" };
+  if (!tool) return { title: "Tool Not Found" };
   return {
-    title: `${tool.name} — Drop`,
+    title: {
+      absolute: `${tool.name} — Free Local Tool | DROP`,
+    },
     description: `${tool.description}. Runs 100% locally in your browser.`,
     alternates: buildAlternates(`/tools/${tool.slug}/`, "en"),
   };

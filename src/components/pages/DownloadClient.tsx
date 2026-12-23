@@ -258,11 +258,11 @@ export function DownloadClient() {
             </span>
           </div>
 
-          <h1 className="headline-editorial text-[36px] sm:text-[46px] text-[var(--ink)]">
-            {d.title}
+          <h1 className="headline-editorial text-[36px] sm:text-[48px] text-[var(--ink)]">
+            Take DROP offline.
           </h1>
           <p className="text-[15.5px] text-[var(--ink-2)] max-w-[640px] leading-relaxed">
-            {d.subtitle}
+            {d.title} — {d.subtitle}
           </p>
         </header>
 

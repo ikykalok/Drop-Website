@@ -38,7 +38,17 @@
   "noCloudAiDesc": "कोई बाहरी सर्वर प्रोसेसिंग नहीं।",
   "worksOffline": "ऑफ़लाइन काम करता है",
   "worksOfflineDesc": "लोड होने के बाद बिना इंटरनेट के भी काम करता है।",
-  "howItWorks": "यह कैसे काम करता है",
+  "howItWorks": "See how it works",
   "allSecurityTools": "सभी 36 सुरक्षा टूल्स",
-  "indexedDbStorage": "IndexedDB लोकल स्टोरेज"
+  "indexedDbStorage": "IndexedDB लोकल स्टोरेज",
+  "downloadFreeAndroid": "Download free for Android",
+  "androidComingSoon": "Android APK coming soon — check the Download Center for updates.",
+  "arcImagesTip": "Edit & compress photos",
+  "arcPdfTip": "Merge, sign & edit",
+  "arcDataTip": "Clean CSV & JSON",
+  "arcDeveloperTip": "Format & decode code",
+  "arcTextTip": "Count & clean text",
+  "arcFilesTip": "Inspect & zip files",
+  "arcSecurityTip": "Passwords & EXIF wipe",
+  "arcMediaTip": "Trim audio & video"
 }

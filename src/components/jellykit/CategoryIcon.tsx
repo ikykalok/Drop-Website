@@ -3,7 +3,7 @@ import type { CategoryId } from "@/lib/catalog-types";
 import { cn } from "@/lib/utils";
 
 /**
- * Handcrafted editorial DROP brand mark (Fjord Green + Ivory Mist folded sheet).
+ * Official DROP brand mark (Image 6: warm off-white rounded square with dashed border and black pixel-stepped document).
  */
 export function DropLogo({ size = 28 }: { size?: number }) {
   return (
@@ -15,27 +15,26 @@ export function DropLogo({ size = 28 }: { size?: number }) {
       aria-hidden="true"
       className="shrink-0"
     >
-      <rect x="2" y="2" width="60" height="60" rx="16" fill="var(--primary)" />
+      <rect width="64" height="64" rx="14" fill="#efeadf" />
       <rect
-        x="4.5"
-        y="4.5"
-        width="55"
-        height="55"
-        rx="13.5"
-        stroke="#efeadf"
-        strokeOpacity="0.22"
-        strokeWidth="1.2"
+        x="2.5"
+        y="2.5"
+        width="59"
+        height="59"
+        rx="12"
+        stroke="#b3b1a8"
+        strokeWidth="1.6"
+        strokeDasharray="3.5 3.5"
       />
-      <path d="M20 15H37L45 23V49H20V15Z" fill="#efeadf" />
-      <path d="M37 15V23H45" fill="#162f2b" fillOpacity="0.26" />
-      <rect x="25" y="29" width="4" height="4" rx="1" fill="#162f2b" />
-      <rect x="35" y="29" width="4" height="4" rx="1" fill="#162f2b" />
       <path
-        d="M27.5 39C29 41.2 35 41.2 36.5 39"
-        stroke="#162f2b"
-        strokeWidth="2.4"
-        strokeLinecap="round"
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M17 12H38V14H40V16H42V18H44V20H46V22H48V52H17V12ZM20 15V49H45V25H35V15H20ZM38 17V22H43V20H41V18H39V17H38Z"
+        fill="#181816"
       />
+      <rect x="22" y="29.5" width="20" height="2.8" fill="#181816" />
+      <rect x="22" y="36" width="20" height="2.8" fill="#181816" />
+      <rect x="22" y="42.5" width="13.5" height="2.8" fill="#181816" />
     </svg>
   );
 }
@@ -328,8 +327,8 @@ export function CategoryIcon({
   className,
 }: {
   category: CategoryId;
-  size?: "xs" | "sm" | "md" | "lg";
-  variant?: "stamp" | "solid";
+  size?: "xs" | "sm" | "md" | "lg" | "xl";
+  variant?: "stamp" | "solid" | "charcoal" | "paper";
   className?: string;
 }) {
   const dims =
@@ -339,7 +338,9 @@ export function CategoryIcon({
       ? "w-7 h-7 rounded-[7px]"
       : size === "md"
       ? "w-9 h-9 rounded-[9px]"
-      : "w-11 h-11 rounded-[12px]";
+      : size === "lg"
+      ? "w-11 h-11 rounded-[12px]"
+      : "w-14 h-14 sm:w-[60px] sm:h-[60px] rounded-[14px]";
   const iconDims =
     size === "xs"
       ? "w-3.5 h-3.5"
@@ -347,16 +348,25 @@ export function CategoryIcon({
       ? "w-4 h-4"
       : size === "md"
       ? "w-5 h-5"
-      : "w-6 h-6";
+      : size === "lg"
+      ? "w-6 h-6"
+      : "w-7 h-7 sm:w-8 sm:h-8";
+
+  const toneClass =
+    variant === "solid"
+      ? "bg-[#034f46] text-[#efeadf] border-[#034f46] [--primary:#efeadf] shadow-[0_6px_14px_rgba(3,79,70,0.18)]"
+      : variant === "charcoal"
+      ? "bg-[#2a2825] text-[#efeadf] border-[#2a2825] [--primary:#efeadf] shadow-[0_6px_14px_rgba(42,40,37,0.18)]"
+      : variant === "paper"
+      ? "bg-[#ffffff] text-[#2a2825] border-[#2a2825]/60 shadow-[0_6px_14px_rgba(42,40,37,0.10)]"
+      : "bg-[var(--cat-soft)] text-[var(--ink)] border-[var(--edge)]";
 
   return (
     <span
       data-cat={category}
       className={cn(
         "inline-flex shrink-0 items-center justify-center border",
-        variant === "solid"
-          ? "bg-[var(--primary)] text-[#efeadf] border-[var(--secondary)]"
-          : "bg-[var(--cat-soft)] text-[var(--ink)] border-[var(--edge)]",
+        toneClass,
         dims,
         className
       )}

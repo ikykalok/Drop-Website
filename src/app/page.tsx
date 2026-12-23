@@ -1,14 +1,14 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ArrowRight,
   Clock,
   Coffee,
   HardDrive,
   Lock,
-  Search,
   ShieldOff,
   Star,
   UserX,
@@ -22,11 +22,15 @@ import {
   QUICK_ACTION_SLUGS,
 } from "@/lib/catalog";
 import type { CategoryId } from "@/lib/catalog-types";
+import {
+  isTrustedApkDownloadUrl,
+  type ApkReleaseResponse,
+} from "@/lib/github-releases";
 import { formatNumberLocale, formatTemplate, localizePath } from "@/lib/i18n";
 import { formatBytes } from "@/lib/storage";
 import { useApp } from "@/components/jellykit/AppContext";
 import { AppShell, SOCIAL_LINKS } from "@/components/jellykit/AppShell";
-import { CategoryIcon } from "@/components/jellykit/CategoryIcon";
+import { CategoryIcon, DropLogo } from "@/components/jellykit/CategoryIcon";
 import { FeaturedPreview } from "@/components/jellykit/FeaturedPreview";
 import { UniversalDropzone } from "@/components/jellykit/UniversalDropzone";
 
@@ -44,19 +48,107 @@ const COMMON_TASK_SLUGS = [
   "svg-to-png",
 ];
 
-const HERO_ARC_CATEGORIES: CategoryId[] = [
-  "images",
-  "pdf",
-  "data",
-  "developer",
-  "text",
-  "files",
-  "security",
-  "media",
+interface ArcItemConfig {
+  id: CategoryId;
+  variant: "solid" | "charcoal" | "paper";
+  tiltClass: string;
+  tipTiltClass: string;
+  offsetClass: string;
+  tipKey:
+    | "arcImagesTip"
+    | "arcPdfTip"
+    | "arcDataTip"
+    | "arcDeveloperTip"
+    | "arcTextTip"
+    | "arcFilesTip"
+    | "arcSecurityTip"
+    | "arcMediaTip";
+}
+
+const HERO_ARC_CONFIG: ArcItemConfig[] = [
+  {
+    id: "images",
+    variant: "solid",
+    tiltClass: "-rotate-[15deg]",
+    tipTiltClass: "-rotate-[6deg]",
+    offsetClass: "sm:translate-y-7",
+    tipKey: "arcImagesTip",
+  },
+  {
+    id: "pdf",
+    variant: "charcoal",
+    tiltClass: "-rotate-[10deg]",
+    tipTiltClass: "-rotate-[4deg]",
+    offsetClass: "sm:translate-y-3.5",
+    tipKey: "arcPdfTip",
+  },
+  {
+    id: "data",
+    variant: "paper",
+    tiltClass: "-rotate-[5deg]",
+    tipTiltClass: "-rotate-[2deg]",
+    offsetClass: "sm:translate-y-1",
+    tipKey: "arcDataTip",
+  },
+  {
+    id: "developer",
+    variant: "charcoal",
+    tiltClass: "-rotate-[2deg]",
+    tipTiltClass: "-rotate-[1deg]",
+    offsetClass: "sm:translate-y-0",
+    tipKey: "arcDeveloperTip",
+  },
+  {
+    id: "text",
+    variant: "paper",
+    tiltClass: "rotate-[2deg]",
+    tipTiltClass: "rotate-[1deg]",
+    offsetClass: "sm:translate-y-0",
+    tipKey: "arcTextTip",
+  },
+  {
+    id: "files",
+    variant: "solid",
+    tiltClass: "rotate-[5deg]",
+    tipTiltClass: "rotate-[2deg]",
+    offsetClass: "sm:translate-y-1",
+    tipKey: "arcFilesTip",
+  },
+  {
+    id: "security",
+    variant: "charcoal",
+    tiltClass: "rotate-[10deg]",
+    tipTiltClass: "rotate-[4deg]",
+    offsetClass: "sm:translate-y-3.5",
+    tipKey: "arcSecurityTip",
+  },
+  {
+    id: "media",
+    variant: "paper",
+    tiltClass: "rotate-[15deg]",
+    tipTiltClass: "rotate-[6deg]",
+    offsetClass: "sm:translate-y-7",
+    tipKey: "arcMediaTip",
+  },
 ];
 
+function AndroidRobotIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M17.523 15.341a1.003 1.003 0 0 1-1.002-1.002c0-.553.449-1.002 1.002-1.002s1.002.449 1.002 1.002a1.003 1.003 0 0 1-1.002 1.002zm-11.046 0a1.003 1.003 0 0 1-1.002-1.002c0-.553.449-1.002 1.002-1.002s1.002.449 1.002 1.002a1.003 1.003 0 0 1-1.002 1.002zm11.404-6.02 1.997-3.46a.416.416 0 0 0-.152-.567.416.416 0 0 0-.568.152l-2.022 3.503a11.43 11.43 0 0 0-5.136-1.198c-1.855 0-3.606.438-5.136 1.198L4.842 5.446a.416.416 0 0 0-.568-.152.416.416 0 0 0-.152.567l1.997 3.46C2.688 11.186.343 14.658 0 18.76h24c-.343-4.102-2.688-7.574-6.119-9.439z" />
+    </svg>
+  );
+}
+
 export default function HomePage() {
-  const { locale, t, favorites, recentFiles, recentTools, setSearchOpen } = useApp();
+  const { locale, t, favorites, recentFiles, recentTools, showToast } = useApp();
+  const router = useRouter();
+  const [downloadingApk, setDownloadingApk] = useState(false);
 
   const lp = (path: string) => localizePath(path, locale);
   const quickTools = QUICK_ACTION_SLUGS.map(getToolBySlug).filter(Boolean);
@@ -71,146 +163,227 @@ export default function HomePage() {
   const showcaseCategories = CATEGORIES.filter((c) => c.id !== "career");
   const privacyTools = getToolsByCategory("security").slice(0, 8);
 
+  const handleDirectAndroidDownload = async () => {
+    if (downloadingApk) return;
+    setDownloadingApk(true);
+    try {
+      const res = await fetch("/api/apk-release", { cache: "no-store" });
+      if (!res.ok) throw new Error("Failed");
+      const data = (await res.json()) as ApkReleaseResponse;
+      if (
+        data.status === "available" &&
+        data.apk &&
+        data.apk.name.toLowerCase().endsWith(".apk") &&
+        isTrustedApkDownloadUrl(data.apk.downloadUrl)
+      ) {
+        const a = document.createElement("a");
+        a.href = data.apk.downloadUrl;
+        a.download = data.apk.name;
+        a.rel = "noopener noreferrer";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      } else {
+        showToast(t.homepage.androidComingSoon);
+        router.push(lp("/download/"));
+      }
+    } catch {
+      showToast(t.homepage.androidComingSoon);
+      router.push(lp("/download/"));
+    } finally {
+      setDownloadingApk(false);
+    }
+  };
+
   return (
     <AppShell>
-      <div className="max-w-[1180px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14 space-y-20">
-        {/* Centered Notype Editorial Hero + Drafting Frame + Universal Dropzone */}
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-16">
+        {/* Above-the-Fold Hero: Image 4 Monumental Editorial Left + Compact Trimmed Drop Box Right */}
         <section className="space-y-10">
-          <div className="max-w-[780px] mx-auto text-center space-y-6">
-            {/* Spaced Eyebrow */}
-            <div className="text-[11.5px] font-bold uppercase tracking-[0.22em] text-[var(--ink-3)]">
-              {t.homepage.heroEyebrow} · {t.common.freeToolsBadge}
-            </div>
+          <div className="grid grid-cols-1 lg:grid-cols-[1.12fr_0.88fr] gap-8 lg:gap-6 items-center">
+            {/* Left Editorial Stage (Inspired by Notype Image 4) */}
+            <div className="flex flex-col items-center text-center space-y-5">
+              {/* Spaced Eyebrow */}
+              <div className="text-[11px] sm:text-[11.5px] font-bold uppercase tracking-[0.2em] text-[var(--ink-3)]">
+                {t.homepage.heroEyebrow} · {t.common.freeToolsBadge}
+              </div>
 
-            {/* Monumental Drafting-Framed Wordmark */}
-            <div className="relative inline-block px-6 sm:px-12 py-3">
-              {/* Thin architectural drafting guides & corner nodes */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none hidden sm:block absolute inset-0 border border-[var(--line-mid)]"
-              />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none hidden sm:block absolute -top-1 -start-1 w-2 h-2 rounded-full border border-[var(--tertiary)] bg-[var(--paper)]"
-              />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none hidden sm:block absolute -top-1 -end-1 w-2 h-2 rounded-full border border-[var(--tertiary)] bg-[var(--paper)]"
-              />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none hidden sm:block absolute -bottom-1 -start-1 w-2 h-2 rounded-full border border-[var(--tertiary)] bg-[var(--paper)]"
-              />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none hidden sm:block absolute -bottom-1 -end-1 w-2 h-2 rounded-full border border-[var(--tertiary)] bg-[var(--paper)]"
-              />
+              {/* Monumental DROP Wordmark with Architectural Drafting Lines + Tilted Mini Badge */}
+              <div className="relative inline-flex items-center justify-center px-8 sm:px-14 py-2">
+                {/* Extended Drafting Gridlines */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none hidden sm:block absolute inset-x-0 top-1.5 border-t border-[var(--line-mid)]"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none hidden sm:block absolute inset-x-0 bottom-1.5 border-t border-[var(--line-mid)]"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none hidden sm:block absolute inset-y-0 start-4 border-s border-[var(--line-mid)]"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none hidden sm:block absolute inset-y-0 end-4 border-e border-[var(--line-mid)]"
+                />
+                {/* Corner Anchor Nodes */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none hidden sm:block absolute top-[3px] start-[13px] w-1.5 h-1.5 rounded-full border border-[var(--tertiary)] bg-[var(--paper)]"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none hidden sm:block absolute top-[3px] end-[13px] w-1.5 h-1.5 rounded-full border border-[var(--tertiary)] bg-[var(--paper)]"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none hidden sm:block absolute bottom-[3px] start-[13px] w-1.5 h-1.5 rounded-full border border-[var(--tertiary)] bg-[var(--paper)]"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none hidden sm:block absolute bottom-[3px] end-[13px] w-1.5 h-1.5 rounded-full border border-[var(--tertiary)] bg-[var(--paper)]"
+                />
 
-              <div className="display text-[58px] sm:text-[80px] leading-[1.05] text-[var(--primary)] tracking-tight select-none">
-                {t.common.brand}
+                {/* Tilted Framed Mini Badge (Upper-Right, echoing Image 4) */}
+                <div
+                  aria-hidden="true"
+                  className="hidden sm:flex absolute -top-2 -end-5 w-10 h-10 rounded-[8px] border border-[var(--edge-strong)] bg-[var(--paper)] p-1 items-center justify-center rotate-[8deg] shadow-[var(--sh-sm)]"
+                >
+                  <div className="w-full h-full rounded-[5px] bg-[#034f46] text-[#efeadf] flex items-center justify-center font-mono text-[11px] font-bold">
+                    548
+                  </div>
+                </div>
+
+                <div className="display text-[64px] sm:text-[84px] xl:text-[96px] leading-[0.95] text-[var(--primary)] tracking-tight select-none">
+                  {t.common.brand}
+                </div>
+              </div>
+
+              {/* Headline Row with Flanking Left Image-6 Mini Frame + Drafting Guide */}
+              <div className="relative w-full max-w-[600px] px-4 sm:px-6 py-2.5 border border-[var(--line-mid)]">
+                {/* Corner Nodes */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-1 -start-1 w-2 h-2 rounded-full border border-[var(--tertiary)] bg-[var(--paper)]"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-1 -end-1 w-2 h-2 rounded-full border border-[var(--tertiary)] bg-[var(--paper)]"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-1 -start-1 w-2 h-2 rounded-full border border-[var(--tertiary)] bg-[var(--paper)]"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-1 -end-1 w-2 h-2 rounded-full border border-[var(--tertiary)] bg-[var(--paper)]"
+                />
+
+                {/* Flanking Left Framed Image 6 Badge (echoing Notype's envelope icon) */}
+                <div
+                  aria-hidden="true"
+                  className="hidden sm:flex absolute -start-7 top-1/2 -translate-y-1/2 -rotate-[9deg] rounded-[10px] border border-[var(--edge-strong)] bg-[var(--surface)] p-1 shadow-[var(--sh-sm)]"
+                >
+                  <DropLogo size={30} />
+                </div>
+
+                <h1 className="headline-editorial text-[26px] sm:text-[36px] xl:text-[42px] leading-[1.22] text-[var(--ink)]">
+                  {t.homepage.heroTitle1} {t.homepage.heroTitle2}{" "}
+                  <span className="text-[var(--primary)]">
+                    {t.homepage.heroHighlight} {t.homepage.heroBrowser}
+                  </span>
+                </h1>
+              </div>
+
+              {/* Exact Hero CTA Row: Direct Android APK + Buy Me a Coffee + See how it works */}
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={handleDirectAndroidDownload}
+                  disabled={downloadingApk}
+                  className="h-11 px-5 rounded-full btn-editorial-primary text-[13.5px] inline-flex items-center gap-2 cursor-pointer disabled:opacity-70"
+                >
+                  <AndroidRobotIcon className="w-4 h-4 shrink-0" />
+                  <span>{t.homepage.downloadFreeAndroid}</span>
+                </button>
+
+                <a
+                  href={SOCIAL_LINKS.coffee}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="h-11 px-4 rounded-full btn-editorial-secondary text-[13.5px] inline-flex items-center gap-2"
+                >
+                  <Coffee className="w-4 h-4 text-[var(--primary)]" />
+                  <span>{t.navigation.buyMeCoffee}</span>
+                </a>
+
+                <a
+                  href="#privacy-manifesto"
+                  className="px-2.5 py-2 btn-editorial-tertiary text-[13.5px]"
+                >
+                  {t.homepage.howItWorks}
+                </a>
+              </div>
+
+              {/* Concise Supporting Copy (Image 4 proportion) */}
+              <div className="space-y-1 max-w-[520px]">
+                <p className="text-[13.5px] sm:text-[14.5px] text-[var(--ink-2)] leading-relaxed">
+                  <strong className="text-[var(--ink)] font-bold">
+                    {t.homepage.heroLead}
+                  </strong>{" "}
+                  {t.homepage.heroLeadDesc}
+                </p>
+                <p className="text-[11.5px] text-[var(--ink-3)] leading-relaxed">
+                  {t.homepage.heroSub}
+                </p>
               </div>
             </div>
 
-            {/* Theatrical Special Elite Split-Color Headline */}
-            <h1 className="headline-editorial text-[32px] sm:text-[48px] leading-[1.24] text-[var(--ink)]">
-              {t.homepage.heroTitle1} {t.homepage.heroTitle2}{" "}
-              <span className="text-[var(--primary)]">
-                {t.homepage.heroHighlight} {t.homepage.heroBrowser}
-              </span>
-            </h1>
-
-            <p className="text-[15.5px] sm:text-[17px] text-[var(--ink-2)] max-w-[600px] mx-auto leading-relaxed">
-              <strong className="text-[var(--ink)] font-bold">
-                {t.homepage.heroLead}
-              </strong>{" "}
-              {t.homepage.heroLeadDesc}
-            </p>
-
-            {/* Editorial Pill CTAs (No Contact button in Hero) */}
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-              <button
-                type="button"
-                onClick={() => setSearchOpen(true)}
-                className="h-11 px-6 rounded-full btn-editorial-primary text-[14px] inline-flex items-center gap-2.5 cursor-pointer"
-              >
-                <Search className="w-4 h-4" />
-                <span>{t.homepage.searchCta}</span>
-                <span className="hidden sm:inline-flex items-center gap-1 opacity-75" dir="ltr">
-                  <span className="px-1.5 py-0.5 rounded bg-white/15 text-[10.5px] font-mono">
-                    Ctrl
-                  </span>
-                  <span className="px-1.5 py-0.5 rounded bg-white/15 text-[10.5px] font-mono">
-                    K
-                  </span>
-                </span>
-              </button>
-
-              <a
-                href={SOCIAL_LINKS.coffee}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="h-11 px-5 rounded-full btn-editorial-secondary text-[14px] inline-flex items-center gap-2"
-              >
-                <Coffee className="w-4 h-4 text-[var(--primary)]" />
-                <span>{t.navigation.buyMeCoffee}</span>
-              </a>
-
-              <Link
-                href={lp("/privacy/")}
-                className="px-3 py-2 btn-editorial-tertiary text-[14px]"
-              >
-                {t.homepage.howItWorks}
-              </Link>
+            {/* Right Column: Trimmed Compact Universal Drop Box (Above the Fold, Venom untouched) */}
+            <div className="w-full max-w-[430px] mx-auto lg:ms-auto overflow-visible">
+              <UniversalDropzone />
             </div>
-
-            <p className="text-[12.5px] text-[var(--ink-3)] max-w-[540px] mx-auto">
-              {t.homepage.heroSub}
-            </p>
           </div>
 
-          {/* Universal Drop Stage (Venom Choose File preserved intact inside) */}
-          <div className="max-w-[780px] mx-auto relative">
-            <UniversalDropzone />
-          </div>
+          {/* Curved 8-Category Icon Arc with Angled 3–4 Word Hover Tooltips (Images 3, 4 & 5) */}
+          <div className="max-w-[960px] mx-auto pt-3">
+            <div className="relative rounded-t-[28px] sm:rounded-t-[9999px] border-t border-x border-[var(--line-soft)] bg-[#e7e2d3]/70 dark:bg-[#1f2422]/75 px-4 sm:px-10 pt-10 pb-7">
+              <div className="grid grid-cols-4 sm:flex sm:flex-nowrap items-end justify-center gap-x-3 gap-y-6 sm:gap-5 md:gap-7">
+                {HERO_ARC_CONFIG.map((item) => {
+                  const cat = CATEGORIES.find((c) => c.id === item.id);
+                  if (!cat) return null;
+                  const catShort =
+                    (t.categories as Record<string, string>)[`${cat.id}_short`] ??
+                    cat.shortName;
+                  const tooltipText = t.homepage[item.tipKey];
 
-          {/* Playful Retro-Digital Handcrafted Icon Arc (Inspired by Notype Screenshot) */}
-          <div className="max-w-[780px] mx-auto pt-2">
-            <div className="rounded-[48px] border border-[var(--edge)] bg-[var(--paper-2)]/75 px-4 sm:px-8 py-5 flex flex-wrap items-center justify-center gap-3 sm:gap-5">
-              {HERO_ARC_CATEGORIES.map((catId, idx) => {
-                const cat = CATEGORIES.find((c) => c.id === catId);
-                if (!cat) return null;
-                const catShort =
-                  (t.categories as Record<string, string>)[`${cat.id}_short`] ??
-                  cat.shortName;
-                const tilts = [
-                  "-rotate-6",
-                  "-rotate-3",
-                  "rotate-2",
-                  "-rotate-2",
-                  "rotate-3",
-                  "-rotate-3",
-                  "rotate-6",
-                  "-rotate-2",
-                ];
-                return (
-                  <Link
-                    key={cat.id}
-                    href={lp(`/${cat.id}/`)}
-                    title={catShort}
-                    className="group flex flex-col items-center gap-1.5"
-                  >
-                    <CategoryIcon
-                      category={cat.id}
-                      size="lg"
-                      variant={idx % 2 === 0 ? "solid" : "stamp"}
-                      className={`${tilts[idx % tilts.length]} transition-transform duration-200 group-hover:rotate-0 group-hover:-translate-y-0.5`}
-                    />
-                    <span className="text-[11px] font-semibold text-[var(--ink-3)] group-hover:text-[var(--primary)]">
-                      {catShort}
-                    </span>
-                  </Link>
-                );
-              })}
+                  return (
+                    <Link
+                      key={cat.id}
+                      href={lp(`/${cat.id}/`)}
+                      className={`group relative flex flex-col items-center gap-2 focus:outline-none ${item.offsetClass}`}
+                    >
+                      {/* Angled Dark Pill Tooltip (3–4 words, Image 3) */}
+                      <span
+                        className={`pointer-events-none hidden sm:inline-block absolute -top-11 z-20 px-3 py-1 rounded-full bg-[#2a2825] text-[#efeadf] text-[11px] font-semibold whitespace-nowrap shadow-md opacity-0 scale-95 translate-y-1.5 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:scale-100 group-focus-visible:translate-y-0 ${item.tipTiltClass} arc-icon-spring`}
+                      >
+                        {tooltipText}
+                      </span>
+
+                      <CategoryIcon
+                        category={cat.id}
+                        size="xl"
+                        variant={item.variant}
+                        className={`${item.tiltClass} arc-icon-spring group-hover:-translate-y-2.5 group-hover:scale-110 group-hover:rotate-0 group-focus-visible:-translate-y-2.5 group-focus-visible:scale-110 group-focus-visible:rotate-0`}
+                      />
+                      <span className="text-[11px] font-semibold text-[var(--ink-3)] group-hover:text-[var(--primary)] transition-colors">
+                        {catShort}
+                      </span>
+                    </Link>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </section>
@@ -395,7 +568,7 @@ export default function HomePage() {
         </section>
 
         {/* Popular Tools (Most Used) */}
-        <section className="space-y-4">
+        <section className="space-y-4 below-fold-band">
           <div className="flex items-baseline justify-between border-b border-[var(--edge)] pb-2.5">
             <h2 className="headline-editorial text-[26px] sm:text-[30px]">
               {t.homepage.popularTools}
@@ -437,7 +610,7 @@ export default function HomePage() {
         </section>
 
         {/* Common Tasks */}
-        <section className="space-y-3">
+        <section className="space-y-3 below-fold-band">
           <h2 className="headline-editorial text-[24px]">{t.homepage.commonTasks}</h2>
           <div className="flex flex-wrap gap-2">
             {commonTasks.map((tool) =>
@@ -456,7 +629,7 @@ export default function HomePage() {
         </section>
 
         {/* Browse by Category */}
-        <section className="space-y-4">
+        <section className="space-y-4 below-fold-band">
           <div className="flex items-baseline justify-between border-b border-[var(--edge)] pb-2.5">
             <h2 className="headline-editorial text-[26px] sm:text-[30px]">
               {t.homepage.browseByCategory}
@@ -513,7 +686,7 @@ export default function HomePage() {
               <section
                 key={cat.id}
                 data-cat={cat.id}
-                className="space-y-5 pt-8 border-t border-[var(--edge)]"
+                className="space-y-5 pt-8 border-t border-[var(--edge)] below-fold-band"
               >
                 <div className="flex flex-wrap items-end justify-between gap-4">
                   <div className="space-y-1.5">
@@ -626,10 +799,11 @@ export default function HomePage() {
           })}
         </div>
 
-        {/* Privacy Editorial Manifesto Block */}
+        {/* Privacy Editorial Manifesto Block (Target for "See how it works") */}
         <section
+          id="privacy-manifesto"
           data-cat="security"
-          className="nb-card overflow-hidden grid grid-cols-1 lg:grid-cols-2"
+          className="nb-card overflow-hidden grid grid-cols-1 lg:grid-cols-2 scroll-mt-24 below-fold-band"
         >
           <div className="bg-[var(--primary)] text-[#efeadf] p-6 sm:p-8 flex flex-col justify-between gap-6 border-b lg:border-b-0 lg:border-e border-[var(--edge)]">
             <div className="space-y-4">

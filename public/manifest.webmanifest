@@ -1,34 +1,34 @@
 {
-  "name": "DROP — Local-First Browser Tools",
+  "name": "DROP — 548+ Local Browser Tools",
   "short_name": "DROP",
-  "description": "548 free local-first tools for images, PDFs, data, code, audio, video and files. Processed directly in your browser.",
+  "description": "548+ free local-first tools for images, PDFs, data, code, audio, video and files. Processed directly in your browser.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FAF7F0",
-  "theme_color": "#FFE66D",
+  "background_color": "#efeadf",
+  "theme_color": "#efeadf",
   "icons": [
     {
-      "src": "/favicon-16x16.png",
+      "src": "/favicon-16x16.png?v=3",
       "sizes": "16x16",
       "type": "image/png"
     },
     {
-      "src": "/favicon-32x32.png",
+      "src": "/favicon-32x32.png?v=3",
       "sizes": "32x32",
       "type": "image/png"
     },
     {
-      "src": "/favicon-48x48.png",
+      "src": "/favicon-48x48.png?v=3",
       "sizes": "48x48",
       "type": "image/png"
     },
     {
-      "src": "/icons/icon-192x192.png",
+      "src": "/icons/icon-192x192.png?v=3",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/icons/icon-512x512.png",
+      "src": "/icons/icon-512x512.png?v=3",
       "sizes": "512x512",
       "type": "image/png"
     }

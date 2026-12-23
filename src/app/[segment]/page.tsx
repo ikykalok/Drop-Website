@@ -25,7 +25,9 @@ export async function generateMetadata({
   if (isNonEnLocale(segment)) {
     const bundle = await loadLocaleBundle(segment);
     return {
-      title: `${bundle.common.brand} — ${bundle.common.freeToolsBadge}`,
+      title: {
+        absolute: `${bundle.common.brand} — ${bundle.common.freeToolsBadge}`,
+      },
       description: bundle.homepage.heroLeadDesc,
       alternates: buildAlternates("/", segment),
     };
@@ -34,13 +36,15 @@ export async function generateMetadata({
   const category = getCategoryById(segment);
   if (category) {
     return {
-      title: `${category.name} — Drop`,
+      title: {
+        absolute: `${category.name} — Local & Free | DROP`,
+      },
       description: `${category.description}. 100% browser-local tools.`,
       alternates: buildAlternates(`/${category.id}/`, "en"),
     };
   }
 
-  return { title: "Not found — Drop" };
+  return { title: "Not Found" };
 }
 
 export default async function SegmentPage({

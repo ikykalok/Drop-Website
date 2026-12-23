@@ -23,7 +23,9 @@ export async function generateMetadata({
 
   const bundle = await loadLocaleBundle(segment);
   return {
-    title: `${tool.name} — ${bundle.common.brand}`,
+    title: {
+      absolute: `${tool.name} — ${bundle.common.brand}`,
+    },
     description: `${tool.description}. ${bundle.tools.runsInBrowser}`,
     alternates: buildAlternates(`/tools/${tool.slug}/`, segment),
   };

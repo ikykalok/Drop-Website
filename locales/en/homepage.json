@@ -38,7 +38,17 @@
   "noCloudAiDesc": "No external processing services, ever.",
   "worksOffline": "Works offline",
   "worksOfflineDesc": "Once loaded, the tools keep working without a connection.",
-  "howItWorks": "How it works",
+  "howItWorks": "See how it works",
+  "downloadFreeAndroid": "Download free for Android",
+  "androidComingSoon": "Android APK coming soon — check the Download Center for updates.",
+  "arcImagesTip": "Edit & compress photos",
+  "arcPdfTip": "Merge, sign & edit",
+  "arcDataTip": "Clean CSV & JSON",
+  "arcDeveloperTip": "Format & decode code",
+  "arcTextTip": "Count & clean text",
+  "arcFilesTip": "Inspect & zip files",
+  "arcSecurityTip": "Passwords & EXIF wipe",
+  "arcMediaTip": "Trim audio & video",
   "allSecurityTools": "All 36 security tools",
   "indexedDbStorage": "IndexedDB local storage"
 }
