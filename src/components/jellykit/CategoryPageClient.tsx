@@ -91,11 +91,11 @@ export function CategoryPageClient({
         data-cat={category.id}
         className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8"
       >
-        {/* Minimalist Category Header */}
-        <div className="nb-card bg-[var(--surface-2)] p-6 sm:p-8 flex flex-wrap items-end justify-between gap-5">
+        {/* Editorial Category Header */}
+        <div className="relative overflow-hidden rounded-[24px] border border-[var(--edge)] bg-[var(--surface-2)] p-6 sm:p-8 flex flex-wrap items-end justify-between gap-5 shadow-[var(--sh-sm)]">
           <div className="space-y-2.5">
             <div className="flex items-center gap-2 text-[12px] font-medium">
-              <span className="px-2 py-0.5 rounded-[5px] border border-[var(--edge)] bg-[var(--surface)] text-[var(--primary)] font-mono tabular-nums">
+              <span className="px-2.5 py-0.5 rounded-full border border-[var(--edge)] bg-[var(--surface)] text-[var(--primary)] font-mono tabular-nums">
                 {category.num}
               </span>
               <span className="text-[var(--ink-2)]">{catShort}</span>
@@ -106,7 +106,7 @@ export function CategoryPageClient({
                 })}
               </span>
             </div>
-            <h1 className="headline-editorial text-[32px] sm:text-[40px] text-[var(--ink)]">
+            <h1 className="display-editorial text-[36px] sm:text-[46px] text-[var(--ink)]">
               {catName}
             </h1>
             <p className="text-[14.5px] text-[var(--ink-2)] max-w-[560px]">
@@ -117,20 +117,20 @@ export function CategoryPageClient({
           {category.id !== "career" && (
             <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
               <div className="w-full sm:w-[250px] relative">
-                <Search className="w-4 h-4 text-[var(--ink-3)] absolute start-3 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-[var(--ink-3)] absolute start-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={filter}
                   onChange={(e) => setFilter(e.target.value)}
                   placeholder={t.tools.filterTools}
-                  className="w-full h-10 ps-9 pe-3 rounded-[10px] border border-[var(--edge-strong)] bg-[var(--surface)] text-[13px] text-[var(--ink)] outline-none focus:border-[var(--primary)]"
+                  className="w-full h-10 ps-10 pe-4 rounded-full border border-[var(--edge-strong)] bg-[var(--surface)] text-[13px] text-[var(--ink)] outline-none focus:border-[var(--primary)]"
                 />
               </div>
               <select
                 aria-label={t.tools.sortPopular}
                 value={sort}
                 onChange={(e) => setSort(e.target.value as SortMode)}
-                className="h-10 px-3 rounded-[10px] border border-[var(--edge-strong)] bg-[var(--surface)] text-[12.5px] font-medium text-[var(--ink)] outline-none focus:border-[var(--primary)] cursor-pointer"
+                className="h-10 px-4 rounded-full border border-[var(--edge-strong)] bg-[var(--surface)] text-[12.5px] font-medium text-[var(--ink)] outline-none focus:border-[var(--primary)] cursor-pointer"
               >
                 <option value="default">{t.tools.sortPopular}</option>
                 <option value="az">{t.tools.sortAZ}</option>

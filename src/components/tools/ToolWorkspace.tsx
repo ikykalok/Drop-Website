@@ -109,7 +109,7 @@ export function ToolWorkspace({ tool }: { tool: ToolItem }) {
             className={cn(
               "p-1.5 rounded-[8px] border border-[var(--edge)]",
               isFav
-                ? "bg-[var(--primary)] text-[#ffffff] border-[var(--primary)]"
+                ? "bg-[var(--primary)] text-[var(--accent-fg)] border-[var(--primary)]"
                 : "text-[var(--ink-3)] bg-[var(--surface)]"
             )}
           >

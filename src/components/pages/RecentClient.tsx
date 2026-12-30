@@ -36,7 +36,7 @@ export default function RecentClient() {
     >
       <div className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
         <div className="space-y-1.5 border-b border-[var(--edge)] pb-6">
-          <h1 className="headline-editorial text-[32px] sm:text-[40px] text-[var(--ink)]">{t.navigation.recent}</h1>
+          <h1 className="display-editorial text-[36px] sm:text-[44px] text-[var(--ink)]">{t.navigation.recent}</h1>
           <p className="text-[14px] text-[var(--ink-2)]">
             {t.homepage.recentFilesDesc}
           </p>

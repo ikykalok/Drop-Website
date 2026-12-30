@@ -113,7 +113,7 @@ export function CommandPalette() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/55 backdrop-blur-sm pt-[12vh] px-4 animate-fade-in"
+      className="fixed inset-0 z-[130] flex items-start justify-center bg-black/55 backdrop-blur-sm pt-[12vh] px-4 animate-fade-in"
       onClick={() => setSearchOpen(false)}
     >
       <div

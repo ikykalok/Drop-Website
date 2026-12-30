@@ -23,7 +23,11 @@ const FORMAT_CHIPS = [
   "Font",
 ];
 
-export function UniversalDropzone() {
+export function UniversalDropzone({
+  compact = false,
+}: {
+  compact?: boolean;
+}) {
   const { locale, t, setPendingFile, addRecentFile } = useApp();
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -129,6 +133,11 @@ export function UniversalDropzone() {
     const onPaste = (e: ClipboardEvent) => {
       const tag = (e.target as HTMLElement)?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA") return;
+      if (typeof window !== "undefined") {
+        const heroInView = (window.scrollY || 0) < window.innerHeight * 0.45;
+        if (compact && !heroInView) return;
+        if (!compact && heroInView && document.querySelector(".zk-hero")) return;
+      }
       const file = e.clipboardData?.files?.[0];
       if (file) {
         e.preventDefault();
@@ -147,7 +156,7 @@ export function UniversalDropzone() {
     };
     window.addEventListener("paste", onPaste);
     return () => window.removeEventListener("paste", onPaste);
-  }, [handleFile]);
+  }, [handleFile, compact]);
 
   useEffect(() => {
     if (!detected) return;
@@ -182,7 +191,7 @@ export function UniversalDropzone() {
       className={
         detected
           ? "nb-card shadow-[var(--sh-lg)] overflow-hidden"
-          : "dropzone p-6 overflow-visible"
+          : `dropzone ${compact ? "p-5" : "p-6"} overflow-visible`
       }
     >
       <input
@@ -209,7 +218,7 @@ export function UniversalDropzone() {
           </div>
 
           <div className="mt-4">
-            <h2 className="headline-editorial text-[22px] sm:text-[24px] text-[var(--ink)]">
+            <h2 className="display-editorial text-[26px] sm:text-[30px] text-[var(--ink)]">
               {t.homepage.dropAnything}
             </h2>
             <p className="mt-1 text-[13.5px] text-[var(--ink-2)]">
@@ -226,7 +235,7 @@ export function UniversalDropzone() {
               <span
                 key={chip}
                 role="listitem"
-                className="px-2 py-0.5 rounded-[6px] border border-[var(--edge)] bg-[var(--surface-2)] font-mono text-[11px] font-medium text-[var(--ink-2)]"
+                className="px-2.5 py-0.5 rounded-full border border-[var(--edge)] bg-[var(--surface-2)] font-mono text-[11px] font-medium text-[var(--ink-2)]"
               >
                 {chip}
               </span>
@@ -246,7 +255,7 @@ export function UniversalDropzone() {
             <button
               type="button"
               onClick={handlePasteAction}
-              className="h-10 px-3.5 rounded-[10px] btn-editorial-secondary text-[13px] inline-flex items-center gap-2 cursor-pointer shrink-0"
+              className="h-10 px-4 rounded-full btn-editorial-secondary text-[13px] inline-flex items-center gap-2 cursor-pointer shrink-0"
             >
               <ClipboardPaste className="w-4 h-4 text-[var(--ink-2)]" strokeWidth={1.75} />
               <span>{t.homepage.paste}</span>
@@ -266,14 +275,14 @@ export function UniversalDropzone() {
           {/* Left Column: Detected File Info */}
           <div className="flex flex-col gap-3 border-b border-[var(--edge)] p-5 md:border-e md:border-b-0 bg-[var(--surface-2)]">
             <div className="flex items-center gap-2">
-              <span className="rounded-[6px] border border-[var(--primary)]/30 bg-[var(--primary)]/10 px-2.5 py-0.5 text-[11px] font-medium text-[var(--primary)]">
+              <span className="rounded-full border border-[var(--primary)]/35 bg-[var(--primary)]/12 px-2.5 py-0.5 text-[11px] font-mono font-medium text-[var(--primary)]">
                 {detected.result.badge}
               </span>
               <button
                 type="button"
                 onClick={clearDetected}
                 aria-label="Clear and drop something else"
-                className="ms-auto rounded-[8px] border border-[var(--edge)] bg-[var(--surface)] p-1.5 hover:bg-[var(--danger-soft)] hover:text-[var(--danger)] cursor-pointer transition-colors"
+                className="ms-auto rounded-full border border-[var(--edge)] bg-[var(--surface)] p-1.5 hover:bg-[var(--danger-soft)] hover:text-[var(--danger)] cursor-pointer transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -283,7 +292,7 @@ export function UniversalDropzone() {
               <img
                 src={detected.previewUrl}
                 alt=""
-                className="checker h-40 w-full rounded-[10px] border border-[var(--edge)] object-cover"
+                className="checker h-40 w-full rounded-[14px] border border-[var(--edge)] object-cover"
               />
             )}
 
@@ -319,8 +328,8 @@ export function UniversalDropzone() {
                   onClick={() => openTool(rec.tool.slug)}
                   className={
                     isPrimary
-                      ? "flex items-center gap-3 w-full px-3.5 py-2.5 rounded-[10px] bg-[var(--primary)] text-[#ffffff] text-start transition-opacity hover:opacity-92 cursor-pointer"
-                      : "flex items-center gap-3 w-full px-3.5 py-2 rounded-[10px] border border-[var(--edge)] bg-[var(--surface-2)] text-[var(--ink)] text-start transition-colors hover:bg-[var(--surface-3)] hover:border-[var(--edge-strong)] cursor-pointer"
+                      ? "flex items-center gap-3 w-full px-3.5 py-2.5 rounded-[14px] bg-[var(--primary)] text-[var(--accent-fg)] text-start transition-opacity hover:opacity-92 cursor-pointer"
+                      : "flex items-center gap-3 w-full px-3.5 py-2 rounded-[14px] border border-[var(--edge)] bg-[var(--surface-2)] text-[var(--ink)] text-start transition-colors hover:bg-[var(--surface-3)] hover:border-[var(--edge-strong)] cursor-pointer"
                   }
                 >
                   <ToolIcon
@@ -335,7 +344,7 @@ export function UniversalDropzone() {
                     <div
                       className={
                         isPrimary
-                          ? "text-xs text-[#ffffff]/80 font-normal truncate"
+                          ? "text-xs opacity-80 font-normal truncate"
                           : "text-xs text-[var(--ink-3)] truncate"
                       }
                     >
@@ -345,7 +354,7 @@ export function UniversalDropzone() {
                   {isPrimary ? (
                     <span
                       aria-label="Enter"
-                      className="max-md:hidden shrink-0 px-2 py-0.5 rounded-[5px] bg-[#ffffff]/15 text-[#ffffff] border border-[#ffffff]/25 font-mono text-[11px] font-medium"
+                      className="max-md:hidden shrink-0 px-2 py-0.5 rounded-[6px] bg-black/15 dark:bg-black/20 font-mono text-[11px] font-medium"
                     >
                       Enter
                     </span>

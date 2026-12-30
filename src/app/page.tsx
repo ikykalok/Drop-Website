@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -30,8 +30,9 @@ import { formatNumberLocale, formatTemplate, localizePath } from "@/lib/i18n";
 import { formatBytes } from "@/lib/storage";
 import { useApp } from "@/components/jellykit/AppContext";
 import { AppShell, SOCIAL_LINKS } from "@/components/jellykit/AppShell";
-import { CategoryIcon, DropLogo } from "@/components/jellykit/CategoryIcon";
+import { CategoryIcon } from "@/components/jellykit/CategoryIcon";
 import { FeaturedPreview } from "@/components/jellykit/FeaturedPreview";
+import { SkyHero } from "@/components/jellykit/SkyHero";
 import { ToolIcon } from "@/components/jellykit/ToolIcon";
 import { UniversalDropzone } from "@/components/jellykit/UniversalDropzone";
 
@@ -89,6 +90,7 @@ function AndroidRobotIcon({ className }: { className?: string }) {
 export default function HomePage() {
   const { locale, t, favorites, recentFiles, recentTools, showToast } = useApp();
   const router = useRouter();
+  const dropSectionRef = useRef<HTMLDivElement>(null);
   const [downloadingApk, setDownloadingApk] = useState(false);
 
   const lp = (path: string) => localizePath(path, locale);
@@ -103,6 +105,10 @@ export default function HomePage() {
 
   const showcaseCategories = CATEGORIES.filter((c) => c.id !== "career");
   const privacyTools = getToolsByCategory("security").slice(0, 8);
+
+  const scrollToDropZone = () => {
+    dropSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   const handleDirectAndroidDownload = async () => {
     if (downloadingApk) return;
@@ -137,35 +143,64 @@ export default function HomePage() {
   };
 
   return (
-    <AppShell>
-      <div className="hero-ambient">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-16 space-y-16">
-          {/* Flagship Minimalist Split Hero */}
+    <AppShell isHeroPage>
+      {/* 1. Sticky Sky / Sun / Moon / Starfield Hero */}
+      <SkyHero onScrollToDrop={scrollToDropZone} />
+
+      {/* 2. Rising Cloud & Cream/Night Content Curtain */}
+      <div
+        ref={dropSectionRef}
+        id="drop-zone"
+        data-nav="light"
+        className="zk-curtain pt-[110px] sm:pt-[150px] lg:pt-[180px] pb-16 scroll-mt-0"
+      >
+        {/* Illustrated Foreground Cloud Bank + Dashed Horizon Trail */}
+        <div className="zk-sky-band" aria-hidden="true">
+          <svg
+            viewBox="0 0 1440 471"
+            fill="none"
+            className="w-full h-full overflow-visible"
+            preserveAspectRatio="none"
+          >
+            <path
+              d="M 185 110 C 122 185 84 298 62 435"
+              stroke="var(--trail-stroke)"
+              strokeWidth="1.6"
+              strokeDasharray="10 6"
+              strokeLinecap="round"
+              opacity="0.72"
+            />
+          </svg>
+        </div>
+
+        <div className="relative z-[2] max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+          {/* Top Rising Stage: Editorial Statement + Universal File Drop Card */}
           <section className="space-y-10">
-            <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-8 items-center">
-              {/* Left Column: Clean Typography & Direct Actions */}
+            <div className="grid grid-cols-1 lg:grid-cols-[1.08fr_0.92fr] gap-10 lg:gap-10 items-center">
+              {/* Left Column: Editorial Intro & Quick CTAs */}
               <div className="flex flex-col items-start text-start space-y-6">
-                <div className="inline-flex items-center gap-2.5 px-3 py-1 rounded-[8px] glass-pill text-[12px] font-medium text-[var(--ink-2)]">
-                  <DropLogo size={16} />
-                  <span>{t.homepage.heroEyebrow}</span>
+                <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-[var(--edge-strong)] bg-[var(--surface)] text-[12px] font-medium text-[var(--ink-2)] shadow-[var(--sh-sm)]">
+                  <span className="w-2 h-2 rounded-full bg-[var(--c-gold)] shrink-0" />
+                  <span className="font-mono uppercase tracking-[0.06em]">
+                    {t.homepage.heroEyebrow}
+                  </span>
                   <span className="text-[var(--ink-4)]">·</span>
                   <span className="font-mono text-[var(--primary)] tabular-nums">
                     {t.common.freeToolsBadge}
                   </span>
                 </div>
 
-                <div className="space-y-3">
-                  <h1 className="display text-[40px] sm:text-[54px] xl:text-[62px] text-[var(--ink)]">
-                    <span className="block">{t.homepage.heroTitle1.replace(/\.$/, "")}</span>
-                    <span className="block text-[var(--ink-2)]">
-                      {t.homepage.heroTitle2.replace(/\.$/, "")}{" "}
-                      <span className="text-[var(--primary)]">
-                        {t.homepage.heroHighlight} {t.homepage.heroBrowser.replace(/\.$/, "")}
-                      </span>
+                <div className="space-y-3.5">
+                  <h2 className="display-editorial text-[36px] sm:text-[48px] xl:text-[54px] text-[var(--ink)]">
+                    {t.homepage.heroTitle1.replace(/\.$/, "")}{" "}
+                    {t.homepage.heroTitle2.replace(/\.$/, "")},{" "}
+                    <span className="text-[var(--primary)]">
+                      {t.homepage.heroHighlight}{" "}
+                      {t.homepage.heroBrowser.replace(/\.$/, "")}.
                     </span>
-                  </h1>
+                  </h2>
 
-                  <p className="text-[16px] sm:text-[17px] text-[var(--ink-2)] max-w-[540px] leading-relaxed">
+                  <p className="font-[family-name:var(--font-body)] font-light text-[16px] sm:text-[18px] text-[var(--ink-2)] max-w-[540px] leading-relaxed">
                     <span className="text-[var(--ink)] font-medium">
                       {t.homepage.heroLead}
                     </span>{" "}
@@ -173,13 +208,13 @@ export default function HomePage() {
                   </p>
                 </div>
 
-                {/* CTA Row */}
+                {/* Action Row (Android Direct APK, Buy Me a Coffee, Privacy) */}
                 <div className="flex flex-wrap items-center gap-3">
                   <button
                     type="button"
                     onClick={handleDirectAndroidDownload}
                     disabled={downloadingApk}
-                    className="h-11 px-5 rounded-[10px] btn-editorial-primary text-[13.5px] inline-flex items-center gap-2 cursor-pointer disabled:opacity-70"
+                    className="h-11 px-5 btn-editorial-primary text-[13.5px] inline-flex items-center gap-2 cursor-pointer disabled:opacity-70"
                   >
                     <AndroidRobotIcon className="w-4 h-4 shrink-0" />
                     <span>{t.homepage.downloadFreeAndroid}</span>
@@ -189,7 +224,7 @@ export default function HomePage() {
                     href={SOCIAL_LINKS.coffee}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="h-11 px-4 rounded-[10px] btn-editorial-secondary text-[13.5px] inline-flex items-center gap-2"
+                    className="h-11 px-4 btn-editorial-secondary text-[13.5px] inline-flex items-center gap-2"
                   >
                     <Coffee className="w-4 h-4 text-[var(--primary)]" strokeWidth={1.75} />
                     <span>{t.navigation.buyMeCoffee}</span>
@@ -197,26 +232,26 @@ export default function HomePage() {
 
                   <a
                     href="#privacy-manifesto"
-                    className="px-2.5 py-2 btn-editorial-tertiary text-[13.5px]"
+                    className="px-3 py-2 btn-editorial-tertiary text-[13.5px]"
                   >
                     {t.homepage.howItWorks}
                   </a>
                 </div>
 
-                <p className="text-[12.5px] text-[var(--ink-3)] max-w-[520px] leading-relaxed">
+                <p className="text-[13px] text-[var(--ink-3)] max-w-[520px] leading-relaxed">
                   {t.homepage.heroSub}
                 </p>
               </div>
 
-              {/* Right Column: Sleek Compact Universal Drop Card (Untouched Venom Button Inside) */}
-              <div className="w-full max-w-[440px] mx-auto lg:ms-auto overflow-visible">
+              {/* Right Column: Universal File Drop Card (Untouched Venom Button Inside) */}
+              <div className="w-full max-w-[460px] mx-auto lg:ms-auto overflow-visible">
                 <UniversalDropzone />
               </div>
             </div>
 
-            {/* Clean Category Dock */}
+            {/* Category Dock */}
             <div className="pt-2">
-              <div className="rounded-[16px] border border-[var(--edge)] bg-[var(--surface)]/70 backdrop-blur-sm p-3 sm:p-4">
+              <div className="rounded-[24px] border border-[var(--edge)] bg-[var(--surface)]/85 backdrop-blur-md p-3 sm:p-4 shadow-[var(--sh-sm)]">
                 <div className="grid grid-cols-4 sm:grid-cols-8 gap-2">
                   {HERO_DOCK_CATEGORIES.map((item) => {
                     const cat = CATEGORIES.find((c) => c.id === item.id);
@@ -232,9 +267,9 @@ export default function HomePage() {
                         href={lp(`/${cat.id}/`)}
                         data-cat={cat.id}
                         title={tooltipText}
-                        className="group relative flex flex-col items-center gap-2 py-2.5 px-2 rounded-[12px] border border-transparent hover:border-[var(--edge)] hover:bg-[var(--surface-2)] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)]"
+                        className="group relative flex flex-col items-center gap-2 py-2.5 px-2 rounded-[14px] border border-transparent hover:border-[var(--edge)] hover:bg-[var(--surface-2)] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)]"
                       >
-                        <span className="pointer-events-none hidden lg:inline-block absolute -top-9 z-20 px-2.5 py-1 rounded-[7px] glass-pill text-[var(--ink)] text-[11px] font-medium whitespace-nowrap opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-[opacity,transform] duration-150">
+                        <span className="pointer-events-none hidden lg:inline-block absolute -top-9 z-20 px-2.5 py-1 rounded-full glass-pill text-[var(--ink)] text-[11px] font-medium whitespace-nowrap opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-[opacity,transform] duration-150">
                           {tooltipText}
                         </span>
                         <CategoryIcon category={cat.id} size="md" />
@@ -249,10 +284,10 @@ export default function HomePage() {
             </div>
           </section>
 
-          {/* Quick Actions */}
+          {/* Quick Actions (01) */}
           <section className="space-y-4">
             <div className="flex items-baseline justify-between border-b border-[var(--edge)] pb-3">
-              <h2 className="headline-editorial text-[22px] sm:text-[26px] text-[var(--ink)]">
+              <h2 className="headline-editorial text-[24px] sm:text-[28px] text-[var(--ink)]">
                 {t.homepage.quickActions}
               </h2>
               <span className="font-mono text-[12px] text-[var(--ink-3)] tabular-nums">
@@ -265,7 +300,7 @@ export default function HomePage() {
                   <Link
                     key={tool.slug}
                     href={lp(`/tools/${tool.slug}/`)}
-                    className="group flex items-center gap-3 p-3 nb-card nb-card-hover min-w-0"
+                    className="group flex items-center gap-3 p-3.5 nb-card nb-card-hover min-w-0"
                   >
                     <ToolIcon
                       slug={tool.slug}
@@ -302,7 +337,7 @@ export default function HomePage() {
                     <Link
                       key={tool.slug}
                       href={lp(`/tools/${tool.slug}/`)}
-                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[10px] border border-[var(--edge)] bg-[var(--surface)] hover:border-[var(--edge-strong)] hover:bg-[var(--surface-2)] text-[12.5px] font-medium transition-colors"
+                      className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--edge)] bg-[var(--surface)] hover:border-[var(--edge-strong)] hover:bg-[var(--surface-2)] text-[12.5px] font-medium transition-colors"
                     >
                       <ToolIcon
                         slug={tool.slug}
@@ -317,7 +352,7 @@ export default function HomePage() {
             </section>
           )}
 
-          {/* Recent Files + Favorite Tools */}
+          {/* Recent Files + Pinned Favorites */}
           <section className="grid grid-cols-1 lg:grid-cols-[1.5fr_0.85fr] gap-6">
             <div className="space-y-3">
               <div className="flex items-center justify-between">
@@ -333,7 +368,7 @@ export default function HomePage() {
               </div>
 
               {recentFiles.length === 0 ? (
-                <div className="rounded-[16px] border border-dashed border-[var(--edge-strong)] bg-[var(--surface)] p-6 min-h-[168px] flex flex-col justify-center">
+                <div className="rounded-[20px] border border-dashed border-[var(--edge-strong)] bg-[var(--surface)] p-6 min-h-[168px] flex flex-col justify-center">
                   <div className="font-semibold text-[15px] text-[var(--ink)]">
                     {t.homepage.nothingHereYet}
                   </div>
@@ -353,7 +388,7 @@ export default function HomePage() {
                         <img
                           src={f.thumbnailDataUrl}
                           alt={f.name}
-                          className="w-10 h-10 rounded-[8px] object-cover border border-[var(--edge)]"
+                          className="w-10 h-10 rounded-[10px] object-cover border border-[var(--edge)]"
                         />
                       ) : (
                         <ToolIcon
@@ -392,7 +427,7 @@ export default function HomePage() {
 
               {favoriteTools.length === 0 ? (
                 <div className="nb-card p-6 min-h-[168px] flex flex-col justify-center">
-                  <div className="w-9 h-9 rounded-[9px] border border-[var(--edge)] bg-[var(--surface-2)] text-[var(--primary)] flex items-center justify-center mb-3">
+                  <div className="w-9 h-9 rounded-[10px] border border-[var(--edge)] bg-[var(--surface-2)] text-[var(--primary)] flex items-center justify-center mb-3">
                     <Star className="w-4 h-4" strokeWidth={1.75} />
                   </div>
                   <div className="font-semibold text-[15px]">
@@ -409,7 +444,7 @@ export default function HomePage() {
                       <Link
                         key={tItem.slug}
                         href={lp(`/tools/${tItem.slug}/`)}
-                        className="flex items-center gap-2.5 p-2 rounded-[9px] hover:bg-[var(--hover)] transition-colors"
+                        className="flex items-center gap-2.5 p-2 rounded-[10px] hover:bg-[var(--hover)] transition-colors"
                       >
                         <ToolIcon
                           slug={tItem.slug}
@@ -427,10 +462,10 @@ export default function HomePage() {
             </div>
           </section>
 
-          {/* Popular Tools (Most Used) */}
+          {/* Popular Tools (02 · Top 16) */}
           <section className="space-y-4 below-fold-band">
             <div className="flex items-baseline justify-between border-b border-[var(--edge)] pb-3">
-              <h2 className="headline-editorial text-[22px] sm:text-[26px]">
+              <h2 className="headline-editorial text-[24px] sm:text-[28px]">
                 {t.homepage.popularTools}
               </h2>
               <span className="text-[12px] font-mono text-[var(--ink-3)] tabular-nums">
@@ -484,7 +519,7 @@ export default function HomePage() {
                   <Link
                     key={tool.slug}
                     href={lp(`/tools/${tool.slug}/`)}
-                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[10px] border border-[var(--edge)] bg-[var(--surface)] hover:border-[var(--edge-strong)] hover:bg-[var(--surface-2)] text-[12.5px] font-medium transition-colors"
+                    className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--edge)] bg-[var(--surface)] hover:border-[var(--edge-strong)] hover:bg-[var(--surface-2)] text-[12.5px] font-medium transition-colors"
                   >
                     <ToolIcon
                       slug={tool.slug}
@@ -498,10 +533,10 @@ export default function HomePage() {
             </div>
           </section>
 
-          {/* Browse by Category */}
+          {/* Browse by Category (03) */}
           <section className="space-y-4 below-fold-band">
             <div className="flex items-baseline justify-between border-b border-[var(--edge)] pb-3">
-              <h2 className="headline-editorial text-[22px] sm:text-[26px]">
+              <h2 className="headline-editorial text-[24px] sm:text-[28px]">
                 {t.homepage.browseByCategory}
               </h2>
               <span className="font-mono text-[12px] text-[var(--ink-3)] tabular-nums">
@@ -565,12 +600,12 @@ export default function HomePage() {
                   <div className="flex flex-wrap items-end justify-between gap-4">
                     <div className="space-y-1.5">
                       <div className="flex items-center gap-2 text-[12px] font-medium">
-                        <span className="px-2 py-0.5 rounded-[5px] border border-[var(--edge)] bg-[var(--surface-2)] text-[var(--primary)] font-mono tabular-nums">
+                        <span className="px-2.5 py-0.5 rounded-full border border-[var(--edge)] bg-[var(--surface-2)] text-[var(--primary)] font-mono tabular-nums">
                           {cat.num}
                         </span>
                         <span className="text-[var(--ink-3)]">{catShort}</span>
                       </div>
-                      <h2 className="headline-editorial text-[24px] sm:text-[28px] text-[var(--ink)]">
+                      <h2 className="display-editorial text-[28px] sm:text-[34px] text-[var(--ink)]">
                         {catName}
                       </h2>
                       <p className="text-[14px] text-[var(--ink-2)]">
@@ -590,7 +625,7 @@ export default function HomePage() {
                           {t.navigation.tools}
                         </div>
                       </div>
-                      <span className="w-9 h-9 rounded-[10px] border border-[var(--edge-strong)] bg-[var(--surface-2)] group-hover:bg-[var(--primary)] group-hover:border-[var(--primary)] group-hover:text-white flex items-center justify-center transition-colors">
+                      <span className="w-10 h-10 rounded-full border border-[var(--edge-strong)] bg-[var(--surface)] group-hover:bg-[var(--primary)] group-hover:border-[var(--primary)] group-hover:text-[var(--accent-fg)] flex items-center justify-center transition-colors">
                         <ArrowRight className="w-4 h-4 rtl-flip" />
                       </span>
                     </Link>
@@ -607,7 +642,7 @@ export default function HomePage() {
                           <div className="min-h-[148px] bg-[var(--surface-2)] border-b border-[var(--edge)] px-5 py-5 flex flex-col justify-between stripes">
                             <div className="flex items-center justify-between text-[11px] font-medium text-[var(--ink-3)] mb-3">
                               <span>{catShort}</span>
-                              <span className="px-2 py-0.5 rounded-[5px] bg-[var(--surface)] border border-[var(--edge)] text-[var(--primary)] font-mono">
+                              <span className="px-2.5 py-0.5 rounded-full bg-[var(--surface)] border border-[var(--edge)] text-[var(--primary)] font-mono">
                                 {t.homepage.featured}
                               </span>
                             </div>
@@ -681,7 +716,7 @@ export default function HomePage() {
             })}
           </div>
 
-          {/* Privacy Manifesto Block (Target for "See how it works") */}
+          {/* Local-First Privacy Showcase */}
           <section
             id="privacy-manifesto"
             data-cat="security"
@@ -690,13 +725,13 @@ export default function HomePage() {
             <div className="bg-[var(--surface-2)] p-6 sm:p-8 flex flex-col justify-between gap-6 border-b lg:border-b-0 lg:border-e border-[var(--edge)]">
               <div className="space-y-4">
                 <div className="inline-flex items-center gap-2 text-[12px] font-medium">
-                  <span className="px-2 py-0.5 rounded-[5px] border border-[var(--edge-strong)] bg-[var(--surface)] text-[var(--primary)] font-mono tabular-nums">
+                  <span className="px-2.5 py-0.5 rounded-full border border-[var(--edge-strong)] bg-[var(--surface)] text-[var(--primary)] font-mono tabular-nums">
                     12
                   </span>
                   <span className="text-[var(--ink-2)]">{t.homepage.privacyTag}</span>
                 </div>
 
-                <h2 className="headline-editorial text-[28px] sm:text-[36px] text-[var(--ink)]">
+                <h2 className="display-editorial text-[32px] sm:text-[40px] text-[var(--ink)]">
                   {t.homepage.privacyHeading1} {t.homepage.privacyHeading2}{" "}
                   <span className="text-[var(--primary)]">
                     {t.homepage.privacyHighlight}
@@ -738,7 +773,7 @@ export default function HomePage() {
               <div>
                 <Link
                   href={lp("/privacy/")}
-                  className="inline-flex items-center gap-2 h-10 px-4 rounded-[10px] btn-editorial-primary text-[13px]"
+                  className="inline-flex items-center gap-2 h-10 px-5 btn-editorial-primary text-[13px]"
                 >
                   <span>{t.homepage.howItWorks}</span>
                   <ArrowRight className="w-4 h-4 rtl-flip" />
@@ -756,7 +791,7 @@ export default function HomePage() {
                     <Link
                       key={tool.slug}
                       href={lp(`/tools/${tool.slug}/`)}
-                      className="flex items-center justify-between gap-3 py-2.5 hover:bg-[var(--surface-2)] dark:hover:bg-[var(--surface-3)] px-2 -mx-2 rounded-[8px] transition-colors"
+                      className="flex items-center justify-between gap-3 py-2.5 hover:bg-[var(--surface-2)] dark:hover:bg-[var(--surface-3)] px-2 -mx-2 rounded-[10px] transition-colors"
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <ToolIcon slug={tool.slug} category="security" size="sm" />

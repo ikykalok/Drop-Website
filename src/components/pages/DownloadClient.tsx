@@ -258,7 +258,7 @@ export function DownloadClient() {
             </span>
           </div>
 
-          <h1 className="headline-editorial text-[32px] sm:text-[42px] text-[var(--ink)]">
+          <h1 className="display-editorial text-[36px] sm:text-[48px] text-[var(--ink)]">
             Take DROP offline
           </h1>
           <p className="text-[15px] text-[var(--ink-2)] max-w-[640px] leading-relaxed">
@@ -277,7 +277,7 @@ export function DownloadClient() {
                   type="button"
                   onClick={() => setPlatform(p.id)}
                   className={cn(
-                    "h-10 px-4 rounded-[10px] border text-[13.5px] font-medium inline-flex items-center gap-2 cursor-pointer transition-colors",
+                    "h-10 px-4 rounded-full border text-[13.5px] font-medium inline-flex items-center gap-2 cursor-pointer transition-colors",
                     active
                       ? "bg-[var(--cta-bg)] text-[var(--cta-fg)] border-transparent"
                       : "bg-[var(--surface)] border-[var(--edge-strong)] text-[var(--ink-2)] hover:border-[var(--line-mid)] hover:text-[var(--ink)]"
@@ -454,7 +454,7 @@ export function DownloadClient() {
                 {[d.installStep1, d.installStep2, d.installStep3].map(
                   (step, idx) => (
                     <li key={idx} className="flex items-start gap-2.5">
-                      <span className="w-5 h-5 rounded-full border border-[var(--primary)] bg-[var(--primary)] text-[#ffffff] text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                      <span className="w-5 h-5 rounded-full border border-[var(--primary)] bg-[var(--primary)] text-[var(--accent-fg)] text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
                         {idx + 1}
                       </span>
                       <span className="leading-relaxed">{step}</span>

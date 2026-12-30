@@ -71,9 +71,11 @@ export function applyTheme(theme: ThemeMode): void {
       : theme;
   document.documentElement.setAttribute("data-theme", resolved);
   if (resolved === "dark") {
-    document.documentElement.classList.add("dark");
+    document.documentElement.classList.add("dark", "night");
+    document.body?.classList.add("night");
   } else {
-    document.documentElement.classList.remove("dark");
+    document.documentElement.classList.remove("dark", "night");
+    document.body?.classList.remove("night");
   }
 }
 

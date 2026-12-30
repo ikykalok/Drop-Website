@@ -47,7 +47,7 @@ export default function SettingsClient() {
     >
       <div className="max-w-[780px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         <div className="space-y-1.5 border-b border-[var(--edge)] pb-5">
-          <h1 className="headline-editorial text-[32px] sm:text-[40px] text-[var(--ink)]">{t.settings.title}</h1>
+          <h1 className="display-editorial text-[36px] sm:text-[46px] text-[var(--ink)]">{t.settings.title}</h1>
           <p className="text-[14px] text-[var(--ink-2)]">
             {t.settings.subtitle}
           </p>
@@ -75,9 +75,9 @@ export default function SettingsClient() {
                   type="button"
                   onClick={() => updateSettings({ theme: item.id })}
                   className={cn(
-                    "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[7px] text-[12.5px] font-medium cursor-pointer transition-colors",
+                    "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12.5px] font-medium cursor-pointer transition-colors",
                     settings.theme === item.id
-                      ? "bg-[var(--primary)] text-[#ffffff]"
+                      ? "bg-[var(--primary)] text-[var(--accent-fg)]"
                       : "text-[var(--ink-3)] hover:text-[var(--ink)]"
                   )}
                 >
@@ -122,9 +122,9 @@ export default function SettingsClient() {
                   updateSettings({ saveRecentFiles: !settings.saveRecentFiles })
                 }
                 className={cn(
-                  "px-3.5 py-1.5 rounded-[8px] border text-[12.5px] font-medium cursor-pointer transition-colors",
+                  "px-3.5 py-1.5 rounded-full border text-[12.5px] font-medium cursor-pointer transition-colors",
                   settings.saveRecentFiles
-                    ? "bg-[var(--primary)] text-[#ffffff] border-[var(--primary)]"
+                    ? "bg-[var(--primary)] text-[var(--accent-fg)] border-[var(--primary)]"
                     : "bg-[var(--paper-2)] text-[var(--ink-3)] border-[var(--edge)]"
                 )}
               >
@@ -161,9 +161,9 @@ export default function SettingsClient() {
                 updateSettings({ keepFileCopies: !settings.keepFileCopies })
               }
               className={cn(
-                "px-3.5 py-1.5 rounded-[8px] border text-[12.5px] font-medium cursor-pointer transition-colors",
+                "px-3.5 py-1.5 rounded-full border text-[12.5px] font-medium cursor-pointer transition-colors",
                 settings.keepFileCopies
-                  ? "bg-[var(--primary)] text-[#ffffff] border-[var(--primary)]"
+                  ? "bg-[var(--primary)] text-[var(--accent-fg)] border-[var(--primary)]"
                   : "bg-[var(--paper-2)] text-[var(--ink-3)] border-[var(--edge)]"
               )}
             >

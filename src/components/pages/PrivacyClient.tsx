@@ -86,7 +86,7 @@ export default function PrivacyClient() {
           <div className="text-[12px] font-mono font-medium text-[var(--primary)]">
             {t.common.brand} · {t.settings.privacyTitle}
           </div>
-          <h1 className="headline-editorial text-[32px] sm:text-[42px] leading-[1.15] text-[var(--ink)]">
+          <h1 className="display-editorial text-[36px] sm:text-[46px] leading-[1.12] text-[var(--ink)]">
             {t.settings.privacyHero1} {t.settings.privacyHero2}{" "}
             <span className="text-[var(--primary)]">
               {t.settings.privacyHeroMark}

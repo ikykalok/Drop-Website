@@ -4,19 +4,37 @@ import { Providers } from "@/components/jellykit/Providers";
 import { buildAlternates } from "@/lib/seo";
 import "./globals.css";
 
-const plusJakartaSans = localFont({
+const dmSerifDisplay = localFont({
   src: [
-    { path: "../fonts/plus-jakarta-sans-latin.woff2", weight: "400 700", style: "normal" },
-    { path: "../fonts/plus-jakarta-sans-latin-ext.woff2", weight: "400 700", style: "normal" },
+    { path: "../fonts/dm-serif-display-latin.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/dm-serif-display-latin-ext.woff2", weight: "400", style: "normal" },
   ],
-  variable: "--font-jakarta",
+  variable: "--font-display",
+  display: "swap",
+});
+
+const spaceGrotesk = localFont({
+  src: [
+    { path: "../fonts/space-grotesk-latin.woff2", weight: "300 700", style: "normal" },
+    { path: "../fonts/space-grotesk-latin-ext.woff2", weight: "300 700", style: "normal" },
+  ],
+  variable: "--font-grotesk",
+  display: "swap",
+});
+
+const interFont = localFont({
+  src: [
+    { path: "../fonts/inter-latin.woff2", weight: "300 700", style: "normal" },
+    { path: "../fonts/inter-latin-ext.woff2", weight: "300 700", style: "normal" },
+  ],
+  variable: "--font-inter",
   display: "swap",
 });
 
 const jetbrainsMono = localFont({
   src: [
-    { path: "../fonts/jetbrains-mono-latin.woff2", weight: "400 600", style: "normal" },
-    { path: "../fonts/jetbrains-mono-latin-ext.woff2", weight: "400 600", style: "normal" },
+    { path: "../fonts/jetbrains-mono-latin.woff2", weight: "400 700", style: "normal" },
+    { path: "../fonts/jetbrains-mono-latin-ext.woff2", weight: "400 700", style: "normal" },
   ],
   variable: "--font-jetbrains",
   display: "swap",
@@ -63,12 +81,12 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F8F9FB" },
-    { media: "(prefers-color-scheme: dark)", color: "#090B0E" },
+    { media: "(prefers-color-scheme: light)", color: "#71B7F4" },
+    { media: "(prefers-color-scheme: dark)", color: "#0A0A0F" },
   ],
 };
 
-const THEME_INIT_SCRIPT = `(function(){try{var raw=localStorage.getItem('drop_settings');var t=raw?JSON.parse(raw).theme:'light';if(t==='system'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}if(t!=='dark')t='light';var el=document.documentElement;el.setAttribute('data-theme',t);if(t==='dark'){el.classList.add('dark');}else{el.classList.remove('dark');}}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var raw=localStorage.getItem('drop_settings');var t=raw?JSON.parse(raw).theme:'light';if(t==='system'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}if(t!=='dark')t='light';var el=document.documentElement;el.setAttribute('data-theme',t);if(t==='dark'){el.classList.add('dark','night');}else{el.classList.remove('dark','night');}}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -80,13 +98,16 @@ export default function RootLayout({
       lang="en"
       data-theme="light"
       suppressHydrationWarning
-      className={`h-full ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+      className={`h-full ${dmSerifDisplay.variable} ${spaceGrotesk.variable} ${interFont.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <meta name="color-scheme" content="light dark" />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="min-h-full flex flex-col bg-[var(--paper)] text-[var(--ink)] antialiased">
+      <body
+        suppressHydrationWarning
+        className="min-h-full flex flex-col bg-[var(--paper)] text-[var(--ink)] antialiased"
+      >
         <Providers>{children}</Providers>
       </body>
     </html>

@@ -92,7 +92,7 @@ export function ToolDropzone({
         <Upload className="w-5 h-5" strokeWidth={1.75} />
       </div>
 
-      <h2 className="headline-editorial text-[24px] sm:text-[28px] text-[var(--ink)]">{title}</h2>
+      <h2 className="display-editorial text-[26px] sm:text-[32px] text-[var(--ink)]">{title}</h2>
       <p className="mt-1.5 text-[13.5px] text-[var(--ink-2)] max-w-[440px]">
         {subtitle}
       </p>
@@ -101,7 +101,7 @@ export function ToolDropzone({
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="h-10 px-5 rounded-[10px] btn-editorial-primary text-[13.5px] cursor-pointer"
+          className="h-10 px-5 btn-editorial-primary text-[13.5px] cursor-pointer"
         >
           {buttonLabel === "Choose files" ? t.tools.chooseFiles : buttonLabel}
         </button>

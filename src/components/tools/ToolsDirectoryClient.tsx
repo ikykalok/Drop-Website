@@ -51,12 +51,12 @@ export function ToolsDirectoryClient() {
       }
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-        <div className="nb-card bg-[var(--surface-2)] p-6 sm:p-8 flex flex-wrap items-end justify-between gap-5">
+        <div className="rounded-[24px] border border-[var(--edge)] bg-[var(--surface-2)] p-6 sm:p-8 flex flex-wrap items-end justify-between gap-5 shadow-[var(--sh-sm)]">
           <div className="space-y-2.5">
             <div className="text-[12px] font-mono font-medium text-[var(--primary)] tabular-nums">
               {formatNumberLocale(ALL_TOOLS.length, locale)} {t.navigation.tools} · 100% browser-local
             </div>
-            <h1 className="headline-editorial text-[32px] sm:text-[42px] text-[var(--ink)]">
+            <h1 className="display-editorial text-[36px] sm:text-[46px] text-[var(--ink)]">
               All browser tools
             </h1>
             <p className="text-[14.5px] text-[var(--ink-2)] max-w-[600px]">
@@ -65,14 +65,14 @@ export function ToolsDirectoryClient() {
           </div>
 
           <div className="w-full sm:w-[290px] relative">
-            <Search className="w-4 h-4 text-[var(--ink-3)] absolute start-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[var(--ink-3)] absolute start-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t.tools.filterTools}
               aria-label={t.tools.filterTools}
-              className="w-full h-10 ps-9 pe-3 rounded-[10px] border border-[var(--edge-strong)] bg-[var(--surface)] text-[var(--ink)] text-[13px] outline-none focus:border-[var(--primary)]"
+              className="w-full h-10 ps-10 pe-4 rounded-full border border-[var(--edge-strong)] bg-[var(--surface)] text-[var(--ink)] text-[13px] outline-none focus:border-[var(--primary)]"
             />
           </div>
         </div>
@@ -83,7 +83,7 @@ export function ToolsDirectoryClient() {
             <a
               key={cat.id}
               href={`#cat-${cat.id}`}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[9px] border border-[var(--edge)] bg-[var(--surface)] hover:border-[var(--edge-strong)] hover:bg-[var(--surface-2)] text-[12.5px] font-medium transition-colors"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--edge)] bg-[var(--surface)] hover:border-[var(--edge-strong)] hover:bg-[var(--surface-2)] text-[12.5px] font-medium transition-colors"
             >
               <CategoryIcon category={cat.id} size="xs" />
               <span>{cat.shortName}</span>

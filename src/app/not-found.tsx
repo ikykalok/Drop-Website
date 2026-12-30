@@ -15,7 +15,7 @@ export default function NotFoundPage() {
         <div className="font-mono text-[12px] font-medium px-3 py-1 rounded-[7px] border border-[var(--edge)] bg-[var(--surface)] text-[var(--primary)] inline-block">
           404
         </div>
-        <h1 className="headline-editorial text-[32px] sm:text-[40px] text-[var(--ink)]">
+        <h1 className="display-editorial text-[36px] sm:text-[46px] text-[var(--ink)]">
           This page doesn&apos;t exist
         </h1>
         <p className="text-[14.5px] text-[var(--ink-2)]">

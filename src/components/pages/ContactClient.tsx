@@ -19,7 +19,7 @@ export default function ContactClient() {
     >
       <div className="max-w-[860px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
         <div className="nb-card bg-[var(--surface-2)] p-6 sm:p-8 space-y-4">
-          <h1 className="headline-editorial text-[32px] sm:text-[42px] text-[var(--ink)]">Contact DROP</h1>
+          <h1 className="display-editorial text-[36px] sm:text-[46px] text-[var(--ink)]">Contact DROP</h1>
           <p className="text-[15px] text-[var(--ink-2)] max-w-[600px]">
             Questions, bug reports, or new tool requests? Reach out directly via email or social links below.
           </p>
