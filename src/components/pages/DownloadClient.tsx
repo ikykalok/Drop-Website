@@ -248,27 +248,27 @@ export function DownloadClient() {
         {/* Header */}
         <header className="space-y-4">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--primary)]/30 bg-[var(--primary)]/10 px-3 py-1 text-[12px] font-bold text-[var(--primary)]">
+            <span className="inline-flex items-center gap-1.5 rounded-[8px] border border-[var(--primary)]/30 bg-[var(--primary)]/10 px-3 py-1 text-[12px] font-medium text-[var(--primary)]">
               <Download className="w-3.5 h-3.5" />
               {d.badge}
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--edge)] bg-[var(--surface)] px-3 py-1 text-[12px] font-semibold text-[var(--ink-2)]">
+            <span className="inline-flex items-center gap-1.5 rounded-[8px] border border-[var(--edge)] bg-[var(--surface)] px-3 py-1 text-[12px] font-medium text-[var(--ink-2)]">
               <ShieldCheck className="w-3.5 h-3.5 text-[var(--primary)]" />
               {t.common.tagline}
             </span>
           </div>
 
-          <h1 className="headline-editorial text-[36px] sm:text-[48px] text-[var(--ink)]">
-            Take DROP offline.
+          <h1 className="headline-editorial text-[32px] sm:text-[42px] text-[var(--ink)]">
+            Take DROP offline
           </h1>
-          <p className="text-[15.5px] text-[var(--ink-2)] max-w-[640px] leading-relaxed">
+          <p className="text-[15px] text-[var(--ink-2)] max-w-[640px] leading-relaxed">
             {d.title} — {d.subtitle}
           </p>
         </header>
 
         {/* Platform Switcher */}
         <section aria-label={d.platformsTitle}>
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2">
             {platforms.map((p) => {
               const active = platform === p.id;
               return (
@@ -277,16 +277,16 @@ export function DownloadClient() {
                   type="button"
                   onClick={() => setPlatform(p.id)}
                   className={cn(
-                    "h-10 px-4 rounded-full border text-[13.5px] font-semibold inline-flex items-center gap-2 cursor-pointer transition-colors",
+                    "h-10 px-4 rounded-[10px] border text-[13.5px] font-medium inline-flex items-center gap-2 cursor-pointer transition-colors",
                     active
-                      ? "bg-[var(--ink)] text-[var(--surface)] border-[var(--ink)]"
-                      : "bg-[var(--surface)] border-[var(--edge-strong)] text-[var(--ink-2)] hover:border-[var(--primary)] hover:text-[var(--ink)]"
+                      ? "bg-[var(--cta-bg)] text-[var(--cta-fg)] border-transparent"
+                      : "bg-[var(--surface)] border-[var(--edge-strong)] text-[var(--ink-2)] hover:border-[var(--line-mid)] hover:text-[var(--ink)]"
                   )}
                 >
                   {p.icon}
                   <span>{p.label}</span>
                   {!p.available && (
-                    <span className="text-[10.5px] px-1.5 py-0.5 rounded-full bg-[var(--surface-2)] border border-[var(--edge)] text-[var(--ink-3)] font-semibold">
+                    <span className="text-[10.5px] px-1.5 py-0.5 rounded-[5px] bg-[var(--surface-2)] border border-[var(--edge)] text-[var(--ink-3)] font-medium">
                       {d.comingSoon}
                     </span>
                   )}
@@ -300,7 +300,7 @@ export function DownloadClient() {
         {platform === "android" ? (
           <div className="space-y-6">
             {/* Main Android APK Card */}
-            <section className="nb-card p-6 sm:p-8 space-y-6">
+            <section className="glass-surface rounded-[16px] p-6 sm:p-8 space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-5">
                 <div className="flex items-start gap-4">
                   <div className="w-14 h-14 rounded-[14px] border border-[var(--edge)] bg-[var(--surface-2)] flex items-center justify-center shrink-0">
@@ -320,7 +320,7 @@ export function DownloadClient() {
                   type="button"
                   onClick={() => loadRelease(true)}
                   disabled={loading || refreshing}
-                  className="self-start h-9 px-3.5 rounded-full btn-editorial-secondary text-[12.5px] inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+                  className="self-start h-9 px-3.5 rounded-[9px] btn-editorial-secondary text-[12.5px] inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
                 >
                   <RefreshCw
                     className={cn("w-3.5 h-3.5", refreshing && "animate-spin")}
@@ -347,7 +347,7 @@ export function DownloadClient() {
                   {[0, 1, 2].map((i) => (
                     <div
                       key={i}
-                      className="h-[72px] rounded-[12px] border border-[var(--edge)] bg-[var(--surface-2)] animate-pulse"
+                      className="h-[72px] rounded-[12px] border border-[var(--edge)] bg-[var(--surface-2)]"
                     />
                   ))}
                 </div>
@@ -355,29 +355,29 @@ export function DownloadClient() {
                 <div className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div className="rounded-[12px] border border-[var(--edge)] bg-[var(--surface-2)] p-3.5">
-                      <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--ink-3)]">
+                      <div className="text-[11.5px] font-medium text-[var(--ink-3)]">
                         {d.latestVersion}
                       </div>
-                      <div className="mt-1 text-[17px] font-bold text-[var(--ink)] flex items-center gap-1.5">
+                      <div className="mt-1 text-[16px] font-semibold text-[var(--ink)] flex items-center gap-1.5 font-mono tabular-nums">
                         <CheckCircle2 className="w-4 h-4 text-[var(--success)]" />
                         <span>v{release.version ?? release.tag}</span>
                       </div>
                     </div>
 
                     <div className="rounded-[12px] border border-[var(--edge)] bg-[var(--surface-2)] p-3.5">
-                      <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--ink-3)]">
+                      <div className="text-[11.5px] font-medium text-[var(--ink-3)]">
                         {d.releaseDate}
                       </div>
-                      <div className="mt-1 text-[16px] font-bold text-[var(--ink)]">
+                      <div className="mt-1 text-[15.5px] font-semibold text-[var(--ink)]">
                         {formattedDate ?? "—"}
                       </div>
                     </div>
 
                     <div className="rounded-[12px] border border-[var(--edge)] bg-[var(--surface-2)] p-3.5">
-                      <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--ink-3)]">
+                      <div className="text-[11.5px] font-medium text-[var(--ink-3)]">
                         {d.fileSize}
                       </div>
-                      <div className="mt-1 text-[16px] font-mono font-bold text-[var(--ink)] tabular-nums">
+                      <div className="mt-1 text-[15.5px] font-mono font-semibold text-[var(--ink)] tabular-nums">
                         {release.apk.size > 0
                           ? formatBytes(release.apk.size)
                           : "—"}
@@ -410,13 +410,13 @@ export function DownloadClient() {
               {/* Actions */}
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 {loading ? (
-                  <div className="h-11 w-44 rounded-full bg-[var(--surface-2)] animate-pulse" />
+                  <div className="h-11 w-44 rounded-[10px] bg-[var(--surface-2)]" />
                 ) : hasValidApk && release?.apk ? (
                   <a
                     href={release.apk.downloadUrl}
                     download={release.apk.name}
                     rel="noopener noreferrer"
-                    className="h-11 px-6 rounded-full btn-editorial-primary text-[14px] inline-flex items-center gap-2"
+                    className="h-11 px-5 rounded-[10px] btn-editorial-primary text-[14px] inline-flex items-center gap-2"
                   >
                     <Download className="w-4 h-4" />
                     <span>{d.downloadApk}</span>
@@ -426,7 +426,7 @@ export function DownloadClient() {
                     type="button"
                     disabled
                     aria-disabled="true"
-                    className="h-11 px-6 rounded-full border border-[var(--edge)] bg-[var(--surface-2)] text-[var(--ink-3)] font-semibold text-[14px] inline-flex items-center gap-2 cursor-not-allowed opacity-75"
+                    className="h-11 px-5 rounded-[10px] border border-[var(--edge)] bg-[var(--surface-2)] text-[var(--ink-3)] font-medium text-[14px] inline-flex items-center gap-2 cursor-not-allowed opacity-75"
                   >
                     <Download className="w-4 h-4" />
                     <span>{d.comingSoon}</span>
@@ -437,7 +437,7 @@ export function DownloadClient() {
                   href={release?.releaseUrl ?? GITHUB_RELEASES_PAGE}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="h-11 px-5 rounded-full btn-editorial-secondary text-[14px] inline-flex items-center gap-1.5"
+                  className="h-11 px-4 rounded-[10px] btn-editorial-secondary text-[14px] inline-flex items-center gap-1.5"
                 >
                   <span>{d.viewOnGithub}</span>
                   <ArrowUpRight className="w-4 h-4 text-[var(--ink-3)]" />
@@ -491,7 +491,7 @@ export function DownloadClient() {
             <div className="pt-1">
               <Link
                 href={lp("/tools/")}
-                className="h-11 px-6 rounded-full btn-editorial-primary text-[14px] inline-flex items-center gap-2"
+                className="h-11 px-5 rounded-[10px] btn-editorial-primary text-[14px] inline-flex items-center gap-2"
               >
                 <span>{d.openWebApp}</span>
                 <ArrowRight className="w-4 h-4" />

@@ -354,12 +354,12 @@ export function CategoryIcon({
 
   const toneClass =
     variant === "solid"
-      ? "bg-[#034f46] text-[#efeadf] border-[#034f46] [--primary:#efeadf] shadow-[0_6px_14px_rgba(3,79,70,0.18)]"
+      ? "bg-[var(--primary)] text-white border-transparent [--primary:#ffffff] shadow-sm"
       : variant === "charcoal"
-      ? "bg-[#2a2825] text-[#efeadf] border-[#2a2825] [--primary:#efeadf] shadow-[0_6px_14px_rgba(42,40,37,0.18)]"
+      ? "bg-[var(--cta-bg)] text-[var(--cta-fg)] border-transparent [--primary:currentColor] shadow-sm"
       : variant === "paper"
-      ? "bg-[#ffffff] text-[#2a2825] border-[#2a2825]/60 shadow-[0_6px_14px_rgba(42,40,37,0.10)]"
-      : "bg-[var(--cat-soft)] text-[var(--ink)] border-[var(--edge)]";
+      ? "bg-[var(--surface)] text-[var(--ink)] border-[var(--edge-strong)] shadow-sm"
+      : "tool-icon-badge";
 
   return (
     <span

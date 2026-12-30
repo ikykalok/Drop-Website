@@ -47,7 +47,7 @@ export default function SettingsClient() {
     >
       <div className="max-w-[780px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         <div className="space-y-1.5 border-b border-[var(--edge)] pb-5">
-          <h1 className="headline-editorial text-[34px] sm:text-[42px]">{t.settings.title}</h1>
+          <h1 className="headline-editorial text-[32px] sm:text-[40px] text-[var(--ink)]">{t.settings.title}</h1>
           <p className="text-[14px] text-[var(--ink-2)]">
             {t.settings.subtitle}
           </p>
@@ -68,14 +68,14 @@ export default function SettingsClient() {
                 {t.settings.themeDesc}
               </div>
             </div>
-            <div className="inline-flex rounded-full border border-[var(--edge-strong)] bg-[var(--paper-2)] p-1 gap-1">
+            <div className="inline-flex rounded-[10px] border border-[var(--edge-strong)] bg-[var(--paper-2)] p-1 gap-1">
               {themes.map((item) => (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => updateSettings({ theme: item.id })}
                   className={cn(
-                    "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12.5px] font-semibold cursor-pointer transition-colors",
+                    "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[7px] text-[12.5px] font-medium cursor-pointer transition-colors",
                     settings.theme === item.id
                       ? "bg-[var(--primary)] text-[#ffffff]"
                       : "text-[var(--ink-3)] hover:text-[var(--ink)]"
@@ -101,7 +101,7 @@ export default function SettingsClient() {
               onClick={() =>
                 updateSettings({ sidebarExpanded: !sidebarExpandedValue(settings.sidebarExpanded) })
               }
-              className="px-4 py-1.5 rounded-full btn-editorial-secondary text-[12.5px] cursor-pointer"
+              className="px-3.5 py-1.5 rounded-[8px] btn-editorial-secondary text-[12.5px] cursor-pointer"
             >
               {settings.sidebarExpanded ? t.settings.expanded : t.settings.collapsed}
             </button>
@@ -122,7 +122,7 @@ export default function SettingsClient() {
                   updateSettings({ saveRecentFiles: !settings.saveRecentFiles })
                 }
                 className={cn(
-                  "px-3.5 py-1.5 rounded-full border text-[12.5px] font-bold cursor-pointer transition-colors",
+                  "px-3.5 py-1.5 rounded-[8px] border text-[12.5px] font-medium cursor-pointer transition-colors",
                   settings.saveRecentFiles
                     ? "bg-[var(--primary)] text-[#ffffff] border-[var(--primary)]"
                     : "bg-[var(--paper-2)] text-[var(--ink-3)] border-[var(--edge)]"
@@ -138,7 +138,7 @@ export default function SettingsClient() {
                   setStatusMsg(t.errors.completed);
                   showToast(t.errors.completed);
                 }}
-                className="px-3.5 py-1.5 rounded-full btn-editorial-secondary text-[12.5px] cursor-pointer"
+                className="px-3.5 py-1.5 rounded-[8px] btn-editorial-secondary text-[12.5px] cursor-pointer"
               >
                 {t.common.clear}
               </button>
@@ -161,7 +161,7 @@ export default function SettingsClient() {
                 updateSettings({ keepFileCopies: !settings.keepFileCopies })
               }
               className={cn(
-                "px-3.5 py-1.5 rounded-full border text-[12.5px] font-bold cursor-pointer transition-colors",
+                "px-3.5 py-1.5 rounded-[8px] border text-[12.5px] font-medium cursor-pointer transition-colors",
                 settings.keepFileCopies
                   ? "bg-[var(--primary)] text-[#ffffff] border-[var(--primary)]"
                   : "bg-[var(--paper-2)] text-[var(--ink-3)] border-[var(--edge)]"
@@ -187,7 +187,7 @@ export default function SettingsClient() {
                 setStatusMsg(t.errors.completed);
                 showToast(t.errors.completed);
               }}
-              className="px-3.5 py-1.5 rounded-full btn-editorial-secondary text-[12.5px] cursor-pointer"
+              className="px-3.5 py-1.5 rounded-[8px] btn-editorial-secondary text-[12.5px] cursor-pointer"
             >
               {t.settings.clearToolHistory}
             </button>
@@ -209,7 +209,7 @@ export default function SettingsClient() {
                 setStatusMsg(t.errors.completed);
                 showToast(t.errors.completed);
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-[var(--danger)]/40 bg-[var(--danger-soft)] text-[var(--danger)] text-[12.5px] font-bold cursor-pointer hover:bg-[var(--danger)] hover:text-white transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[8px] border border-[var(--danger)]/40 bg-[var(--danger-soft)] text-[var(--danger)] text-[12.5px] font-medium cursor-pointer hover:bg-[var(--danger)] hover:text-white transition-colors"
             >
               <Trash2 className="w-3.5 h-3.5" />
               {t.settings.eraseAll}
@@ -228,7 +228,7 @@ export default function SettingsClient() {
             href={SOCIAL_LINKS.coffee}
             target="_blank"
             rel="noopener noreferrer"
-            className="h-10 px-5 rounded-full btn-editorial-primary text-[13px] inline-flex items-center gap-2"
+            className="h-10 px-4 rounded-[10px] btn-editorial-primary text-[13px] inline-flex items-center gap-2"
           >
             <Coffee className="w-4 h-4" />
             {t.navigation.buyMeCoffee}

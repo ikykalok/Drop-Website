@@ -12,6 +12,18 @@ export const ALL_TOOLS: ToolItem[] = CATALOG.tools;
 export const TOOLS_BY_SLUG: Record<string, ToolItem> = CATALOG.bySlug;
 export const TOOLS_BY_CATEGORY: Record<CategoryId, ToolItem[]> = CATALOG.byCategory;
 
+const SEARCH_INDEX = ALL_TOOLS.map((t) => ({
+  tool: t,
+  name: t.name.toLowerCase(),
+  slug: t.slug.toLowerCase(),
+  desc: t.description.toLowerCase(),
+}));
+
+const CATEGORY_INDEX = CATEGORIES.map((c) => ({
+  cat: c,
+  haystack: `${c.name} ${c.shortName} ${c.description}`.toLowerCase(),
+}));
+
 export function getCategoryById(id: string): CategoryMeta | undefined {
   return CATEGORIES.find((c) => c.id === id);
 }
@@ -41,27 +53,21 @@ export function searchCatalog(query: string): {
     };
   }
 
-  const categories = CATEGORIES.filter(
-    (c) =>
-      c.name.toLowerCase().includes(q) ||
-      c.shortName.toLowerCase().includes(q) ||
-      c.description.toLowerCase().includes(q)
+  const categories = CATEGORY_INDEX.filter((c) => c.haystack.includes(q)).map(
+    (c) => c.cat
   );
 
   const exactMatches: ToolItem[] = [];
   const nameMatches: ToolItem[] = [];
   const descMatches: ToolItem[] = [];
 
-  for (const t of ALL_TOOLS) {
-    const n = t.name.toLowerCase();
-    const s = t.slug.toLowerCase();
-    const d = t.description.toLowerCase();
-    if (n === q || s === q) {
-      exactMatches.push(t);
-    } else if (n.includes(q) || s.includes(q)) {
-      nameMatches.push(t);
-    } else if (d.includes(q)) {
-      descMatches.push(t);
+  for (const entry of SEARCH_INDEX) {
+    if (entry.name === q || entry.slug === q) {
+      exactMatches.push(entry.tool);
+    } else if (entry.name.includes(q) || entry.slug.includes(q)) {
+      nameMatches.push(entry.tool);
+    } else if (entry.desc.includes(q)) {
+      descMatches.push(entry.tool);
     }
   }
 

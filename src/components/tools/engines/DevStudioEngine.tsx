@@ -236,7 +236,9 @@ function IdGeneratorWorkspace({ isNano }: { isNano: boolean }) {
   };
 
   useEffect(() => {
-    generate();
+    queueMicrotask(() => {
+      generate();
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [count, isNano]);
 

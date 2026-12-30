@@ -105,11 +105,14 @@ export function GlassNavbar({
   }, []);
 
   useEffect(() => {
-    if (activeIndex >= 0) {
-      moveToIndex(activeIndex);
-    } else {
-      setIndicator((prev) => ({ ...prev, opacity: 0 }));
-    }
+    const raf = requestAnimationFrame(() => {
+      if (activeIndex >= 0) {
+        moveToIndex(activeIndex);
+      } else {
+        setIndicator((prev) => ({ ...prev, opacity: 0 }));
+      }
+    });
+    return () => cancelAnimationFrame(raf);
   }, [activeIndex, items, moveToIndex]);
 
   useEffect(() => {

@@ -7,7 +7,7 @@ import { detectToolsForFile, type FileDetectionResult } from "@/lib/catalog";
 import { localizePath } from "@/lib/i18n";
 import { formatBytes } from "@/lib/storage";
 import { useApp } from "./AppContext";
-import { CategoryIcon } from "./CategoryIcon";
+import { ToolIcon } from "./ToolIcon";
 import { VenomButton } from "@/components/ui/venom-button";
 
 const FORMAT_CHIPS = [
@@ -27,6 +27,7 @@ export function UniversalDropzone() {
   const { locale, t, setPendingFile, addRecentFile } = useApp();
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
+  const previewUrlRef = useRef<string | undefined>(undefined);
   const [isOver, setIsOver] = useState(false);
   const [detected, setDetected] = useState<{
     file: File;
@@ -35,9 +36,18 @@ export function UniversalDropzone() {
     pdfVersion?: string;
   } | null>(null);
 
+  useEffect(() => {
+    return () => {
+      if (previewUrlRef.current) {
+        URL.revokeObjectURL(previewUrlRef.current);
+      }
+    };
+  }, []);
+
   const clearDetected = useCallback(() => {
     setDetected((prev) => {
       if (prev?.previewUrl) URL.revokeObjectURL(prev.previewUrl);
+      previewUrlRef.current = undefined;
       return null;
     });
   }, []);
@@ -63,9 +73,10 @@ export function UniversalDropzone() {
       setPendingFile(file);
       setDetected((prev) => {
         if (prev?.previewUrl) URL.revokeObjectURL(prev.previewUrl);
+        previewUrlRef.current = previewUrl;
         return { file, result, previewUrl, pdfVersion };
       });
-      await addRecentFile(file, result.primaryTool);
+      void addRecentFile(file, result.primaryTool);
     },
     [setPendingFile, addRecentFile]
   );
@@ -155,7 +166,7 @@ export function UniversalDropzone() {
   return (
     <section
       aria-label="Open a file"
-      data-cat="text"
+      data-cat="files"
       data-over={isOver}
       onDragOver={(e) => {
         e.preventDefault();
@@ -170,8 +181,8 @@ export function UniversalDropzone() {
       }}
       className={
         detected
-          ? "nb-card shadow-[var(--sh)] overflow-hidden"
-          : "dropzone p-5 sm:p-6 overflow-visible"
+          ? "nb-card shadow-[var(--sh-lg)] overflow-hidden"
+          : "dropzone p-6 overflow-visible"
       }
     >
       <input
@@ -188,17 +199,17 @@ export function UniversalDropzone() {
       {!detected ? (
         <>
           <div className="flex items-center justify-between gap-3">
-            <div className="dropzone-icon w-10 h-10 rounded-full bg-[var(--paper-2)] border border-[var(--edge-strong)] flex items-center justify-center text-[var(--primary)]">
-              <ArrowDown className="w-4 h-4 stroke-[1.85]" />
+            <div className="dropzone-icon w-10 h-10 rounded-[10px] bg-[var(--surface-2)] border border-[var(--edge)] flex items-center justify-center text-[var(--primary)]">
+              <ArrowDown className="w-4 h-4 stroke-[1.75]" />
             </div>
 
-            <span className="px-2.5 py-0.5 rounded-full border border-[var(--edge)] bg-[var(--surface-2)] text-[var(--primary)] text-[11px] font-bold tracking-wide">
+            <span className="px-2.5 py-1 rounded-[6px] border border-[var(--edge)] bg-[var(--surface-2)] text-[var(--ink-2)] font-mono text-[11px] font-medium">
               {t.tools.universalDrop}
             </span>
           </div>
 
           <div className="mt-4">
-            <h2 className="headline-editorial text-[24px] sm:text-[27px] text-[var(--ink)] leading-tight">
+            <h2 className="headline-editorial text-[22px] sm:text-[24px] text-[var(--ink)]">
               {t.homepage.dropAnything}
             </h2>
             <p className="mt-1 text-[13.5px] text-[var(--ink-2)]">
@@ -209,32 +220,35 @@ export function UniversalDropzone() {
           <div
             role="list"
             aria-label="Supported kinds"
-            className="mt-3.5 flex flex-wrap gap-1.5"
+            className="mt-4 flex flex-wrap gap-1.5"
           >
             {FORMAT_CHIPS.map((chip) => (
               <span
                 key={chip}
                 role="listitem"
-                className="px-2 py-0.5 rounded-full border border-[var(--edge)] bg-[var(--surface-2)] text-[11px] font-semibold text-[var(--ink-2)]"
+                className="px-2 py-0.5 rounded-[6px] border border-[var(--edge)] bg-[var(--surface-2)] font-mono text-[11px] font-medium text-[var(--ink-2)]"
               >
                 {chip}
               </span>
             ))}
           </div>
 
-          <div className="mt-5 flex flex-wrap items-center gap-3 overflow-visible">
+          <div className="mt-6 flex flex-wrap items-center gap-3 overflow-visible">
             <VenomButton
               label={t.homepage.chooseFile}
               onClick={() => inputRef.current?.click()}
               cursor="native"
+              sense={240}
+              reach={125}
+              release={195}
               inline
             />
             <button
               type="button"
               onClick={handlePasteAction}
-              className="h-10 px-3.5 rounded-full btn-editorial-secondary text-[12.5px] inline-flex items-center gap-1.5 cursor-pointer shrink-0"
+              className="h-10 px-3.5 rounded-[10px] btn-editorial-secondary text-[13px] inline-flex items-center gap-2 cursor-pointer shrink-0"
             >
-              <ClipboardPaste className="w-3.5 h-3.5" />
+              <ClipboardPaste className="w-4 h-4 text-[var(--ink-2)]" strokeWidth={1.75} />
               <span>{t.homepage.paste}</span>
               <span className="flex items-center gap-1" dir="ltr">
                 <span className="kbd">Ctrl</span>
@@ -243,7 +257,7 @@ export function UniversalDropzone() {
             </button>
           </div>
 
-          <div className="mt-4 pt-3 border-t border-[var(--line-soft)] flex items-center justify-between">
+          <div className="mt-5 pt-3.5 border-t border-[var(--line-soft)] flex items-center justify-between">
             <span className="local-note">{t.homepage.nothingLeaves}</span>
           </div>
         </>
@@ -252,14 +266,14 @@ export function UniversalDropzone() {
           {/* Left Column: Detected File Info */}
           <div className="flex flex-col gap-3 border-b border-[var(--edge)] p-5 md:border-e md:border-b-0 bg-[var(--surface-2)]">
             <div className="flex items-center gap-2">
-              <span className="rounded-full border border-[var(--primary)]/30 bg-[var(--primary)]/10 px-3 py-0.5 text-[11px] font-bold text-[var(--primary)]">
+              <span className="rounded-[6px] border border-[var(--primary)]/30 bg-[var(--primary)]/10 px-2.5 py-0.5 text-[11px] font-medium text-[var(--primary)]">
                 {detected.result.badge}
               </span>
               <button
                 type="button"
                 onClick={clearDetected}
                 aria-label="Clear and drop something else"
-                className="ms-auto rounded-full border border-[var(--edge)] bg-[var(--surface)] p-1.5 hover:bg-[var(--danger-soft)] hover:text-[var(--danger)] cursor-pointer transition-colors"
+                className="ms-auto rounded-[8px] border border-[var(--edge)] bg-[var(--surface)] p-1.5 hover:bg-[var(--danger-soft)] hover:text-[var(--danger)] cursor-pointer transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -269,14 +283,14 @@ export function UniversalDropzone() {
               <img
                 src={detected.previewUrl}
                 alt=""
-                className="checker h-40 w-full rounded-[12px] border border-[var(--edge)] object-cover"
+                className="checker h-40 w-full rounded-[10px] border border-[var(--edge)] object-cover"
               />
             )}
 
-            <p className="truncate text-[18px] leading-tight font-bold">
-              {detected.file.name}
+            <p className="truncate text-[17px] leading-tight font-semibold text-[var(--ink)]">
+              <bdi>{detected.file.name}</bdi>
             </p>
-            <p className="font-mono text-xs text-[var(--ink-3)]">
+            <p className="font-mono text-xs text-[var(--ink-3)] tabular-nums">
               {detected.pdfVersion ?? detected.result.formatLabel} ·{" "}
               {formatBytes(detected.file.size)}
             </p>
@@ -305,13 +319,17 @@ export function UniversalDropzone() {
                   onClick={() => openTool(rec.tool.slug)}
                   className={
                     isPrimary
-                      ? "flex items-center gap-3 w-full px-3.5 py-2.5 rounded-[12px] bg-[var(--primary)] text-[#ffffff] text-left transition-opacity hover:opacity-95 cursor-pointer"
-                      : "flex items-center gap-3 w-full px-3.5 py-2 rounded-[12px] border border-[var(--edge)] bg-[var(--surface)] text-[var(--ink)] text-left transition-colors hover:bg-[var(--surface-2)] hover:border-[var(--primary)] cursor-pointer"
+                      ? "flex items-center gap-3 w-full px-3.5 py-2.5 rounded-[10px] bg-[var(--primary)] text-[#ffffff] text-start transition-opacity hover:opacity-92 cursor-pointer"
+                      : "flex items-center gap-3 w-full px-3.5 py-2 rounded-[10px] border border-[var(--edge)] bg-[var(--surface-2)] text-[var(--ink)] text-start transition-colors hover:bg-[var(--surface-3)] hover:border-[var(--edge-strong)] cursor-pointer"
                   }
                 >
-                  <CategoryIcon category={rec.tool.primaryCategory} size="sm" />
+                  <ToolIcon
+                    slug={rec.tool.slug}
+                    category={rec.tool.primaryCategory}
+                    size="sm"
+                  />
                   <div className="min-w-0 flex-1">
-                    <div className="text-[13.5px] leading-tight font-bold truncate">
+                    <div className="text-[13.5px] leading-tight font-medium truncate">
                       {rec.actionLabel}
                     </div>
                     <div
@@ -327,12 +345,12 @@ export function UniversalDropzone() {
                   {isPrimary ? (
                     <span
                       aria-label="Enter"
-                      className="max-md:hidden shrink-0 px-2 py-0.5 rounded-[4px] bg-[#ffffff]/15 text-[#ffffff] border border-[#ffffff]/25 font-mono text-[11px] font-semibold"
+                      className="max-md:hidden shrink-0 px-2 py-0.5 rounded-[5px] bg-[#ffffff]/15 text-[#ffffff] border border-[#ffffff]/25 font-mono text-[11px] font-medium"
                     >
                       Enter
                     </span>
                   ) : (
-                    <ArrowRight className="w-4 h-4 shrink-0 opacity-70 rtl-flip" />
+                    <ArrowRight className="w-4 h-4 shrink-0 opacity-60 rtl-flip" />
                   )}
                 </button>
               );

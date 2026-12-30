@@ -29,15 +29,10 @@ export function LanguageSelector({ compact = false }: { compact?: boolean }) {
 
   useEffect(() => {
     if (open) {
-      setQuery("");
-      setActiveIdx(0);
-      setTimeout(() => inputRef.current?.focus(), 20);
+      const tId = setTimeout(() => inputRef.current?.focus(), 20);
+      return () => clearTimeout(tId);
     }
   }, [open]);
-
-  useEffect(() => {
-    setActiveIdx(0);
-  }, [query]);
 
   useEffect(() => {
     const onDocClick = (e: MouseEvent) => {
@@ -79,15 +74,26 @@ export function LanguageSelector({ compact = false }: { compact?: boolean }) {
     <div className="relative" ref={containerRef}>
       <button
         type="button"
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => {
+          setOpen((o) => {
+            const next = !o;
+            if (next) {
+              setQuery("");
+              setActiveIdx(0);
+            }
+            return next;
+          });
+        }}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={t.navigation.language}
-        className="h-8 px-3 rounded-full border border-[var(--edge-strong)] bg-[var(--surface)] hover:bg-[var(--paper-2)] flex items-center gap-1.5 text-[12px] font-medium cursor-pointer transition-colors"
+        className="h-8 px-2.5 rounded-[8px] border border-[var(--edge)] bg-[var(--surface-2)] hover:border-[var(--edge-strong)] hover:bg-[var(--surface-3)] flex items-center gap-1.5 text-[12px] font-medium text-[var(--ink)] cursor-pointer transition-colors"
       >
-        <Globe className="w-3.5 h-3.5 shrink-0" />
-        <span>{compact ? current.label : `${current.label} · ${current.nativeName}`}</span>
-        <ChevronDown className="w-3 h-3 shrink-0" />
+        <Globe className="w-3.5 h-3.5 text-[var(--primary)] shrink-0" strokeWidth={1.75} />
+        <span className="font-mono text-[11.5px]">
+          {compact ? current.label : `${current.label} · ${current.nativeName}`}
+        </span>
+        <ChevronDown className="w-3 h-3 text-[var(--ink-3)] shrink-0" />
       </button>
 
       {open && (
@@ -95,17 +101,20 @@ export function LanguageSelector({ compact = false }: { compact?: boolean }) {
           onKeyDown={onKeyDown}
           role="dialog"
           aria-label={t.navigation.language}
-          className="absolute end-0 mt-1.5 w-[270px] rounded-[var(--r)] border border-[var(--edge-strong)] bg-[var(--surface)] shadow-[var(--sh-lg)] overflow-hidden z-50 animate-pop-in"
+          className="absolute end-0 mt-2 w-[276px] rounded-[14px] glass-surface shadow-[var(--sh-xl)] overflow-hidden z-50 animate-pop-in"
         >
-          <div className="p-2 border-b border-[var(--edge)] bg-[var(--paper-2)] flex items-center gap-2">
+          <div className="p-2.5 border-b border-[var(--edge)] bg-[var(--surface-2)]/70 flex items-center gap-2">
             <Search className="w-3.5 h-3.5 text-[var(--ink-3)] shrink-0" />
             <input
               ref={inputRef}
               type="text"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setActiveIdx(0);
+              }}
               placeholder={t.navigation.searchLanguages}
-              className="w-full bg-transparent text-[12.5px] font-medium outline-none placeholder:text-[var(--ink-4)]"
+              className="w-full bg-transparent text-[12.5px] font-medium text-[var(--ink)] outline-none placeholder:text-[var(--ink-4)]"
             />
           </div>
 
@@ -130,21 +139,31 @@ export function LanguageSelector({ compact = false }: { compact?: boolean }) {
                     onMouseEnter={() => setActiveIdx(idx)}
                     onClick={() => handleSelect(loc.code)}
                     className={cn(
-                      "w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-[var(--r-sm)] text-[12.5px] cursor-pointer text-start",
+                      "w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-[8px] text-[12.5px] cursor-pointer text-start transition-colors",
                       isSelected
-                        ? "bg-[var(--primary)] font-bold text-[#ffffff]"
+                        ? "bg-[var(--primary)] font-semibold text-[#ffffff]"
                         : isHighlighted
-                        ? "bg-[var(--paper-2)] font-semibold text-[var(--ink)]"
+                        ? "bg-[var(--surface-3)] font-medium text-[var(--ink)]"
                         : "text-[var(--ink-2)] hover:bg-[var(--hover)]"
                     )}
                   >
                     <span className="truncate">
-                      <span className="font-bold">{loc.nativeName}</span>
-                      <span className="ms-1.5 text-[11px] opacity-70">
+                      <span>{loc.nativeName}</span>
+                      <span
+                        className={cn(
+                          "ms-1.5 text-[11px]",
+                          isSelected ? "text-[#ffffff]/80" : "text-[var(--ink-3)]"
+                        )}
+                      >
                         {loc.englishName}
                       </span>
                     </span>
-                    <span className="text-[10.5px] font-mono font-bold shrink-0 opacity-75">
+                    <span
+                      className={cn(
+                        "text-[10.5px] font-mono shrink-0",
+                        isSelected ? "text-[#ffffff]/85" : "text-[var(--ink-3)]"
+                      )}
+                    >
                       {loc.label}
                     </span>
                   </button>

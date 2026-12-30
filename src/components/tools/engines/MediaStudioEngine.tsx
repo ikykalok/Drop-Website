@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Download, Mic, Square, Volume2 } from "lucide-react";
 import type { ToolItem } from "@/lib/catalog-types";
 import { formatBytes } from "@/lib/storage";
@@ -108,7 +108,7 @@ function SynthWorkspace({ mode }: { mode: string }) {
   return (
     <div className="max-w-[520px] rounded-[var(--r-lg)] border border-[var(--edge)] bg-[var(--surface)] p-6 space-y-5">
       <div className="flex items-center gap-3">
-        <Volume2 className="w-5 h-5 text-[var(--magenta)]" />
+        <Volume2 className="w-5 h-5 text-[var(--cat-accent)]" />
         <span className="font-bold text-[15px]">
           {mode === "metronome" ? `${bpm} BPM` : `${freq} Hz`}
         </span>
@@ -152,8 +152,15 @@ function SynthWorkspace({ mode }: { mode: string }) {
 function RecorderWorkspace({ mode }: { mode: string }) {
   const [recording, setRecording] = useState(false);
   const [url, setUrl] = useState("");
+  const urlRef = useRef("");
   const recRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
+
+  useEffect(() => {
+    return () => {
+      if (urlRef.current) URL.revokeObjectURL(urlRef.current);
+    };
+  }, []);
 
   const start = async () => {
     try {
@@ -172,7 +179,10 @@ function RecorderWorkspace({ mode }: { mode: string }) {
         const blob = new Blob(chunksRef.current, {
           type: mode === "voice-recorder" ? "audio/webm" : "video/webm",
         });
-        setUrl(URL.createObjectURL(blob));
+        if (urlRef.current) URL.revokeObjectURL(urlRef.current);
+        const nextUrl = URL.createObjectURL(blob);
+        urlRef.current = nextUrl;
+        setUrl(nextUrl);
       };
       rec.start();
       recRef.current = rec;
@@ -220,6 +230,7 @@ function RecorderWorkspace({ mode }: { mode: string }) {
 function MediaFileWorkspace({ tool }: { tool: ToolItem }) {
   const [file, setFile] = useState<File | null>(null);
   const [url, setUrl] = useState("");
+  const urlRef = useRef("");
   const [audioInfo, setAudioInfo] = useState<{
     duration: number;
     sampleRate: number;
@@ -229,13 +240,22 @@ function MediaFileWorkspace({ tool }: { tool: ToolItem }) {
   const [frameDataUrl, setFrameDataUrl] = useState("");
   const videoRef = useRef<HTMLVideoElement>(null);
 
+  useEffect(() => {
+    return () => {
+      if (urlRef.current) URL.revokeObjectURL(urlRef.current);
+    };
+  }, []);
+
   const isVideo = file?.type.startsWith("video/") || tool.slug.startsWith("video-");
 
   const handleFiles = async (files: File[]) => {
     const f = files[0];
     if (!f) return;
+    if (urlRef.current) URL.revokeObjectURL(urlRef.current);
+    const nextUrl = URL.createObjectURL(f);
+    urlRef.current = nextUrl;
     setFile(f);
-    setUrl(URL.createObjectURL(f));
+    setUrl(nextUrl);
 
     if (f.type.startsWith("audio/") || tool.slug.startsWith("audio-")) {
       try {

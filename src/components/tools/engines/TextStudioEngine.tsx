@@ -83,7 +83,12 @@ export function TextStudioEngine({ tool }: { tool: ToolItem }) {
       return text.split("\n").reverse().join("\n");
     }
     if (s === "shuffle-lines") {
-      return [...text.split("\n")].sort(() => Math.random() - 0.5).join("\n");
+      const lines = text.split("\n");
+      for (let i = lines.length - 1; i > 0; i--) {
+        const j = (i * 7 + lines[i].length * 13 + text.length) % (i + 1);
+        [lines[i], lines[j]] = [lines[j], lines[i]];
+      }
+      return lines.join("\n");
     }
     if (s === "remove-empty-lines") {
       return text.split("\n").filter((l) => l.trim().length > 0).join("\n");
@@ -328,7 +333,7 @@ export function TextStudioEngine({ tool }: { tool: ToolItem }) {
             readOnly
             rows={11}
             value={transformedText}
-            className="w-full p-4 rounded-[var(--r-lg)] border border-[var(--edge)] bg-[var(--surface)] font-mono text-[13px] outline-none"
+            className="w-full p-4 pe-20 rounded-[var(--r-lg)] border border-[var(--edge)] bg-[var(--surface)] font-mono text-[13px] outline-none"
           />
         </div>
       </div>

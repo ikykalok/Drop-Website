@@ -81,7 +81,9 @@ function PasswordAndSecretWorkspace({ mode }: { mode: string }) {
   };
 
   useEffect(() => {
-    generate();
+    queueMicrotask(() => {
+      generate();
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [length, upper, lower, digits, symbols, mode]);
 
@@ -112,6 +114,8 @@ function PasswordAndSecretWorkspace({ mode }: { mode: string }) {
           <button
             type="button"
             onClick={generate}
+            aria-label="Regenerate"
+            title="Regenerate"
             className="h-8 w-8 rounded-[var(--r-sm)] border border-[var(--edge-strong)] bg-[var(--paper-2)] flex items-center justify-center cursor-pointer"
           >
             <RefreshCw className="w-3.5 h-3.5" />
@@ -287,7 +291,9 @@ function KeyPairWorkspace() {
   };
 
   useEffect(() => {
-    generateKeys();
+    queueMicrotask(() => {
+      void generateKeys();
+    });
   }, []);
 
   return (

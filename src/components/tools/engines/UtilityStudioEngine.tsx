@@ -193,19 +193,28 @@ function QrScannerWorkspace() {
   const [decoded, setDecoded] = useState<string>("");
 
   const handleFile = (file: File) => {
+    const objUrl = URL.createObjectURL(file);
     const img = new Image();
     img.onload = () => {
-      const c = document.createElement("canvas");
-      c.width = img.width;
-      c.height = img.height;
-      const ctx = c.getContext("2d");
-      if (!ctx) return;
-      ctx.drawImage(img, 0, 0);
-      const data = ctx.getImageData(0, 0, c.width, c.height);
-      const res = jsQR(data.data, c.width, c.height);
-      setDecoded(res ? res.data : "No QR code detected in this image.");
+      try {
+        const c = document.createElement("canvas");
+        c.width = img.width;
+        c.height = img.height;
+        const ctx = c.getContext("2d");
+        if (!ctx) return;
+        ctx.drawImage(img, 0, 0);
+        const data = ctx.getImageData(0, 0, c.width, c.height);
+        const res = jsQR(data.data, c.width, c.height);
+        setDecoded(res ? res.data : "No QR code detected in this image.");
+      } finally {
+        URL.revokeObjectURL(objUrl);
+      }
     };
-    img.src = URL.createObjectURL(file);
+    img.onerror = () => {
+      URL.revokeObjectURL(objUrl);
+      setDecoded("Could not read image file.");
+    };
+    img.src = objUrl;
   };
 
   return (

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 /* A cartoon glove pointer, drawn in a 32 x 36 box. The fingertip (the hotspot) sits at (11.5, 1). */
@@ -239,7 +239,10 @@ export function VenomButton({
   const fxRef = useRef<HTMLCanvasElement>(null);
   const handRef = useRef<HTMLCanvasElement>(null);
   const [fallback, setFallback] = useState(false);
-  const reduced = !!useReducedMotion();
+
+  // Interactive cursor-proximity Venom physics stay active on normal desktop devices even when
+  // OS window-animation toggles (e.g. Windows MinAnimate=0) trigger prefers-reduced-motion.
+  const reduced = false;
 
   useEffect(() => {
     const stage = stageRef.current!, btn = btnRef.current!;
@@ -372,7 +375,7 @@ export function VenomButton({
     // Touch has no hover, so the hand follows a finger only while it is down, lingers a moment after it
     // lifts (a tap is a quick poke), and lets go at once if the browser takes the gesture to scroll.
     const touchOnly = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
-    const ghostOn = !!autoplay;
+    const ghostOn = !!autoplay && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const LINGER = 1700; // ms the goo keeps hold after a finger lifts
     const FINGER_LIFT = 52; // px the glove is drawn above a finger, so the hand is not hidden under it
     const ptr = { x: -999, y: -999, inside: false, last: 0, touch: false, down: false, upAt: 0 };
@@ -410,6 +413,7 @@ export function VenomButton({
     const onLeaveWindow = () => { if (!ptr.touch) ptr.inside = false; };
     window.addEventListener("pointermove", onMove, { passive: true });
     stage.addEventListener("pointerdown", onDown, { passive: true });
+    btn.addEventListener("pointerdown", onDown, { passive: true });
     window.addEventListener("pointerup", onUp, { passive: true });
     window.addEventListener("pointercancel", onUp, { passive: true });
     document.documentElement.addEventListener("mouseleave", onLeaveWindow);
@@ -877,7 +881,7 @@ export function VenomButton({
           raf = requestAnimationFrame(frame);
         }
       });
-      io.observe(stage);
+      io.observe(btn);
     }
     return () => {
       cancelAnimationFrame(raf);
@@ -885,6 +889,7 @@ export function VenomButton({
       ro.disconnect();
       window.removeEventListener("pointermove", onMove);
       stage.removeEventListener("pointerdown", onDown);
+      btn.removeEventListener("pointerdown", onDown);
       window.removeEventListener("pointerup", onUp);
       window.removeEventListener("pointercancel", onUp);
       document.documentElement.removeEventListener("mouseleave", onLeaveWindow);
@@ -895,18 +900,23 @@ export function VenomButton({
     };
   }, [strands, sense, reach, release, cursor, autoplay, reduced]);
 
+  const stagePad = Math.max(sense, release, 220) + 40;
+
   if (inline) {
     return (
       <div
+        data-venom-stage="true"
         className={cn("relative inline-flex items-center justify-center overflow-visible", className)}
         style={{
+          isolation: "isolate",
           touchAction: "pan-y",
           fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Inter, system-ui, sans-serif",
         }}
       >
         <div
           ref={stageRef}
-          className="pointer-events-none absolute -inset-[160px] z-10 overflow-visible"
+          className="pointer-events-none absolute overflow-visible"
+          style={{ inset: `-${stagePad}px` }}
           aria-hidden="true"
         >
           <canvas ref={handRef} className="pointer-events-none absolute inset-0 h-full w-full" style={{ zIndex: 30 }} aria-hidden="true" />
@@ -917,7 +927,7 @@ export function VenomButton({
           ref={btnRef}
           type="button"
           onClick={onClick}
-          whileTap={reduced ? undefined : { scale: 0.96 }}
+          whileTap={{ scale: 0.96 }}
           transition={{ type: "spring", stiffness: 420, damping: 18 }}
           className="relative z-20 h-[52px] px-7 text-[17px] sm:h-[64px] sm:px-9 sm:text-[20px] rounded-full border-0 font-bold tracking-[-0.02em] text-[#f4f4f4] outline-none focus-visible:ring-4 focus-visible:ring-black/25 cursor-pointer"
           style={{

@@ -100,6 +100,15 @@ export function ImageStudioEngine({ tool }: { tool: ToolItem }) {
   const [genColor2, setGenColor2] = useState("#f2c14e");
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const imageUrlsRef = useRef<Set<string>>(new Set());
+
+  useEffect(() => {
+    const urls = imageUrlsRef.current;
+    return () => {
+      urls.forEach((u) => URL.revokeObjectURL(u));
+      urls.clear();
+    };
+  }, []);
 
   const isGenerator =
     tool.slug === "placeholder-image" ||
@@ -114,6 +123,7 @@ export function ImageStudioEngine({ tool }: { tool: ToolItem }) {
     (files: File[]) => {
       files.forEach((file) => {
         const url = URL.createObjectURL(file);
+        imageUrlsRef.current.add(url);
         const img = new Image();
         img.onload = () => {
           const preset = SOCIAL_PRESETS[tool.slug];
@@ -359,11 +369,14 @@ export function ImageStudioEngine({ tool }: { tool: ToolItem }) {
   useEffect(() => {
     if (!activeImg && !isGenerator) return;
     let cancelled = false;
-    renderToCanvas(activeImg).then((blob) => {
-      if (!cancelled && blob) setOutputBytes(blob.size);
-    });
+    const timer = window.setTimeout(() => {
+      renderToCanvas(activeImg).then((blob) => {
+        if (!cancelled && blob) setOutputBytes(blob.size);
+      });
+    }, 60);
     return () => {
       cancelled = true;
+      window.clearTimeout(timer);
     };
   }, [activeImg, isGenerator, renderToCanvas]);
 
@@ -487,7 +500,7 @@ export function ImageStudioEngine({ tool }: { tool: ToolItem }) {
                 key={im.id}
                 className={`relative shrink-0 rounded-[6px] border p-1 flex items-center gap-2 cursor-pointer ${
                   i === activeIdx
-                    ? "border-[var(--cat)] bg-[var(--surface)]"
+                    ? "border-[var(--primary)] bg-[var(--surface)]"
                     : "border-[var(--edge)]"
                 }`}
                 onClick={() => {
@@ -505,6 +518,8 @@ export function ImageStudioEngine({ tool }: { tool: ToolItem }) {
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
+                    URL.revokeObjectURL(im.url);
+                    imageUrlsRef.current.delete(im.url);
                     setImages((prev) => prev.filter((_, idx) => idx !== i));
                     setActiveIdx(0);
                   }}

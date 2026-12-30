@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { PDFDocument } from "pdf-lib";
 import { Copy, Download, FileText } from "lucide-react";
 import type { ToolItem } from "@/lib/catalog-types";
@@ -18,11 +18,20 @@ export function PdfInspectorEngine({ tool }: { tool: ToolItem }) {
     rawText: string;
   } | null>(null);
   const [renderedImages, setRenderedImages] = useState<string[]>([]);
+  const renderedUrlsRef = useRef<string[]>([]);
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    return () => {
+      renderedUrlsRef.current.forEach((u) => URL.revokeObjectURL(u));
+    };
+  }, []);
 
   const handleFiles = async (files: File[]) => {
     const f = files[0];
     if (!f) return;
+    renderedUrlsRef.current.forEach((u) => URL.revokeObjectURL(u));
+    renderedUrlsRef.current = [];
     setFile(f);
     setBusy(true);
     setRenderedImages([]);
@@ -60,8 +69,17 @@ export function PdfInspectorEngine({ tool }: { tool: ToolItem }) {
           const ctx = canvas.getContext("2d");
           if (ctx) {
             await page.render({ canvasContext: ctx, viewport, canvas }).promise;
-            thumbs.push(canvas.toDataURL("image/png"));
+            const blob = await new Promise<Blob | null>((res) =>
+              canvas.toBlob(res, "image/png")
+            );
+            if (blob) {
+              const objUrl = URL.createObjectURL(blob);
+              renderedUrlsRef.current.push(objUrl);
+              thumbs.push(objUrl);
+            }
           }
+          // Yield to main thread between pages so UI stays 60fps
+          await new Promise((r) => setTimeout(r, 0));
         }
       } catch {
         extractedText = `Loaded ${doc.getPageCount()} pages via pdf-lib.`;
@@ -109,7 +127,7 @@ export function PdfInspectorEngine({ tool }: { tool: ToolItem }) {
     <div className="space-y-5">
       <div className="rounded-[var(--r-lg)] border border-[var(--edge)] bg-[var(--surface)] p-4 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <FileText className="w-6 h-6 text-[var(--coral)]" />
+          <FileText className="w-6 h-6 text-[var(--cat-accent)]" />
           <div>
             <div className="font-bold text-[14px]">{file.name}</div>
             <div className="text-[12px] text-[var(--ink-3)]">

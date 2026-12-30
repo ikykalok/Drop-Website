@@ -82,17 +82,17 @@ export default function PrivacyClient() {
     >
       <div className="max-w-[920px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-10">
         {/* Hero */}
-        <section className="nb-card bg-[var(--primary)] text-[#efeadf] p-8 sm:p-10 space-y-4">
-          <div className="text-[12px] font-bold uppercase tracking-wider text-[#efeadf]/80">
+        <section className="nb-card bg-[var(--surface-2)] p-8 sm:p-10 space-y-4">
+          <div className="text-[12px] font-mono font-medium text-[var(--primary)]">
             {t.common.brand} · {t.settings.privacyTitle}
           </div>
-          <h1 className="headline-editorial text-[36px] sm:text-[48px] leading-[1.12] text-[#ffffff]">
+          <h1 className="headline-editorial text-[32px] sm:text-[42px] leading-[1.15] text-[var(--ink)]">
             {t.settings.privacyHero1} {t.settings.privacyHero2}{" "}
-            <span className="underline decoration-[#efeadf]/60 underline-offset-4">
+            <span className="text-[var(--primary)]">
               {t.settings.privacyHeroMark}
             </span>
           </h1>
-          <p className="text-[15px] text-[#efeadf]/85 max-w-[600px] leading-relaxed">
+          <p className="text-[15px] text-[var(--ink-2)] max-w-[600px] leading-relaxed">
             Your files are processed inside this browser. Nothing is uploaded for processing. No account is required. What is stored, is stored in this browser, and you can erase it at any time.
           </p>
         </section>
@@ -100,7 +100,7 @@ export default function PrivacyClient() {
         {/* Details grid */}
         <section className="divide-y divide-[var(--edge)] border-y border-[var(--edge)]">
           <div className="py-6 grid grid-cols-1 md:grid-cols-[240px_1fr] gap-4">
-            <h2 className="font-bold text-[13px] uppercase tracking-wider text-[var(--primary)]">
+            <h2 className="font-semibold text-[13.5px] text-[var(--primary)]">
               What happens to your files
             </h2>
             <div className="space-y-3 text-[14px] text-[var(--ink-2)] leading-relaxed">
@@ -122,7 +122,7 @@ export default function PrivacyClient() {
           </div>
 
           <div className="py-6 grid grid-cols-1 md:grid-cols-[240px_1fr] gap-4">
-            <h2 className="font-bold text-[13px] uppercase tracking-wider text-[var(--primary)]">
+            <h2 className="font-semibold text-[13.5px] text-[var(--primary)]">
               What the network is used for
             </h2>
             <div className="space-y-3 text-[14px] text-[var(--ink-2)] leading-relaxed">
@@ -136,7 +136,7 @@ export default function PrivacyClient() {
           </div>
 
           <div className="py-6 grid grid-cols-1 md:grid-cols-[240px_1fr] gap-4">
-            <h2 className="font-bold text-[13px] uppercase tracking-wider text-[var(--primary)]">
+            <h2 className="font-semibold text-[13.5px] text-[var(--primary)]">
               Local browser storage
             </h2>
             <div className="space-y-4">
@@ -158,7 +158,7 @@ export default function PrivacyClient() {
                     refresh();
                     setErased(true);
                   }}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[var(--danger)]/40 bg-[var(--danger-soft)] text-[var(--danger)] text-[12.5px] font-bold cursor-pointer hover:bg-[var(--danger)] hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[9px] border border-[var(--danger)]/40 bg-[var(--danger-soft)] text-[var(--danger)] text-[12.5px] font-medium cursor-pointer hover:bg-[var(--danger)] hover:text-white transition-colors"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   Erase local data
@@ -173,7 +173,7 @@ export default function PrivacyClient() {
           </div>
 
           <div className="py-6 grid grid-cols-1 md:grid-cols-[240px_1fr] gap-4">
-            <h2 className="font-bold text-[13px] uppercase tracking-wider text-[var(--primary)]">
+            <h2 className="font-semibold text-[13.5px] text-[var(--primary)]">
               Browser capabilities
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

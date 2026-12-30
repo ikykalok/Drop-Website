@@ -96,13 +96,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   // Hydrate settings, theme, favorites, recent files, and run one-time auto-detection
   useEffect(() => {
     const loaded = loadSettings();
-    setSettings({ ...loaded, locale: pathLocale });
     applyTheme(loaded.theme);
-
-    setFavorites(loadFavorites());
-    setRecentTools(loadRecentTools());
+    queueMicrotask(() => {
+      setSettings({ ...loaded, locale: pathLocale });
+      setFavorites(loadFavorites());
+      setRecentTools(loadRecentTools());
+      setHydrated(true);
+    });
     loadRecentFiles().then(setRecentFiles);
-    setHydrated(true);
 
     // Automatic browser language detection on root "/" for first-time visitors
     try {
@@ -129,11 +130,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.lang = localeOpt.code;
     document.documentElement.dir = localeOpt.rtl ? "rtl" : "ltr";
 
-    setSettings((prev) => {
-      if (prev.locale === pathLocale) return prev;
-      const next = { ...prev, locale: pathLocale };
-      saveSettings(next);
-      return next;
+    queueMicrotask(() => {
+      setSettings((prev) => {
+        if (prev.locale === pathLocale) return prev;
+        const next = { ...prev, locale: pathLocale };
+        saveSettings(next);
+        return next;
+      });
     });
 
     let cancelled = false;
@@ -175,10 +178,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   );
 
   const updateSettings = useCallback((patch: Partial<AppSettings>) => {
+    if (patch.theme) applyTheme(patch.theme);
     setSettings((prev) => {
       const next = { ...prev, ...patch };
       saveSettings(next);
-      if (patch.theme) applyTheme(next.theme);
       return next;
     });
   }, []);
@@ -254,7 +257,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-20 lg:bottom-6 end-6 z-50 px-4 py-2.5 rounded-full border border-[var(--edge-strong)] bg-[var(--ink)] text-[var(--surface)] font-semibold text-[13px] shadow-[var(--sh-lg)] animate-pop-in"
+          className="fixed bottom-20 lg:bottom-6 end-6 z-50 px-4 py-2.5 rounded-[10px] glass-surface text-[var(--ink)] font-medium text-[13px] shadow-[var(--sh-xl)] animate-pop-in"
         >
           {toastMessage}
         </div>

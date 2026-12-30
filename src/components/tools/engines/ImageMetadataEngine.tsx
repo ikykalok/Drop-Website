@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import exifr from "exifr";
 import { Download, ShieldCheck } from "lucide-react";
 import type { ToolItem } from "@/lib/catalog-types";
@@ -10,15 +10,24 @@ import { ToolDropzone, downloadBlob } from "../ToolDropzone";
 export function ImageMetadataEngine({ tool }: { tool: ToolItem }) {
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string>("");
+  const previewUrlRef = useRef<string>("");
   const [dims, setDims] = useState<{ w: number; h: number } | null>(null);
   const [exifData, setExifData] = useState<Record<string, unknown> | null>(null);
   const [status, setStatus] = useState<string>("");
 
+  useEffect(() => {
+    return () => {
+      if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+    };
+  }, []);
+
   const handleFiles = async (files: File[]) => {
     const f = files[0];
     if (!f) return;
+    if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
     setFile(f);
     const url = URL.createObjectURL(f);
+    previewUrlRef.current = url;
     setPreviewUrl(url);
 
     const img = new Image();

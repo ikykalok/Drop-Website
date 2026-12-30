@@ -134,7 +134,7 @@ export function BusinessStudioEngine({ tool }: { tool: ToolItem }) {
               },
             ])
           }
-          className="text-[12px] font-semibold inline-flex items-center gap-1 text-[#3554f5] cursor-pointer"
+          className="text-[12px] font-semibold inline-flex items-center gap-1 text-[var(--primary)] cursor-pointer"
         >
           <Plus className="w-3.5 h-3.5" /> Add line item
         </button>

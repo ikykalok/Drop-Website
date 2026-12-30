@@ -260,6 +260,7 @@ export async function fetchLatestApkRelease(options?: {
         Accept: "application/vnd.github+json",
         "User-Agent": "DROP-Website/1.0",
       },
+      signal: AbortSignal.timeout(4500),
       next: { revalidate: 300 },
     });
 

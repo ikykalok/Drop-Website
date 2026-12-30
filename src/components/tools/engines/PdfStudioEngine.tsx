@@ -382,7 +382,7 @@ export function PdfStudioEngine({ tool }: { tool: ToolItem }) {
               className="px-4 py-3 flex items-center justify-between gap-3"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <FileText className="w-5 h-5 text-[var(--coral)] shrink-0" />
+                <FileText className="w-5 h-5 text-[var(--cat-accent)] shrink-0" />
                 <div className="min-w-0">
                   <div className="font-semibold text-[13.5px] truncate">
                     {p.file.name}

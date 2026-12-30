@@ -50,19 +50,29 @@ export function FileStudioEngine({ tool }: { tool: ToolItem }) {
 
     const out: FileAnalysis[] = [];
     for (const f of incoming) {
-      const buf = await f.arrayBuffer();
-      const digest = await crypto.subtle.digest("SHA-256", buf);
-      const sha256 = Array.from(new Uint8Array(digest))
-        .map((b) => b.toString(16).padStart(2, "0"))
-        .join("");
-      const slice = new Uint8Array(buf.slice(0, 256));
+      // Read only header slice (512 B) immediately for instant magic-byte & hex preview
+      const headBuf = await f.slice(0, 512).arrayBuffer();
+      const slice = new Uint8Array(headBuf);
       const magicHex = Array.from(slice.slice(0, 8))
         .map((b) => b.toString(16).padStart(2, "0").toUpperCase())
         .join(" ");
-      const hexPreview = Array.from(slice)
+      const hexPreview = Array.from(slice.slice(0, 256))
         .map((b) => b.toString(16).padStart(2, "0"))
         .join(" ");
+
+      let sha256 = "Skipped (> 256 MB)";
+      if (f.size <= 256 * 1024 * 1024) {
+        const buf = await f.arrayBuffer();
+        const digest = await crypto.subtle.digest("SHA-256", buf);
+        sha256 = Array.from(new Uint8Array(digest))
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+      }
       out.push({ file: f, sha256, magicHex, hexPreview });
+      // Yield frame between multiple files so UI stays responsive
+      if (incoming.length > 1) {
+        await new Promise((r) => setTimeout(r, 0));
+      }
     }
     setAnalyses((prev) => [...prev, ...out]);
   };
@@ -98,7 +108,7 @@ export function FileStudioEngine({ tool }: { tool: ToolItem }) {
       <div className="rounded-[var(--r-lg)] border border-[var(--edge)] bg-[var(--surface)] overflow-hidden">
         <div className="px-4 py-3 border-b border-[var(--edge)] bg-[var(--paper-2)] flex items-center justify-between">
           <span className="font-bold text-[13.5px] inline-flex items-center gap-2">
-            <Archive className="w-4 h-4 text-[var(--mint)]" />
+            <Archive className="w-4 h-4 text-[var(--cat-accent)]" />
             {files[0].name} ({zipEntries.length} entries)
           </span>
         </div>
@@ -192,7 +202,7 @@ export function FileStudioEngine({ tool }: { tool: ToolItem }) {
         >
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <FileIcon className="w-5 h-5 text-[var(--mint)]" />
+              <FileIcon className="w-5 h-5 text-[var(--cat-accent)]" />
               <div>
                 <div className="font-bold text-[14px]">{a.file.name}</div>
                 <div className="text-[12px] text-[var(--ink-3)]">

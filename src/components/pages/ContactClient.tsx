@@ -19,14 +19,14 @@ export default function ContactClient() {
     >
       <div className="max-w-[860px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
         <div className="nb-card bg-[var(--surface-2)] p-6 sm:p-8 space-y-4">
-          <h1 className="headline-editorial text-[36px] sm:text-[46px]">Contact DROP</h1>
+          <h1 className="headline-editorial text-[32px] sm:text-[42px] text-[var(--ink)]">Contact DROP</h1>
           <p className="text-[15px] text-[var(--ink-2)] max-w-[600px]">
             Questions, bug reports, or new tool requests? Reach out directly via email or social links below.
           </p>
           <div className="flex flex-wrap gap-2.5 pt-1">
             <a
               href={SOCIAL_LINKS.email}
-              className="h-10 px-4 rounded-full btn-editorial-primary text-[13px] inline-flex items-center gap-2"
+              className="h-10 px-4 rounded-[10px] btn-editorial-primary text-[13px] inline-flex items-center gap-2"
             >
               <Mail className="w-4 h-4" />
               {SOCIAL_LINKS.emailText}
@@ -35,7 +35,7 @@ export default function ContactClient() {
               href={SOCIAL_LINKS.x}
               target="_blank"
               rel="noopener noreferrer"
-              className="h-10 px-4 rounded-full btn-editorial-secondary text-[13px] inline-flex items-center gap-2"
+              className="h-10 px-4 rounded-[10px] btn-editorial-secondary text-[13px] inline-flex items-center gap-2"
             >
               X @ikykAlok
             </a>
@@ -43,7 +43,7 @@ export default function ContactClient() {
               href={SOCIAL_LINKS.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="h-10 px-4 rounded-full btn-editorial-secondary text-[13px] inline-flex items-center gap-2"
+              className="h-10 px-4 rounded-[10px] btn-editorial-secondary text-[13px] inline-flex items-center gap-2"
             >
               GitHub @ikykalok
             </a>
@@ -51,7 +51,7 @@ export default function ContactClient() {
               href={SOCIAL_LINKS.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="h-10 px-4 rounded-full btn-editorial-secondary text-[13px] inline-flex items-center gap-2"
+              className="h-10 px-4 rounded-[10px] btn-editorial-secondary text-[13px] inline-flex items-center gap-2"
             >
               Instagram @ikyk.alok
             </a>
@@ -125,7 +125,7 @@ export default function ContactClient() {
           <div className="flex items-center gap-2.5">
             <Link
               href={localizePath("/privacy/", locale)}
-              className="h-9 px-4 rounded-full btn-editorial-secondary text-[12.5px] inline-flex items-center"
+              className="h-9 px-3.5 rounded-[9px] btn-editorial-secondary text-[12.5px] inline-flex items-center"
             >
               {t.navigation.privacy}
             </Link>
@@ -133,7 +133,7 @@ export default function ContactClient() {
               href={SOCIAL_LINKS.coffee}
               target="_blank"
               rel="noopener noreferrer"
-              className="h-9 px-4 rounded-full btn-editorial-primary text-[12.5px] inline-flex items-center gap-1.5"
+              className="h-9 px-3.5 rounded-[9px] btn-editorial-primary text-[12.5px] inline-flex items-center gap-1.5"
             >
               <Coffee className="w-3.5 h-3.5" />
               {t.navigation.buyMeCoffee}

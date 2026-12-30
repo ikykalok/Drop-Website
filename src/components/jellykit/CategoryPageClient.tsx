@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useDeferredValue, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Search } from "lucide-react";
 import { getToolBySlug } from "@/lib/catalog";
@@ -8,8 +8,8 @@ import type { CategoryMeta, ToolItem } from "@/lib/catalog-types";
 import { formatNumberLocale, formatTemplate, localizePath } from "@/lib/i18n";
 import { useApp } from "./AppContext";
 import { AppShell, CategoryBreadCrumb } from "./AppShell";
-import { CategoryIcon } from "./CategoryIcon";
 import { FeaturedPreview } from "./FeaturedPreview";
+import { ToolIcon } from "./ToolIcon";
 
 type SortMode = "default" | "az" | "za";
 
@@ -33,6 +33,7 @@ export function CategoryPageClient({
 }) {
   const { locale, t } = useApp();
   const [filter, setFilter] = useState("");
+  const deferredFilter = useDeferredValue(filter);
   const [sort, setSort] = useState<SortMode>("default");
 
   const lp = (path: string) => localizePath(path, locale);
@@ -48,7 +49,7 @@ export function CategoryPageClient({
     category.description;
 
   const filtered = useMemo(() => {
-    const q = filter.trim().toLowerCase();
+    const q = deferredFilter.trim().toLowerCase();
     const list = !q
       ? [...tools]
       : tools.filter(
@@ -64,7 +65,7 @@ export function CategoryPageClient({
       list.sort((a, b) => b.name.localeCompare(a.name));
     }
     return list;
-  }, [filter, tools, sort]);
+  }, [deferredFilter, tools, sort]);
 
   const featuredTools = useMemo(
     () =>
@@ -88,24 +89,26 @@ export function CategoryPageClient({
     <AppShell breadcrumb={<CategoryBreadCrumb categoryId={category.id} />}>
       <div
         data-cat={category.id}
-        className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8"
+        className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8"
       >
-        {/* Editorial Category Header */}
+        {/* Minimalist Category Header */}
         <div className="nb-card bg-[var(--surface-2)] p-6 sm:p-8 flex flex-wrap items-end justify-between gap-5">
           <div className="space-y-2.5">
-            <div className="flex items-center gap-2 text-[12px] font-bold">
-              <span className="px-2 py-0.5 rounded-[4px] border border-[var(--edge)] bg-[var(--surface)] text-[var(--primary)] font-mono">
+            <div className="flex items-center gap-2 text-[12px] font-medium">
+              <span className="px-2 py-0.5 rounded-[5px] border border-[var(--edge)] bg-[var(--surface)] text-[var(--primary)] font-mono tabular-nums">
                 {category.num}
               </span>
               <span className="text-[var(--ink-2)]">{catShort}</span>
-              <span className="text-[var(--ink-3)]">·</span>
-              <span className="font-mono text-[var(--primary)] tabular-nums">
+              <span className="text-[var(--ink-4)]">·</span>
+              <span className="font-mono text-[var(--ink-3)] tabular-nums">
                 {formatTemplate(t.common.toolsCount, {
                   count: formatNumberLocale(displayCount, locale),
                 })}
               </span>
             </div>
-            <h1 className="headline-editorial text-[36px] sm:text-[46px]">{catName}</h1>
+            <h1 className="headline-editorial text-[32px] sm:text-[40px] text-[var(--ink)]">
+              {catName}
+            </h1>
             <p className="text-[14.5px] text-[var(--ink-2)] max-w-[560px]">
               {catDesc}
             </p>
@@ -120,14 +123,14 @@ export function CategoryPageClient({
                   value={filter}
                   onChange={(e) => setFilter(e.target.value)}
                   placeholder={t.tools.filterTools}
-                  className="w-full h-10 ps-9 pe-3 rounded-[var(--r)] border border-[var(--edge-strong)] bg-[var(--surface)] text-[13px] outline-none focus:border-[var(--primary)]"
+                  className="w-full h-10 ps-9 pe-3 rounded-[10px] border border-[var(--edge-strong)] bg-[var(--surface)] text-[13px] text-[var(--ink)] outline-none focus:border-[var(--primary)]"
                 />
               </div>
               <select
                 aria-label={t.tools.sortPopular}
                 value={sort}
                 onChange={(e) => setSort(e.target.value as SortMode)}
-                className="h-10 px-3 rounded-[var(--r)] border border-[var(--edge-strong)] bg-[var(--surface)] text-[12.5px] font-semibold outline-none focus:border-[var(--primary)] cursor-pointer"
+                className="h-10 px-3 rounded-[10px] border border-[var(--edge-strong)] bg-[var(--surface)] text-[12.5px] font-medium text-[var(--ink)] outline-none focus:border-[var(--primary)] cursor-pointer"
               >
                 <option value="default">{t.tools.sortPopular}</option>
                 <option value="az">{t.tools.sortAZ}</option>
@@ -137,7 +140,7 @@ export function CategoryPageClient({
           )}
         </div>
 
-        {/* Career Tools (Sponsor-free) */}
+        {/* Career Tools */}
         {category.id === "career" ? (
           <section className="space-y-3">
             <h2 className="label text-[var(--ink-3)]">
@@ -153,9 +156,13 @@ export function CategoryPageClient({
                   className="flex items-center justify-between gap-3 p-4 nb-card nb-card-hover"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <CategoryIcon category={tool.primaryCategory} size="md" />
+                    <ToolIcon
+                      slug={tool.slug}
+                      category={tool.primaryCategory}
+                      size="md"
+                    />
                     <div className="min-w-0">
-                      <div className="font-bold text-[14px] truncate">
+                      <div className="font-medium text-[14px] truncate text-[var(--ink)]">
                         {tool.name}
                       </div>
                       <div className="text-[12px] text-[var(--ink-3)] truncate">
@@ -163,7 +170,7 @@ export function CategoryPageClient({
                       </div>
                     </div>
                   </div>
-                  <ArrowRight className="w-4 h-4 shrink-0 rtl-flip" />
+                  <ArrowRight className="w-4 h-4 text-[var(--ink-3)] shrink-0 rtl-flip" />
                 </Link>
               ))}
             </div>
@@ -184,9 +191,13 @@ export function CategoryPageClient({
                         <FeaturedPreview slug={tool.slug} category={category.id} />
                       </div>
                       <div className="p-4 space-y-1.5">
-                        <div className="flex items-center gap-2">
-                          <CategoryIcon category={category.id} size="sm" />
-                          <span className="font-bold text-[15px]">
+                        <div className="flex items-center gap-2.5">
+                          <ToolIcon
+                            slug={tool.slug}
+                            category={category.id}
+                            size="sm"
+                          />
+                          <span className="font-semibold text-[14.5px] text-[var(--ink)]">
                             {tool.name}
                           </span>
                         </div>
@@ -200,7 +211,7 @@ export function CategoryPageClient({
               </section>
             )}
 
-            <section className="space-y-3">
+            <section className="space-y-3 below-fold-band">
               <div className="flex items-center justify-between">
                 <h2 className="label text-[var(--ink-3)]">
                   {formatTemplate(t.tools.allToolsCount, {
@@ -221,9 +232,13 @@ export function CategoryPageClient({
                       className="flex items-center justify-between gap-3 p-3.5 nb-card nb-card-hover"
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <CategoryIcon category={category.id} size="md" />
+                        <ToolIcon
+                          slug={tool.slug}
+                          category={category.id}
+                          size="md"
+                        />
                         <div className="min-w-0">
-                          <div className="font-bold text-[13.5px] truncate">
+                          <div className="font-medium text-[13.5px] truncate text-[var(--ink)]">
                             {tool.name}
                           </div>
                           <div className="text-[12px] text-[var(--ink-3)] truncate">

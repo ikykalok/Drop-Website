@@ -1,21 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { Courier_Prime, Special_Elite } from "next/font/google";
+import localFont from "next/font/local";
 import { Providers } from "@/components/jellykit/Providers";
 import { buildAlternates } from "@/lib/seo";
 import "./globals.css";
 
-const courierPrime = Courier_Prime({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-courier-prime",
+const plusJakartaSans = localFont({
+  src: [
+    { path: "../fonts/plus-jakarta-sans-latin.woff2", weight: "400 700", style: "normal" },
+    { path: "../fonts/plus-jakarta-sans-latin-ext.woff2", weight: "400 700", style: "normal" },
+  ],
+  variable: "--font-jakarta",
   display: "swap",
 });
 
-const specialElite = Special_Elite({
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-special-elite",
+const jetbrainsMono = localFont({
+  src: [
+    { path: "../fonts/jetbrains-mono-latin.woff2", weight: "400 600", style: "normal" },
+    { path: "../fonts/jetbrains-mono-latin-ext.woff2", weight: "400 600", style: "normal" },
+  ],
+  variable: "--font-jetbrains",
   display: "swap",
 });
 
@@ -59,8 +62,13 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#efeadf",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F8F9FB" },
+    { media: "(prefers-color-scheme: dark)", color: "#090B0E" },
+  ],
 };
+
+const THEME_INIT_SCRIPT = `(function(){try{var raw=localStorage.getItem('drop_settings');var t=raw?JSON.parse(raw).theme:'light';if(t==='system'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}if(t!=='dark')t='light';var el=document.documentElement;el.setAttribute('data-theme',t);if(t==='dark'){el.classList.add('dark');}else{el.classList.remove('dark');}}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -72,8 +80,12 @@ export default function RootLayout({
       lang="en"
       data-theme="light"
       suppressHydrationWarning
-      className={`h-full ${courierPrime.variable} ${specialElite.variable}`}
+      className={`h-full ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
     >
+      <head>
+        <meta name="color-scheme" content="light dark" />
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="min-h-full flex flex-col bg-[var(--paper)] text-[var(--ink)] antialiased">
         <Providers>{children}</Providers>
       </body>
